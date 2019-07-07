@@ -1,0 +1,1 @@
+[The manifest](public/manifest.webmanifest) contains information that tells the browser about how the webapp should appear, especially when installed by a user. We opted for red accents with a white theme and used many different size icons to satisfy users with any size screen.
