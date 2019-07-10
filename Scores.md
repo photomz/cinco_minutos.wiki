@@ -1,0 +1,3093 @@
+<noscript>Lighthouse report requires JavaScript. Please enable.</noscript>
+
+<div hidden=""> <template id="tmpl-lh-warnings--toplevel"></template>  <template id="tmpl-lh-scorescale"></template>  <template id="tmpl-lh-chevron"></template>  <template id="tmpl-lh-category-header"></template>  <template id="tmpl-lh-clump"></template>  <template id="tmpl-lh-metrics-toggle"></template>  <template id="tmpl-lh-audit"></template>  <template id="tmpl-lh-metric"></template>  <template id="tmpl-lh-opportunity"></template>  <template id="tmpl-lh-opportunity-header"></template>  <template id="tmpl-lh-scores-wrapper"></template>  <template id="tmpl-lh-topbar"></template>  <template id="tmpl-lh-heading"></template>  <template id="tmpl-lh-footer"></template>  <template id="tmpl-lh-gauge"></template>  <template id="tmpl-lh-gauge--pwa"></template>  <template id="tmpl-lh-crc"></template>  <template id="tmpl-lh-3p-filter"></template>  <template id="tmpl-lh-snippet"></template> </div>
+
+<main><style>.lh-topbar { position: sticky; top: 0; left: 0; right: 0; z-index: 1000; display: flex; align-items: center; height: var(--topbar-height); background-color: var(--topbar-bg); padding: var(--topbar-padding); } .lh-topbar__logo { width: var(--topbar-icon-size); height: var(--topbar-icon-size); user-select: none; } .lh-topbar__logo .shape { fill: var(--body-text-color); } .lh-topbar__url { margin: var(--topbar-padding); text-decoration: none; color: var(--body-text-color); } .lh-export { margin-left: auto; will-change: transform; } .lh-export__button { width: var(--lh-export-icon-size); height: var(--lh-export-icon-size); cursor: pointer; margin-right: 5px; } /* Some features in the top right drop down menu don't work in the DevTools client. They could with some tweaks, but currently they don't. For example: Saving as HTML/JSON - does not bring up a file dialog, as one would expect in DevTools. also, it saves the AuditsPanel HTML, which is funky. */ .lh-devtools .lh-export__button { display: none; } .lh-export__button svg { fill: var(--lh-export-icon-color); } .dark .lh-export__button svg { filter: invert(1); } .lh-export__button:focus, .lh-export__button.active { outline: none; } .lh-export__button.active + .lh-export__dropdown { opacity: 1; clip: rect(-1px, 187px, 242px, -3px); } .lh-export__dropdown { position: absolute; background-color: var(--body-background-color); border: 1px solid var(--report-border-color); border-radius: 3px; padding: calc(var(--default-padding) / 2) 0; cursor: pointer; top: 36px; right: 0; box-shadow: 1px 1px 3px #ccc; min-width: 125px; clip: rect(0, 164px, 0, 0); opacity: 0; transition: all 200ms cubic-bezier(0,0,0.2,1); } .lh-export__dropdown a { display: block; color: currentColor; text-decoration: none; white-space: nowrap; padding: 0 12px; line-height: 2; } .lh-export__dropdown a:hover, .lh-export__dropdown a:focus { background-color: var(--color-black-200); outline: none; } .lh-export__dropdown .report-icon { cursor: pointer; background-repeat: no-repeat; background-position: 8px 50%; background-size: 18px; background-color: transparent; text-indent: 18px; } .dark .report-icon { color: var(--color-black-900); filter: invert(1); } .dark .lh-export__dropdown a:hover, .dark .lh-export__dropdown a:focus { background-color: #BDBDBD; } /* copy icon needs slight adjustments to look great */ .lh-export__dropdown .report-icon--copy { background-size: 16px; background-position: 9px 50%; } /* save-as-gist option hidden in report */ .lh-export__dropdown .lh-export--gist { display: none; } @media screen and (max-width: 964px) { .lh-export__dropdown { right: 0; left: initial; } } @media print { .lh-topbar { position: static; margin-left: 0; } }</style>
+
+<div class="lh-topbar">[https://5min.mine.nu/](https://5min.mine.nu/)
+
+<div class="lh-export">
+
+<div class="lh-export__dropdown">[Print Summary](#) [Print Expanded](#) [Copy JSON](#) [Save as HTML](#) [Save as JSON](#) [Open in Viewer](#) [Save as Gist](#) [Toggle Dark Theme](#)</div>
+
+</div>
+
+</div>
+
+<div class="lh-container">
+
+<div class="lh-sticky-header">[
+
+<div class="lh-gauge__percentage">91</div>
+
+<div class="lh-gauge__label">Performance</div>
+
+](#performance)[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">Accessibility</div>
+
+](#accessibility)[
+
+<div class="lh-gauge__percentage">93</div>
+
+<div class="lh-gauge__label">Best Practices</div>
+
+](#best-practices)[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">SEO</div>
+
+](#seo)[
+
+<div class="lh-gauge__label">Progressive Web App</div>
+
+](#pwa "Fast and reliable: 3/3, Installable: 3/3, PWA Optimized: 7/7")</div>
+
+<div><style>/* TODO: Enable animating the clouds .lh-lighthouse__clouds { animation: panacross 30s linear infinite; animation-play-state: paused; } @keyframes panacross { 0% { transform: translateX(0px); } 77% { transform: translateX(-680px); } 77.0001% { transform: translateX(195px); } 100% { transform: translateX(0px); } } */ .score100 .lh-header-bg { background-color: hsl(234, 64%, 19%); } .score100 .lh-metadata, .score100 .lh-toolbar__metadata, .score100 .lh-product-info { color: #fff; } .score100 .lh-config { color: #eee; } /* CSS Fireworks. Originally by Eddie Lin https://codepen.io/paulirish/pen/yEVMbP */ .pyro { display: none; z-index: 1; pointer-events: none; } .score100 .pyro { display: block; } .score100 .lh-lighthouse stop:first-child { stop-color: hsla(200, 12%, 95%, 0); } .score100 .lh-lighthouse stop:last-child { stop-color: hsla(65, 81%, 76%, 1); } .pyro > .before, .pyro > .after { position: absolute; width: 5px; height: 5px; border-radius: 2.5px; box-shadow: 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff, 0 0 #fff; animation: 1s bang ease-out infinite backwards, 1s gravity ease-in infinite backwards, 5s position linear infinite backwards; animation-delay: 1s, 1s, 1s; } .pyro > .after { animation-delay: 2.25s, 2.25s, 2.25s; animation-duration: 1.25s, 1.25s, 6.25s; } .fireworks-paused .pyro > div { animation-play-state: paused; } @keyframes bang { to { box-shadow: -70px -115.67px #47ebbc, -28px -99.67px #eb47a4, 58px -31.67px #7eeb47, 13px -141.67px #eb47c5, -19px 6.33px #7347eb, -2px -74.67px #ebd247, 24px -151.67px #eb47e0, 57px -138.67px #b4eb47, -51px -104.67px #479eeb, 62px 8.33px #ebcf47, -93px 0.33px #d547eb, -16px -118.67px #47bfeb, 53px -84.67px #47eb83, 66px -57.67px #eb47bf, -93px -65.67px #91eb47, 30px -13.67px #86eb47, -2px -59.67px #83eb47, -44px 1.33px #eb47eb, 61px -58.67px #47eb73, 5px -22.67px #47e8eb, -66px -28.67px #ebe247, 42px -123.67px #eb5547, -75px 26.33px #7beb47, 15px -52.67px #a147eb, 36px -51.67px #eb8347, -38px -12.67px #eb5547, -46px -59.67px #47eb81, 78px -114.67px #eb47ba, 15px -156.67px #eb47bf, -36px 1.33px #eb4783, -72px -86.67px #eba147, 31px -46.67px #ebe247, -68px 29.33px #47e2eb, -55px 19.33px #ebe047, -56px 27.33px #4776eb, -13px -91.67px #eb5547, -47px -138.67px #47ebc7, -18px -96.67px #eb47ac, 11px -88.67px #4783eb, -67px -28.67px #47baeb, 53px 10.33px #ba47eb, 11px 19.33px #5247eb, -5px -11.67px #eb4791, -68px -4.67px #47eba7, 95px -37.67px #eb478b, -67px -162.67px #eb5d47, -54px -120.67px #eb6847, 49px -12.67px #ebe047, 88px 8.33px #47ebda, 97px 33.33px #eb8147, 6px -71.67px #ebbc47; } } @keyframes gravity { to { transform: translateY(80px); opacity: 0; } } @keyframes position { 0%, 19.9% { margin-top: 4%; margin-left: 47%; } 20%, 39.9% { margin-top: 7%; margin-left: 30%; } 40%, 59.9% { margin-top: 6%; margin-left: 70%; } 60%, 79.9% { margin-top: 3%; margin-left: 20%; } 80%, 99.9% { margin-top: 3%; margin-left: 80%; } }</style>
+
+<div class="lh-header-container"><style>.lh-scores-container { display: flex; flex-direction: column; padding: var(--header-padding); position: relative; width: 100%; } .lh-sticky-header { --gauge-circle-size: 36px; --plugin-badge-size: 18px; --plugin-icon-size: 75%; --score-container-width: 60px; --score-number-font-size: 13px; position: sticky; left: 0; right: 0; top: var(--topbar-height); font-weight: 700; display: none; justify-content: center; background-color: var(--color-sticky-header-bg); border-bottom: 1px solid var(--color-black-200); padding-top: var(--score-container-padding); padding-bottom: 4px; z-index: 1; pointer-events: none; } .lh-sticky-header--visible { display: flex; pointer-events: auto; } /* Disable the gauge arc animation for the sticky header, so toggling display: none does not play the animation. */ .lh-sticky-header .lh-gauge-arc { animation: none; } .lh-sticky-header .lh-gauge__label { display: none; } .lh-highlighter { width: var(--score-container-width); height: 1px; background: var(--color-highlighter-bg); position: absolute; bottom: -5px; } .lh-gauge__wrapper:first-of-type { contain: none; }</style>
+
+<div class="lh-scores-wrapper">
+
+<div class="lh-scores-container">
+
+<div class="lh-scores-header">[
+
+<div class="lh-gauge__percentage">91</div>
+
+<div class="lh-gauge__label">Performance</div>
+
+](#performance)[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">Accessibility</div>
+
+](#accessibility)[
+
+<div class="lh-gauge__percentage">93</div>
+
+<div class="lh-gauge__label">Best Practices</div>
+
+](#best-practices)[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">SEO</div>
+
+](#seo)<style>.lh-gauge--pwa .lh-gauge--pwa__component { display: none; } .lh-gauge--pwa__wrapper:not(.lh-badged--all) .lh-gauge--pwa__logo > path { /* Gray logo unless everything is passing. */ fill: #B0B0B0; } .lh-gauge--pwa__disc { fill: var(--color-black-200); } .lh-gauge--pwa__logo--primary-color { fill: #304FFE; } .lh-gauge--pwa__logo--secondary-color { fill: #3D3D3D; } .dark .lh-gauge--pwa__logo--secondary-color { fill: #D8B6B6; } /* No passing groups. */ .lh-gauge--pwa__wrapper:not([class*='lh-badged--']) .lh-gauge--pwa__na-line { display: inline; } /* Just optimized. Same n/a line as no passing groups. */ .lh-gauge--pwa__wrapper.lh-badged--pwa-optimized:not(.lh-badged--pwa-installable):not(.lh-badged--pwa-fast-reliable) .lh-gauge--pwa__na-line { display: inline; } /* Just fast and reliable. */ .lh-gauge--pwa__wrapper.lh-badged--pwa-fast-reliable:not(.lh-badged--pwa-installable) .lh-gauge--pwa__fast-reliable-badge { display: inline; } /* Just installable. */ .lh-gauge--pwa__wrapper.lh-badged--pwa-installable:not(.lh-badged--pwa-fast-reliable) .lh-gauge--pwa__installable-badge { display: inline; } /* Fast and reliable and installable. */ .lh-gauge--pwa__wrapper.lh-badged--pwa-fast-reliable.lh-badged--pwa-installable .lh-gauge--pwa__fast-reliable-installable-badges { display: inline; } /* All passing groups. */ .lh-gauge--pwa__wrapper.lh-badged--all .lh-gauge--pwa__check-circle { display: inline; }</style>[
+
+<div class="lh-gauge__label">Progressive Web App</div>
+
+](#pwa "Fast and reliable: 3/3, Installable: 3/3, PWA Optimized: 7/7")</div>
+
+<div class="lh-scorescale"><span class="lh-scorescale-range lh-scorescale-range--fail">0–49</span> <span class="lh-scorescale-range lh-scorescale-range--average">50–89</span> <span class="lh-scorescale-range lh-scorescale-range--pass">90–100</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="lh-report">
+
+<div class="lh-categories">
+
+<div class="lh-category-wrapper">
+
+<div class="lh-category"><span class="lh-permalink" id="performance"></span>
+
+<div class="lh-category-header">
+
+<div class="lh-score__gauge">[
+
+<div class="lh-gauge__percentage">91</div>
+
+<div class="lh-gauge__label">Performance</div>
+
+](#performance)</div>
+
+</div>
+
+<div class="lh-audit-group lh-audit-group--metrics"><input class="lh-metrics-toggle__input" type="checkbox" name="toggle-metric-descriptions"> <label class="lh-metrics-toggle__label" for="toggle-metric-descriptions"></label>
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Metrics</span></div>
+
+<div class="lh-columns">
+
+<div class="lh-column">
+
+<div class="lh-metric lh-metric--average" id="first-contentful-paint">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">First Contentful Paint</span>
+
+<div class="lh-metric__value">2.9 s</div>
+
+<div class="lh-metric__description"><span>First Contentful Paint marks the time at which the first text or image is painted. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-contentful-paint?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+<div class="lh-metric lh-metric--pass" id="speed-index">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">Speed Index</span>
+
+<div class="lh-metric__value">2.9 s</div>
+
+<div class="lh-metric__description"><span>Speed Index shows how quickly the contents of a page are visibly populated. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/speed-index?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+<div class="lh-metric lh-metric--pass" id="interactive">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">Time to Interactive</span>
+
+<div class="lh-metric__value">2.9 s</div>
+
+<div class="lh-metric__description"><span>Time to interactive is the amount of time it takes for the page to become fully interactive. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/consistently-interactive?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="lh-column">
+
+<div class="lh-metric lh-metric--average" id="first-meaningful-paint">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">First Meaningful Paint</span>
+
+<div class="lh-metric__value">2.9 s</div>
+
+<div class="lh-metric__description"><span>First Meaningful Paint measures when the primary content of a page is visible. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+<div class="lh-metric lh-metric--pass" id="first-cpu-idle">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">First CPU Idle</span>
+
+<div class="lh-metric__value">2.9 s</div>
+
+<div class="lh-metric__description"><span>First CPU Idle marks the first time at which the page's main thread is quiet enough to handle input. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-interactive?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+<div class="lh-metric lh-metric--fail" id="max-potential-fid">
+
+<div class="lh-metric__innerwrap"><span class="lh-metric__title">Max Potential First Input Delay</span>
+
+<div class="lh-metric__value">330 ms</div>
+
+<div class="lh-metric__description"><span>The maximum potential First Input Delay that your users could experience is the duration, in milliseconds, of the longest task. [Learn more](https://developers.google.com/web/updates/2018/05/first-input-delay?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="lh-metrics__disclaimer">Values are estimated and may vary.</div>
+
+</div>
+
+<div class="lh-filmstrip-container" id="screenshot-thumbnails">
+
+<div class="lh-filmstrip">
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRQBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAFkAeAMBEQACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AP1TqACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoA/wD/2Q==)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+<div class="lh-filmstrip__frame">![Screenshot](data:image/jpeg;base64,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)</div>
+
+</div>
+
+</div>
+
+<div class="lh-audit-group lh-audit-group--load-opportunities">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Opportunities</span><span class="lh-audit-group__description">These optimizations can speed up your page load.</span></div>
+
+<div class="lh-load-opportunity__header lh-load-opportunity__cols">
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--one">Opportunity</div>
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--two">Estimated Savings</div>
+
+</div>
+
+<div class="lh-audit lh-audit--load-opportunity lh-audit--numeric lh-audit--average" id="render-blocking-resources"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary">
+
+<div class="lh-load-opportunity__cols">
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--one"><span class="lh-audit__score-icon"></span>
+
+<div class="lh-audit__title"><span>Eliminate render-blocking resources</span></div>
+
+</div>
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--two">
+
+<div class="lh-audit__display-text" title="Potential savings of 600&nbsp;ms">0.6 s</div>
+
+</div>
+
+</div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Resources are blocking the first paint of your page. Consider delivering critical JS/CSS inline and deferring all non-critical JS/styles. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/blocking-resources?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--bytes">
+
+<div class="lh-text">Size</div>
+
+</th>
+
+<th class="lh-table-column--timespanMs">
+
+<div class="lh-text">Potential Savings</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.bdcec249.css" data-url="https://5min.mine.nu/src.bdcec249.css">
+
+<div class="lh-text">/src.bdcec249.css</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">101 KB</div>
+
+</td>
+
+<td class="lh-table-column--timespanMs">
+
+<div class="lh-text">600 ms</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--load-opportunity lh-audit--numeric lh-audit--average" id="unused-css-rules"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary">
+
+<div class="lh-load-opportunity__cols">
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--one"><span class="lh-audit__score-icon"></span>
+
+<div class="lh-audit__title"><span>Remove unused CSS</span></div>
+
+</div>
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--two">
+
+<div class="lh-audit__display-text" title="Potential savings of 99&nbsp;KB">0.6 s</div>
+
+</div>
+
+</div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Remove dead rules from stylesheets and defer the loading of CSS not used for above-the-fold content to reduce unnecessary bytes consumed by network activity. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/unused-css?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--bytes">
+
+<div class="lh-text">Size</div>
+
+</th>
+
+<th class="lh-table-column--bytes">
+
+<div class="lh-text">Potential Savings</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.bdcec249.css" data-url="https://5min.mine.nu/src.bdcec249.css">
+
+<div class="lh-text">/src.bdcec249.css</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">101 KB</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">99 KB</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--load-opportunity lh-audit--numeric lh-audit--average" id="uses-rel-preconnect"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary">
+
+<div class="lh-load-opportunity__cols">
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--one"><span class="lh-audit__score-icon"></span>
+
+<div class="lh-audit__title"><span>Preconnect to required origins</span></div>
+
+</div>
+
+<div class="lh-load-opportunity__col lh-load-opportunity__col--two">
+
+<div class="lh-audit__display-text" title="Potential savings of 180&nbsp;ms">0.18 s</div>
+
+</div>
+
+</div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider adding preconnect or dns-prefetch resource hints to establish early connections to important third-party origins. [Learn more](https://developers.google.com/web/fundamentals/performance/resource-prioritization?utm_source=lighthouse&utm_medium=extension#preconnect).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--timespanMs">
+
+<div class="lh-text">Potential Savings</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu:47226" data-url="https://5min.mine.nu:47226">
+
+<div class="lh-text">https://5min.mine.nu:47226</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--timespanMs">
+
+<div class="lh-text">180 ms</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+</div>
+
+<div class="lh-audit-group lh-audit-group--diagnostics">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Diagnostics</span><span class="lh-audit-group__description">More information about the performance of your application.</span></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--fail" id="font-display"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Ensure text remains visible during webfont load</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Leverage the font-display CSS feature to ensure text is user-visible while webfonts are loading. [Learn more](https://developers.google.com/web/updates/2016/02/font-display?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--ms">
+
+<div class="lh-text">Potential Savings</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/icons.6c15f489.woff2" data-url="https://5min.mine.nu/icons.6c15f489.woff2">
+
+<div class="lh-text">/icons.6c15f489.woff2</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">20 ms</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--informative" id="critical-request-chains"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Minimize Critical Requests Depth</span></span> <span class="lh-audit__display-text">3 chains found</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The Critical Request Chains below show you what resources are loaded with a high priority. Consider reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/critical-request-chains?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<div class="lh-crc-container lh-details"><style>.lh-crc .tree-marker { width: 12px; height: 26px; display: block; float: left; background-position: top left; } .lh-crc .horiz-down { background: url('data:image/svg+xml;utf8,<svg width="16" height="26" viewBox="0 0 16 26" xmlns="http://www.w3.org/2000/svg"><g fill="%23D8D8D8" fill-rule="evenodd"><path d="M16 12v2H-2v-2z"/><path d="M9 12v14H7V12z"/></g></svg>'); } .lh-crc .right { background: url('data:image/svg+xml;utf8,<svg width="16" height="26" viewBox="0 0 16 26" xmlns="http://www.w3.org/2000/svg"><path d="M16 12v2H0v-2z" fill="%23D8D8D8" fill-rule="evenodd"/></svg>'); } .lh-crc .up-right { background: url('data:image/svg+xml;utf8,<svg width="16" height="26" viewBox="0 0 16 26" xmlns="http://www.w3.org/2000/svg"><path d="M7 0h2v14H7zm2 12h7v2H9z" fill="%23D8D8D8" fill-rule="evenodd"/></svg>'); } .lh-crc .vert-right { background: url('data:image/svg+xml;utf8,<svg width="16" height="26" viewBox="0 0 16 26" xmlns="http://www.w3.org/2000/svg"><path d="M7 0h2v27H7zm2 12h7v2H9z" fill="%23D8D8D8" fill-rule="evenodd"/></svg>'); } .lh-crc .vert { background: url('data:image/svg+xml;utf8,<svg width="16" height="26" viewBox="0 0 16 26" xmlns="http://www.w3.org/2000/svg"><path d="M7 0h2v26H7z" fill="%23D8D8D8" fill-rule="evenodd"/></svg>'); } .lh-crc .crc-tree { font-size: 14px; width: 100%; overflow-x: auto; } .lh-crc .crc-node { height: 26px; line-height: 26px; white-space: nowrap; } .lh-crc .crc-node__tree-value { margin-left: 10px; } .lh-crc .crc-node__chain-duration { font-weight: 700; } .lh-crc .crc-node__tree-hostname { color: #595959; } .lh-crc .crc-initial-nav { color: #595959; font-style: italic; } .lh-crc__summary-value { margin-bottom: 10px; }</style>
+
+<div>
+
+<div class="lh-crc__summary-value"><span class="lh-crc__longest_duration_label">Maximum critical path latency:</span> **470 ms**</div>
+
+</div>
+
+<div class="lh-crc">
+
+<div class="crc-initial-nav">Initial Navigation</div>
+
+ <template id="tmpl-lh-crc__chains"></template> 
+
+<div class="crc-node" title="https://5min.mine.nu/"><span class="crc-node__tree-marker"><span class="tree-marker vert-right"></span><span class="tree-marker right"></span><span class="tree-marker horiz-down"></span></span><span class="crc-node__tree-value"><span class="crc-node__tree-file">/</span> <span class="crc-node__tree-hostname">(5min.mine.nu)</span></span></div>
+
+<div class="crc-node" title="https://5min.mine.nu/src.bdcec249.css"><span class="crc-node__tree-marker"><span class="tree-marker vert"></span><span class="tree-marker"></span><span class="tree-marker vert-right"></span><span class="tree-marker right"></span><span class="tree-marker right"></span></span><span class="crc-node__tree-value"><span class="crc-node__tree-file">/src.bdcec249.css</span> <span class="crc-node__tree-hostname">(5min.mine.nu)</span> <span class="crc-node__chain-duration">- 50 ms,</span> <span class="crc-node__chain-duration">101.15 KB</span></span></div>
+
+<div class="crc-node" title="https://5min.mine.nu/src.612fb7e0.js"><span class="crc-node__tree-marker"><span class="tree-marker vert"></span><span class="tree-marker"></span><span class="tree-marker vert-right"></span><span class="tree-marker right"></span><span class="tree-marker right"></span></span><span class="crc-node__tree-value"><span class="crc-node__tree-file">/src.612fb7e0.js</span> <span class="crc-node__tree-hostname">(5min.mine.nu)</span> <span class="crc-node__chain-duration">- 100 ms,</span> <span class="crc-node__chain-duration">185.18 KB</span></span></div>
+
+<div class="crc-node" title="https://5min.mine.nu/icons.6c15f489.woff2"><span class="crc-node__tree-marker"><span class="tree-marker vert"></span><span class="tree-marker"></span><span class="tree-marker up-right"></span><span class="tree-marker right"></span><span class="tree-marker right"></span></span><span class="crc-node__tree-value"><span class="crc-node__tree-file">/icons.6c15f489.woff2</span> <span class="crc-node__tree-hostname">(5min.mine.nu)</span> <span class="crc-node__chain-duration">- 20 ms,</span> <span class="crc-node__chain-duration">39.48 KB</span></span></div>
+
+<div class="crc-node" title="https://5min.mine.nu/manifest.webmanifest"><span class="crc-node__tree-marker"><span class="tree-marker up-right"></span><span class="tree-marker right"></span><span class="tree-marker right"></span></span><span class="crc-node__tree-value"><span class="crc-node__tree-file">/manifest.webmanifest</span> <span class="crc-node__tree-hostname">(5min.mine.nu)</span> <span class="crc-node__chain-duration">- 60 ms,</span> <span class="crc-node__chain-duration">0.74 KB</span></span></div>
+
+</div>
+
+</div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--informative" id="resource-summary"><details class="lh-expandable-details" open=""><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Keep request counts low and transfer sizes small</span></span> <span class="lh-audit__display-text">12 requests • 450 KB</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>To set budgets for the quantity and size of page resources, add a budget.json file. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/budgets?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Resource Type</div>
+
+</th>
+
+<th class="lh-table-column--numeric">
+
+<div class="lh-text">Requests</div>
+
+</th>
+
+<th class="lh-table-column--bytes">
+
+<div class="lh-text">Transfer Size</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Total</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">12</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">450 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Script</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">1</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">185 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Other</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">6</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">116 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Stylesheet</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">1</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">101 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Font</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">1</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">39 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Image</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">2</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">7 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Document</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">1</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">1 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Media</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">0</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">0 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Third-party</div>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">0</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">0 KB</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+</div>
+
+<details class="lh-clump lh-audit-group lh-clump--passed"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Passed audits</span> <span class="lh-audit-group__itemcount">(17)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-responsive-images"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Properly size images</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Serve images that are appropriately-sized to save cellular data and improve load time. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/oversized-images?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="offscreen-images"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Defer offscreen images</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider lazy-loading offscreen and hidden images after all critical resources have finished loading to lower time to interactive. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/offscreen-images?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="unminified-css"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Minify CSS</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Minifying CSS files can reduce network payload sizes. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/minify-css?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="unminified-javascript"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Minify JavaScript</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Minifying JavaScript files can reduce payload sizes and script parse time. [Learn more](https://developers.google.com/speed/docs/insights/MinifyResources?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-optimized-images"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Efficiently encode images</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Optimized images load faster and consume less cellular data. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/optimize-images?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-webp-images"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Serve images in next-gen formats</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Image formats like JPEG 2000, JPEG XR, and WebP often provide better compression than PNG or JPEG, which means faster downloads and less data consumption. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/webp?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-text-compression"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Enable text compression</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Text-based resources should be served with compression (gzip, deflate or brotli) to minimize total network bytes. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/text-compression?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="time-to-first-byte"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Server response times are low (TTFB)</span></span> <span class="lh-audit__display-text">Root document took 10 ms</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Time To First Byte identifies the time at which your server sends a response. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/ttfb?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="redirects"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoid multiple page redirects</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Redirects introduce additional delays before the page can be loaded. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/redirects?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-rel-preload"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Preload key requests</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider using <link rel=preload> to prioritize fetching resources that are currently requested later in page load. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/preload?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="efficient-animated-content"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Use video formats for animated content</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Large GIFs are inefficient for delivering animated content. Consider using MPEG4/WebM videos for animations and PNG/WebP for static images instead of GIF to save network bytes. [Learn more](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/replace-animated-gifs-with-video/?utm_source=lighthouse&utm_medium=extension)</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="total-byte-weight"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids enormous network payloads</span></span> <span class="lh-audit__display-text">Total size was 450 KB</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Large network payloads cost users real money and are highly correlated with long load times. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/network-payloads?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--bytes">
+
+<div class="lh-text">Size</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.612fb7e0.js" data-url="https://5min.mine.nu/src.612fb7e0.js">
+
+<div class="lh-text">/src.612fb7e0.js</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">185 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.bdcec249.css" data-url="https://5min.mine.nu/src.bdcec249.css">
+
+<div class="lh-text">/src.bdcec249.css</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">101 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu:47226/suggestAll_min" data-url="https://5min.mine.nu:47226/suggestAll_min">
+
+<div class="lh-text">/suggestAll_min</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">95 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/icons.6c15f489.woff2" data-url="https://5min.mine.nu/icons.6c15f489.woff2">
+
+<div class="lh-text">/icons.6c15f489.woff2</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">39 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/icon-144x144.d075350f.png" data-url="https://5min.mine.nu/icon-144x144.d075350f.png">
+
+<div class="lh-text">/icon-144x144.d075350f.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">10 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu:47226/popularity_min" data-url="https://5min.mine.nu:47226/popularity_min">
+
+<div class="lh-text">/popularity_min</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">9 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/spanishdict.94a8d5a9.png" data-url="https://5min.mine.nu/spanishdict.94a8d5a9.png">
+
+<div class="lh-text">/spanishdict.94a8d5a9.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">4 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/wordreference.e7680c8f.png" data-url="https://5min.mine.nu/wordreference.e7680c8f.png">
+
+<div class="lh-text">/wordreference.e7680c8f.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">3 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/" data-url="https://5min.mine.nu/">
+
+<div class="lh-text">https://5min.mine.nu</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">1 KB</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/manifest.webmanifest" data-url="https://5min.mine.nu/manifest.webmanifest">
+
+<div class="lh-text">/manifest.webmanifest</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--bytes">
+
+<div class="lh-text">1 KB</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="uses-long-cache-ttl"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Uses efficient cache policy on static assets</span></span> <span class="lh-audit__display-text">0 resources found</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A long cache lifetime can speed up repeat visits to your page. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/cache-policy?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="dom-size"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids an excessive DOM size</span></span> <span class="lh-audit__display-text">47 elements</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Browser engineers recommend pages contain fewer than ~1,500 DOM elements. The sweet spot is a tree depth < 32 elements and fewer than 60 children/parent element. A large DOM can increase memory usage, cause longer [style calculations](https://developers.google.com/web/fundamentals/performance/rendering/reduce-the-scope-and-complexity-of-style-calculations?utm_source=lighthouse&utm_medium=extension), and produce costly [layout reflows](https://developers.google.com/speed/articles/reflow?utm_source=lighthouse&utm_medium=extension). [Learn more](https://developers.google.com/web/tools/lighthouse/audits/dom-size?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Statistic</div>
+
+</th>
+
+<th class="lh-table-column--code">
+
+<div class="lh-text">Element</div>
+
+</th>
+
+<th class="lh-table-column--numeric">
+
+<div class="lh-text">Value</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Total DOM Elements</div>
+
+</td>
+
+<td class="lh-table-column--code"></td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">47</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Maximum DOM Depth</div>
+
+</td>
+
+<td class="lh-table-column--code">
+
+<pre class="lh-code"><div class="header"></pre>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">9</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Maximum Child Elements</div>
+
+</td>
+
+<td class="lh-table-column--code">
+
+<pre class="lh-code"><body></pre>
+
+</td>
+
+<td class="lh-table-column--numeric">
+
+<div class="lh-numeric">5</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="user-timings"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>User Timing marks and measures</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider instrumenting your app with the User Timing API to measure your app's real-world performance during key user experiences. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/user-timing?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="bootup-time"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>JavaScript execution time</span></span> <span class="lh-audit__display-text">0.6 s</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/bootup?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--ms">
+
+<div class="lh-text">Total CPU Time</div>
+
+</th>
+
+<th class="lh-table-column--ms">
+
+<div class="lh-text">Script Evaluation</div>
+
+</th>
+
+<th class="lh-table-column--ms">
+
+<div class="lh-text">Script Parse</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<pre class="lh-code">Other</pre>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">855 ms</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">221 ms</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">2 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.612fb7e0.js" data-url="https://5min.mine.nu/src.612fb7e0.js">
+
+<div class="lh-text">/src.612fb7e0.js</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">337 ms</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">283 ms</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">46 ms</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--numeric lh-audit--pass" id="mainthread-work-breakdown"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Minimizes main-thread work</span></span> <span class="lh-audit__display-text">1.4 s</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this.</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Category</div>
+
+</th>
+
+<th class="lh-table-column--ms">
+
+<div class="lh-text">Time Spent</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Script Evaluation</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">587 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Style & Layout</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">310 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Other</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">190 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Script Parsing & Compilation</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">122 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Parse HTML & CSS</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">95 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Garbage Collection</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">30 ms</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">Rendering</div>
+
+</td>
+
+<td class="lh-table-column--ms">
+
+<div class="lh-text">16 ms</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-category-wrapper">
+
+<div class="lh-category"><span class="lh-permalink" id="accessibility"></span>
+
+<div class="lh-category-header">
+
+<div class="lh-score__gauge">[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">Accessibility</div>
+
+](#accessibility)</div>
+
+<div class="lh-category-header__description"><span>These checks highlight opportunities to [improve the accessibility of your web app](https://developers.google.com/web/fundamentals/accessibility?utm_source=lighthouse&utm_medium=extension). Only a subset of accessibility issues can be automatically detected so manual testing is also encouraged.</span></div>
+
+</div>
+
+<details class="lh-clump lh-audit-group lh-clump--manual"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Additional items to manually check</span> <span class="lh-audit-group__itemcount">(11)</span> <span class="lh-audit-group__description">These items address areas which an automated testing tool cannot cover. Learn more in our guide on [conducting an accessibility review](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="logical-tab-order"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>The page has a logical tab order</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Tabbing through the page follows the visual layout. Users cannot focus elements that are offscreen. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#start_with_the_keyboard).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="focusable-controls"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Interactive controls are keyboard focusable</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Custom interactive controls are keyboard focusable and display a focus indicator. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#start_with_the_keyboard).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="interactive-element-affordance"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Interactive elements indicate their purpose and state</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Interactive elements, such as links and buttons, should indicate their state and be distinguishable from non-interactive elements. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#interactive_elements_like_links_and_buttons_should_indicate_their_purpose_and_state).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="managed-focus"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>The user's focus is directed to new content added to the page</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If new content, such as a dialog, is added to the page, the user's focus is directed to it. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#start_with_the_keyboard).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="focus-traps"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>User focus is not accidentally trapped in a region</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A user can tab into and out of any control or region without accidentally trapping their focus. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#start_with_the_keyboard).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="custom-controls-labels"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Custom controls have associated labels</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Custom interactive controls have associated labels, provided by aria-label or aria-labelledby. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#try_it_with_a_screen_reader).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="custom-controls-roles"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Custom controls have ARIA roles</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Custom interactive controls have appropriate ARIA roles. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#try_it_with_a_screen_reader).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="visual-order-follows-dom"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Visual order on the page follows DOM order</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>DOM order matches the visual order, improving navigation for assistive technology. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#try_it_with_a_screen_reader).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="offscreen-content-hidden"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Offscreen content is hidden from assistive technology</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Offscreen content is hidden with display: none or aria-hidden=true. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#try_it_with_a_screen_reader).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="heading-levels"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Headings don't skip levels</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Headings are used to create an outline for the page and heading levels are not skipped. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#take_advantage_of_headings_and_landmarks).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="use-landmarks"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>HTML5 landmark elements are used to improve navigation</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Landmark elements (<main>, <nav>, etc.) are used to improve the keyboard navigation of the page for assistive technology. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review?utm_source=lighthouse&utm_medium=extension#take_advantage_of_headings_and_landmarks).</span></div>
+
+</details></div>
+
+</details><details class="lh-clump lh-audit-group lh-clump--passed"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Passed audits</span> <span class="lh-audit-group__itemcount">(15)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="aria-allowed-attr"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[aria-*]` attributes match their roles</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Each ARIA `role` supports a specific subset of `aria-*` attributes. Mismatching these invalidates the `aria-*` attributes. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-allowed-attr?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="aria-valid-attr-value"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[aria-*]` attributes have valid values</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Assistive technologies, like screen readers, can't interpret ARIA attributes with invalid values. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-valid-attr-value?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="aria-valid-attr"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[aria-*]` attributes are valid and not misspelled</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Assistive technologies, like screen readers, can't interpret ARIA attributes with invalid names. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-valid-attr?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="button-name"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Buttons have an accessible name</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>When a button doesn't have an accessible name, screen readers announce it as "button", making it unusable for users who rely on screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/button-name?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="bypass"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>The page contains a heading, skip link, or landmark region</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Adding ways to bypass repetitive content lets keyboard users navigate the page more efficiently. [Learn more](https://dequeuniversity.com/rules/axe/3.1/bypass?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="color-contrast"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Background and foreground colors have a sufficient contrast ratio</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Low-contrast text is difficult or impossible for many users to read. [Learn more](https://dequeuniversity.com/rules/axe/3.1/color-contrast?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="document-title"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document has a `<title>` element</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The title gives screen reader users an overview of the page, and search engine users rely on it heavily to determine if a page is relevant to their search. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/title?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="duplicate-id"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[id]` attributes on the page are unique</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The value of an id attribute must be unique to prevent other instances from being overlooked by assistive technologies. [Learn more](https://dequeuniversity.com/rules/axe/3.1/duplicate-id?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="html-has-lang"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<html>` element has a `[lang]` attribute</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If a page doesn't specify a lang attribute, a screen reader assumes that the page is in the default language that the user chose when setting up the screen reader. If the page isn't actually in the default language, then the screen reader might not announce the page's text correctly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/html-has-lang?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="html-lang-valid"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<html>` element has a valid value for its `[lang]` attribute</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Specifying a valid [BCP 47 language](https://www.w3.org/International/questions/qa-choosing-language-tags#question) helps screen readers announce text properly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/valid-lang?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="image-alt"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Image elements have `[alt]` attributes</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Informative elements should aim for short, descriptive alternate text. Decorative elements can be ignored with an empty alt attribute. [Learn more](https://dequeuniversity.com/rules/axe/3.1/image-alt?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="label"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Form elements have associated labels</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Labels ensure that form controls are announced properly by assistive technologies, like screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/label?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="link-name"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Links have a discernible name</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Link text (and alternate text for images, when used as links) that is discernible, unique, and focusable improves the navigation experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/link-name?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="meta-viewport"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[user-scalable="no"]` is not used in the `<meta name="viewport">` element and the `[maximum-scale]` attribute is not less than 5.</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Disabling zooming is problematic for users with low vision who rely on screen magnification to properly see the contents of a web page. [Learn more](https://dequeuniversity.com/rules/axe/3.1/meta-viewport?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="tabindex"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>No element has a `[tabindex]` value greater than 0</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A value greater than 0 implies an explicit navigation ordering. Although technically valid, this often creates frustrating experiences for users who rely on assistive technologies. [Learn more](https://dequeuniversity.com/rules/axe/3.1/tabindex?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+</details><details class="lh-clump lh-audit-group lh-clump--notapplicable"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Not applicable</span> <span class="lh-audit-group__itemcount">(20)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="accesskeys"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[accesskey]` values are unique</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Access keys let users quickly focus a part of the page. For proper navigation, each access key must be unique. [Learn more](https://dequeuniversity.com/rules/axe/3.1/accesskeys?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="aria-required-attr"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[role]`s have all required `[aria-*]` attributes</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Some ARIA roles have required attributes that describe the state of the element to screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-attr?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="aria-required-children"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Elements with `[role]` that require specific children `[role]`s, are present</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Some ARIA parent roles must contain specific child roles to perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-children?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="aria-required-parent"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[role]`s are contained by their required parent element</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Some ARIA child roles must be contained by specific parent roles to properly perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-parent?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="aria-roles"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[role]` values are valid</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>ARIA roles must have valid values in order to perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-roles?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="audio-caption"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<audio>` elements contain a `<track>` element with `[kind="captions"]`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Captions make audio elements usable for deaf or hearing-impaired users, providing critical information such as who is talking, what they're saying, and other non-speech information. [Learn more](https://dequeuniversity.com/rules/axe/3.1/audio-caption?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="definition-list"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<dl>`'s contain only properly-ordered `<dt>` and `<dd>` groups, `<script>` or `<template>` elements.</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>When definition lists are not properly marked up, screen readers may produce confusing or inaccurate output. [Learn more](https://dequeuniversity.com/rules/axe/3.1/definition-list?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="dlitem"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Definition list items are wrapped in `<dl>` elements</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Definition list items (`<dt>` and `<dd>`) must be wrapped in a parent `<dl>` element to ensure that screen readers can properly announce them. [Learn more](https://dequeuniversity.com/rules/axe/3.1/dlitem?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="frame-title"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<frame>` or `<iframe>` elements have a title</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen reader users rely on frame titles to describe the contents of frames. [Learn more](https://dequeuniversity.com/rules/axe/3.1/frame-title?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="input-image-alt"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<input type="image">` elements have `[alt]` text</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>When an image is being used as an `<input>` button, providing alternative text can help screen reader users understand the purpose of the button. [Learn more](https://dequeuniversity.com/rules/axe/3.1/input-image-alt?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="layout-table"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Presentational `<table>` elements avoid using `<th>`, `<caption>` or the `[summary]` attribute.</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A table being used for layout purposes should not include data elements, such as the th or caption elements or the summary attribute, because this can create a confusing experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/layout-table?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="list"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Lists contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen readers have a specific way of announcing lists. Ensuring proper list structure aids screen reader output. [Learn more](https://dequeuniversity.com/rules/axe/3.1/list?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="listitem"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>List items (`<li>`) are contained within `<ul>` or `<ol>` parent elements</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen readers require list items (`<li>`) to be contained within a parent `<ul>` or `<ol>` to be announced properly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/listitem?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="meta-refresh"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>The document does not use `<meta http-equiv="refresh">`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Users do not expect a page to refresh automatically, and doing so will move focus back to the top of the page. This may create a frustrating or confusing experience. [Learn more](https://dequeuniversity.com/rules/axe/3.1/meta-refresh?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="object-alt"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<object>` elements have `[alt]` text</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen readers cannot translate non-text content. Adding alt text to `<object>` elements helps screen readers convey meaning to users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/object-alt?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="td-headers-attr"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Cells in a `<table>` element that use the `[headers]` attribute only refer to other cells of that same table.</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen readers have features to make navigating tables easier. Ensuring `<td>` cells using the `[headers]` attribute only refer to other cells in the same table may improve the experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/td-headers-attr?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="th-has-data-cells"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<th>` elements and elements with `[role="columnheader"/"rowheader"]` have data cells they describe.</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Screen readers have features to make navigating tables easier. Ensuring table headers always refer to some set of cells may improve the experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/th-has-data-cells?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="valid-lang"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`[lang]` attributes have a valid value</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Specifying a valid [BCP 47 language](https://www.w3.org/International/questions/qa-choosing-language-tags#question) on elements helps ensure that text is pronounced correctly by a screen reader. [Learn more](https://dequeuniversity.com/rules/axe/3.1/valid-lang?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="video-caption"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<video>` elements contain a `<track>` element with `[kind="captions"]`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>When a video provides a caption it is easier for deaf and hearing impaired users to access its information. [Learn more](https://dequeuniversity.com/rules/axe/3.1/video-caption?application=lighthouse).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="video-description"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>`<video>` elements contain a `<track>` element with `[kind="description"]`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Audio descriptions provide relevant information for videos that dialogue cannot, such as facial expressions and scenes. [Learn more](https://dequeuniversity.com/rules/axe/3.1/video-description?application=lighthouse).</span></div>
+
+</details></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-category-wrapper">
+
+<div class="lh-category"><span class="lh-permalink" id="best-practices"></span>
+
+<div class="lh-category-header">
+
+<div class="lh-score__gauge">[
+
+<div class="lh-gauge__percentage">93</div>
+
+<div class="lh-gauge__label">Best Practices</div>
+
+](#best-practices)</div>
+
+</div>
+
+<div class="lh-clump--failed">
+
+<div class="lh-audit lh-audit--binary lh-audit--fail" id="uses-http2"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Does not use HTTP/2 for all of its resources</span></span> <span class="lh-audit__display-text">8 requests not served via HTTP/2</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>HTTP/2 offers many benefits over HTTP/1.1, including binary headers, multiplexing, and server push. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http2?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">URL</div>
+
+</th>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Protocol</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/" data-url="https://5min.mine.nu/">
+
+<div class="lh-text">https://5min.mine.nu</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.bdcec249.css" data-url="https://5min.mine.nu/src.bdcec249.css">
+
+<div class="lh-text">/src.bdcec249.css</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.612fb7e0.js" data-url="https://5min.mine.nu/src.612fb7e0.js">
+
+<div class="lh-text">/src.612fb7e0.js</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/spanishdict.94a8d5a9.png" data-url="https://5min.mine.nu/spanishdict.94a8d5a9.png">
+
+<div class="lh-text">/spanishdict.94a8d5a9.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/wordreference.e7680c8f.png" data-url="https://5min.mine.nu/wordreference.e7680c8f.png">
+
+<div class="lh-text">/wordreference.e7680c8f.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/icons.6c15f489.woff2" data-url="https://5min.mine.nu/icons.6c15f489.woff2">
+
+<div class="lh-text">/icons.6c15f489.woff2</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/manifest.webmanifest" data-url="https://5min.mine.nu/manifest.webmanifest">
+
+<div class="lh-text">/manifest.webmanifest</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/icon-144x144.d075350f.png" data-url="https://5min.mine.nu/icon-144x144.d075350f.png">
+
+<div class="lh-text">/icon-144x144.d075350f.png</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">http/1.1</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+</div>
+
+<details class="lh-clump lh-audit-group lh-clump--passed"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Passed audits</span> <span class="lh-audit-group__itemcount">(14)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="appcache-manifest"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids Application Cache</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Application Cache is deprecated. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/appcache?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="is-on-https"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Uses HTTPS</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>All sites should be protected with HTTPS, even ones that don't handle sensitive data. HTTPS prevents intruders from tampering with or passively listening in on the communications between your app and your users, and is a prerequisite for HTTP/2 and many new web platform APIs. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/https?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="uses-passive-event-listeners"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Uses passive listeners to improve scrolling performance</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Consider marking your touch and wheel event listeners as `passive` to improve your page's scroll performance. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/passive-event-listeners?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="no-document-write"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids `document.write()`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>For users on slow connections, external scripts dynamically injected via `document.write()` can delay page load by tens of seconds. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/document-write?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="external-anchors-use-rel-noopener"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Links to cross-origin destinations are safe</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Add `rel="noopener"` or `rel="noreferrer"` to any external links to improve performance and prevent security vulnerabilities. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/noopener?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="geolocation-on-start"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids requesting the geolocation permission on page load</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Users are mistrustful of or confused by sites that request their location without context. Consider tying the request to user gestures instead. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/geolocation-on-load?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="doctype"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Page has the HTML doctype</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Specifying a doctype prevents the browser from switching to quirks-mode.Read more on the [MDN Web Docs page](https://developer.mozilla.org/en-US/docs/Glossary/Doctype)</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="no-vulnerable-libraries"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids front-end JavaScript libraries with known security vulnerabilities</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Some third-party scripts may contain known security vulnerabilities that are easily identified and exploited by attackers. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/vulnerabilities?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="js-libraries"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Detected JavaScript libraries</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>All front-end JavaScript libraries detected on the page.</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Name</div>
+
+</th>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Version</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">React</div>
+
+</td>
+
+<td class="lh-table-column--empty"></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="notification-on-start"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids requesting the notification permission on page load</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Users are mistrustful of or confused by sites that request to send notifications without context. Consider tying the request to user gestures instead. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/notifications-on-load?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="deprecations"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Avoids deprecated APIs</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Deprecated APIs will eventually be removed from the browser. [Learn more](https://www.chromestatus.com/features#deprecated).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="password-inputs-can-be-pasted-into"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Allows users to paste into password fields</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Preventing password pasting undermines good security policy. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/password-pasting?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="errors-in-console"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>No browser errors logged to the console</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Errors logged to the console indicate unresolved problems. They can come from network request failures and other browser concerns.</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="image-aspect-ratio"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Displays images with correct aspect ratio</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Image display dimensions should match natural aspect ratio. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/aspect-ratio?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-category-wrapper">
+
+<div class="lh-category"><span class="lh-permalink" id="seo"></span>
+
+<div class="lh-category-header">
+
+<div class="lh-score__gauge">[
+
+<div class="lh-gauge__percentage">100</div>
+
+<div class="lh-gauge__label">SEO</div>
+
+](#seo)</div>
+
+<div class="lh-category-header__description"><span>These checks ensure that your page is optimized for search engine results ranking. There are additional factors Lighthouse does not check that may affect your search ranking. [Learn more](https://support.google.com/webmasters/answer/35769).</span></div>
+
+</div>
+
+<details class="lh-clump lh-audit-group lh-clump--manual"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Additional items to manually check</span> <span class="lh-audit-group__itemcount">(1)</span> <span class="lh-audit-group__description">Run these additional validators on your site to check additional SEO best practices.</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="structured-data"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Structured data is valid</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Run the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool/) and the [Structured Data Linter](http://linter.structured-data.org/) to validate structured data. [Learn more](https://developers.google.com/search/docs/guides/mark-up-content?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+</details><details class="lh-clump lh-audit-group lh-clump--passed" open=""><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Passed audits</span> <span class="lh-audit-group__itemcount">(12)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="viewport"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Has a `<meta name="viewport">` tag with `width` or `initial-scale`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Add a viewport meta tag to optimize your app for mobile screens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/has-viewport-meta-tag?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="document-title"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document has a `<title>` element</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The title gives screen reader users an overview of the page, and search engine users rely on it heavily to determine if a page is relevant to their search. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/title?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="meta-description"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document has a meta description</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Meta descriptions may be included in search results to concisely summarize page content. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/description?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="http-status-code"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Page has successful HTTP status code</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Pages with unsuccessful HTTP status codes may not be indexed properly. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/successful-http-code?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="link-text"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Links have descriptive text</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Descriptive link text helps search engines understand your content. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/descriptive-link-text?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="is-crawlable"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Page isn’t blocked from indexing</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Search engines are unable to include your pages in search results if they don't have permission to crawl them. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/indexing?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="robots-txt"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>robots.txt is valid</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If your robots.txt file is malformed, crawlers may not be able to understand how you want your website to be crawled or indexed.</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="image-alt"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Image elements have `[alt]` attributes</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Informative elements should aim for short, descriptive alternate text. Decorative elements can be ignored with an empty alt attribute. [Learn more](https://dequeuniversity.com/rules/axe/3.1/image-alt?application=lighthouse).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="hreflang"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document has a valid `hreflang`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>hreflang links tell search engines what version of a page they should list in search results for a given language or region. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/hreflang?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="font-size"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document uses legible font sizes</span></span> <span class="lh-audit__display-text">98.73% legible text</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Font sizes less than 12px are too small to be legible and require mobile visitors to “pinch to zoom” in order to read. Strive to have >60% of page text ≥12px. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/font-sizes?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<table class="lh-table lh-details">
+
+<thead>
+
+<tr>
+
+<th class="lh-table-column--url">
+
+<div class="lh-text">Source</div>
+
+</th>
+
+<th class="lh-table-column--code">
+
+<div class="lh-text">Selector</div>
+
+</th>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">% of Page Text</div>
+
+</th>
+
+<th class="lh-table-column--text">
+
+<div class="lh-text">Font Size</div>
+
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<div class="lh-text__url" title="https://5min.mine.nu/src.bdcec249.css:30:11583" data-url="https://5min.mine.nu/src.bdcec249.css:30:11583">
+
+<div class="lh-text">/src.bdcec249.css:30:11583</div>
+
+<div class="lh-text lh-text__url-host">(5min.mine.nu)</div>
+
+</div>
+
+</td>
+
+<td class="lh-table-column--code">
+
+<pre class="lh-code">.ui.mini.button, .ui.mini.buttons .button, .ui.mini.buttons .or</pre>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">1.27%</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">11px</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td class="lh-table-column--url">
+
+<pre class="lh-code">Legible text</pre>
+
+</td>
+
+<td class="lh-table-column--code"></td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">98.73%</div>
+
+</td>
+
+<td class="lh-table-column--text">
+
+<div class="lh-text">≥ 12px</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="plugins"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document avoids plugins</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Search engines can't index plugin content, and many devices restrict plugins or don't support them. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/plugins?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="tap-targets"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Tap targets are sized appropriately</span></span> <span class="lh-audit__display-text">100% appropriately sized tap targets</span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Interactive elements like buttons and links should be large enough (48x48px), and have enough space around them, to be easy enough to tap without overlapping onto other elements. [Learn more](https://developers.google.com/web/fundamentals/accessibility/accessible-styles?utm_source=lighthouse&utm_medium=extension#multi-device_responsive_design).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+</details><details class="lh-clump lh-audit-group lh-clump--notapplicable"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Not applicable</span> <span class="lh-audit-group__itemcount">(1)</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--notapplicable lh-audit--pass" id="canonical"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Document has a valid `rel=canonical`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Canonical links suggest which URL to show in search results. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/canonical?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-category-wrapper">
+
+<div class="lh-category"><span class="lh-permalink" id="pwa"></span>
+
+<div class="lh-category-header">
+
+<div class="lh-score__gauge">[
+
+<div class="lh-gauge__label">Progressive Web App</div>
+
+](#pwa "Fast and reliable: 3/3, Installable: 3/3, PWA Optimized: 7/7")</div>
+
+<div class="lh-category-header__description"><span>These checks validate the aspects of a Progressive Web App. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</div>
+
+<div>
+
+<div class="lh-audit-group lh-audit-group--pwa-fast-reliable lh-badged">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Fast and reliable</span></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="load-fast-enough-for-pwa"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Page load is fast enough on mobile networks</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A fast page load over a cellular network ensures a good mobile user experience. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/fast-3g?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="works-offline"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Current page responds with a 200 when offline</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If you're building a Progressive Web App, consider using a service worker so that your app can work offline. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-200-when-offline?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="offline-start-url"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>start_url responds with a 200 when offline</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A service worker enables your web app to be reliable in unpredictable network conditions. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-200-when-offline?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-audit-group lh-audit-group--pwa-installable lh-badged">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Installable</span></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="is-on-https"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Uses HTTPS</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>All sites should be protected with HTTPS, even ones that don't handle sensitive data. HTTPS prevents intruders from tampering with or passively listening in on the communications between your app and your users, and is a prerequisite for HTTP/2 and many new web platform APIs. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/https?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+<span class="lh-details"></span></details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="service-worker"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Registers a service worker that controls page and start_url</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The service worker is the technology that enables your app to use many Progressive Web App features, such as offline, add to homescreen, and push notifications. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/registered-service-worker?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="installable-manifest"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Web app manifest meets the installability requirements</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Browsers can proactively prompt users to add your app to their homescreen, which can lead to higher engagement. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/install-prompt?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+</div>
+
+<div class="lh-audit-group lh-audit-group--pwa-optimized lh-badged">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">PWA Optimized</span></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="redirects-http"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Redirects HTTP traffic to HTTPS</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If you've already set up HTTPS, make sure that you redirect all HTTP traffic to HTTPS. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-redirects-to-https?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="splash-screen"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Configured for a custom splash screen</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>A themed splash screen ensures a high-quality experience when users launch your app from their homescreens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/custom-splash-screen?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="themed-omnibox"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Sets an address-bar theme color</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>The browser address bar can be themed to match your site. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/address-bar?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="content-width"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Content is sized correctly for the viewport</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>If the width of your app's content doesn't match the width of the viewport, your app might not be optimized for mobile screens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/content-sized-correctly-for-viewport?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="viewport"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Has a `<meta name="viewport">` tag with `width` or `initial-scale`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Add a viewport meta tag to optimize your app for mobile screens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/has-viewport-meta-tag?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="without-javascript"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Contains some content when JavaScript is not available</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Your app should display some content when JavaScript is disabled, even if it's just a warning to the user that JavaScript is required to use the app. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/no-js?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--binary lh-audit--pass" id="apple-touch-icon"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Provides a valid `apple-touch-icon`</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>For ideal appearance on iOS when users add to the home screen, define an apple-touch-icon. It must point to a non-transparent 192px (or 180px) square PNG. [Learn More](https://developers.google.com/web/fundamentals/design-and-ux/browser-customization/?utm_source=lighthouse&utm_medium=extension).</span></div>
+
+</details></div>
+
+</div>
+
+</div>
+
+<details class="lh-clump lh-audit-group lh-clump--manual"><summary>
+
+<div class="lh-audit-group__summary">
+
+<div class="lh-audit-group__header"><span class="lh-audit-group__title">Additional items to manually check</span> <span class="lh-audit-group__itemcount">(3)</span> <span class="lh-audit-group__description">These checks are required by the baseline [PWA Checklist](https://developers.google.com/web/progressive-web-apps/checklist?utm_source=lighthouse&utm_medium=extension) but are not automatically checked by Lighthouse. They do not affect your score but it's important that you verify them manually.</span></div>
+
+</div>
+
+</summary>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="pwa-cross-browser"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Site works cross-browser</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>To reach the most number of users, sites should work across every major browser. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist?utm_source=lighthouse&utm_medium=extension#site-works-cross-browser).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="pwa-page-transitions"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Page transitions don't feel like they block on the network</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Transitions should feel snappy as you tap around, even on a slow network, a key to perceived performance. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist?utm_source=lighthouse&utm_medium=extension#page-transitions-dont-feel-like-they-block-on-the-network).</span></div>
+
+</details></div>
+
+<div class="lh-audit lh-audit--manual lh-audit--pass" id="pwa-each-page-has-url"><details class="lh-expandable-details"><summary>
+
+<div class="lh-audit__header lh-expandable-details__summary"><span class="lh-audit__score-icon"></span><span class="lh-audit__title-and-text"><span class="lh-audit__title"><span>Each page has a URL</span></span><span class="lh-audit__display-text"></span></span></div>
+
+</summary>
+
+<div class="lh-audit__description"><span>Ensure individual pages are deep linkable via the URLs and that URLs are unique for the purpose of shareability on social media. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist?utm_source=lighthouse&utm_medium=extension#each-page-has-a-url).</span></div>
+
+</details></div>
+
+</details></div>
+
+</div>
+
+</div>
+
+<style>.lh-footer { padding: var(--section-indent) calc(var(--default-padding) * 2); max-width: var(--report-width); margin: 0 auto; } .lh-footer .lh-generated { text-align: center; } .lh-env__title { font-size: var(--score-title-font-size-big); line-height: var(--score-title-line-height-big); text-align: center; padding: var(--score-container-padding); } .lh-env { padding: var(--default-padding) 0; } .lh-env__items { padding-left: 16px; margin: 0 0 var(--audits-margin-bottom); padding: 0; } .lh-env__items .lh-env__item:nth-child(2n) { background: var(--env-item-bg); } .lh-env__item { display: flex; padding: var(--env-tem-padding); position: relative; } span.lh-env__name { font-weight: bold; min-width: var(--env-name-min-width); flex: 0.5; padding: 0 8px; } span.lh-env__description { text-align: left; flex: 1; }</style>
+
+<footer class="lh-footer">
+
+<div class="lh-env">
+
+<div class="lh-env__title">Runtime Settings</div>
+
+ <template id="tmpl-lh-env__items"></template> 
+*   <span class="lh-env__name">URL</span> <span class="lh-env__description">https://5min.mine.nu/</span>
+*   <span class="lh-env__name">Fetch time</span> <span class="lh-env__description">Jul 9, 2019, 8:26 PM PDT</span>
+*   <span class="lh-env__name">Device</span> <span class="lh-env__description">Emulated Nexus 5X</span>
+*   <span class="lh-env__name">Network throttling</span> <span class="lh-env__description">150 ms TCP RTT, 1,638.4 Kbps throughput (Simulated)</span>
+*   <span class="lh-env__name">CPU throttling</span> <span class="lh-env__description">4x slowdown (Simulated)</span>
+*   <span class="lh-env__name">User agent (host)</span> <span class="lh-env__description">Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.121 Safari/537.36</span>
+*   <span class="lh-env__name">User agent (network)</span> <span class="lh-env__description">Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3694.0 Mobile Safari/537.36 Chrome-Lighthouse</span>
+*   <span class="lh-env__name">CPU/Memory Power</span> <span class="lh-env__description">1350</span>
+
+</div>
+
+<div class="lh-generated">Generated by **Lighthouse** <span class="lh-footer__version">5.1.0</span> | [File an issue](https://github.com/GoogleChrome/Lighthouse/issues)</div>
+
+</footer>
+
+</div>
+
+</div>
+
+</main>
+
+<script>/** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals self, URL */ const ELLIPSIS = '\u2026'; const NBSP = '\xa0'; const PASS_THRESHOLD = 0.9; const SCREENSHOT_PREFIX = 'data:image/jpeg;base64,'; const RATINGS = { PASS: {label: 'pass', minScore: PASS_THRESHOLD}, AVERAGE: {label: 'average', minScore: 0.5}, FAIL: {label: 'fail'}, ERROR: {label: 'error'}, }; // 25 most used tld plus one domains (aka public suffixes) from http archive. // @see https://github.com/GoogleChrome/lighthouse/pull/5065#discussion_r191926212 // The canonical list is https://publicsuffix.org/learn/ but we're only using subset to conserve bytes const listOfTlds = [ 'com', 'co', 'gov', 'edu', 'ac', 'org', 'go', 'gob', 'or', 'net', 'in', 'ne', 'nic', 'gouv', 'web', 'spb', 'blog', 'jus', 'kiev', 'mil', 'wi', 'qc', 'ca', 'bel', 'on', ]; class Util { static get PASS_THRESHOLD() { return PASS_THRESHOLD; } static get MS_DISPLAY_VALUE() { return `%10d${NBSP}ms`; } /** * Returns a new LHR that's reshaped for slightly better ergonomics within the report rendereer. * Also, sets up the localized UI strings used within renderer and makes changes to old LHRs to be * compatible with current renderer. * The LHR passed in is not mutated. * TODO(team): we all agree the LHR shape change is technical debt we should fix * @param {LH.Result} result * @return {LH.ReportResult} */ static prepareReportResult(result) { // If any mutations happen to the report within the renderers, we want the original object untouched const clone = /** @type {LH.ReportResult} */ (JSON.parse(JSON.stringify(result))); // If LHR is older (≤3.0.3), it has no locale setting. Set default. if (!clone.configSettings.locale) { clone.configSettings.locale = 'en'; } for (const audit of Object.values(clone.audits)) { // Turn 'not-applicable' (LHR <4.0) and 'not_applicable' (older proto versions) // into 'notApplicable' (LHR ≥4.0). // @ts-ignore tsc rightly flags that these values shouldn't occur. // eslint-disable-next-line max-len if (audit.scoreDisplayMode === 'not_applicable' || audit.scoreDisplayMode === 'not-applicable') { audit.scoreDisplayMode = 'notApplicable'; } if (audit.details) { // Turn `auditDetails.type` of undefined (LHR <4.2) and 'diagnostic' (LHR <5.0) // into 'debugdata' (LHR ≥5.0). // @ts-ignore tsc rightly flags that these values shouldn't occur. if (audit.details.type === undefined || audit.details.type === 'diagnostic') { audit.details.type = 'debugdata'; } // Add the jpg data URL prefix to filmstrip screenshots without them (LHR <5.0). if (audit.details.type === 'filmstrip') { for (const screenshot of audit.details.items) { if (!screenshot.data.startsWith(SCREENSHOT_PREFIX)) { screenshot.data = SCREENSHOT_PREFIX + screenshot.data; } } } } } // Set locale for number/date formatting and grab localized renderer strings from the LHR. Util.setNumberDateLocale(clone.configSettings.locale); if (clone.i18n && clone.i18n.rendererFormattedStrings) { Util.updateAllUIStrings(clone.i18n.rendererFormattedStrings); } // For convenience, smoosh all AuditResults into their auditRef (which has just weight & group) if (typeof clone.categories !== 'object') throw new Error('No categories provided.'); for (const category of Object.values(clone.categories)) { category.auditRefs.forEach(auditRef => { const result = clone.audits[auditRef.id]; auditRef.result = result; // attach the stackpacks to the auditRef object if (clone.stackPacks) { clone.stackPacks.forEach(pack => { if (pack.descriptions[auditRef.id]) { auditRef.stackPacks = auditRef.stackPacks || []; auditRef.stackPacks.push({ title: pack.title, iconDataURL: pack.iconDataURL, description: pack.descriptions[auditRef.id], }); } }); } }); } return clone; } /** * @param {LH.I18NRendererStrings} rendererFormattedStrings */ static updateAllUIStrings(rendererFormattedStrings) { // TODO(i18n): don't mutate these here but on the LHR and pass that around everywhere for (const [key, value] of Object.entries(rendererFormattedStrings)) { Util.UIStrings[key] = value; } } /** * Used to determine if the "passed" for the purposes of showing up in the "failed" or "passed" * sections of the report. * * @param {{score: (number|null), scoreDisplayMode: string}} audit * @return {boolean} */ static showAsPassed(audit) { switch (audit.scoreDisplayMode) { case 'manual': case 'notApplicable': return true; case 'error': case 'informative': return false; case 'numeric': case 'binary': default: return Number(audit.score) >= RATINGS.PASS.minScore; } } /** * Convert a score to a rating label. * @param {number|null} score * @param {string=} scoreDisplayMode * @return {string} */ static calculateRating(score, scoreDisplayMode) { // Handle edge cases first, manual and not applicable receive 'pass', errored audits receive 'error' if (scoreDisplayMode === 'manual' || scoreDisplayMode === 'notApplicable') { return RATINGS.PASS.label; } else if (scoreDisplayMode === 'error') { return RATINGS.ERROR.label; } else if (score === null) { return RATINGS.FAIL.label; } // At this point, we're rating a standard binary/numeric audit let rating = RATINGS.FAIL.label; if (score >= RATINGS.PASS.minScore) { rating = RATINGS.PASS.label; } else if (score >= RATINGS.AVERAGE.minScore) { rating = RATINGS.AVERAGE.label; } return rating; } /** * Format number. * @param {number} number * @param {number=} granularity Number of decimal places to include. Defaults to 0.1. * @return {string} */ static formatNumber(number, granularity = 0.1) { const coarseValue = Math.round(number / granularity) * granularity; return coarseValue.toLocaleString(Util.numberDateLocale); } /** * @param {number} size * @param {number=} granularity Controls how coarse the displayed value is, defaults to .01 * @return {string} */ static formatBytesToKB(size, granularity = 0.1) { const kbs = (Math.round(size / 1024 / granularity) * granularity) .toLocaleString(Util.numberDateLocale); return `${kbs}${NBSP}KB`; } /** * @param {number} ms * @param {number=} granularity Controls how coarse the displayed value is, defaults to 10 * @return {string} */ static formatMilliseconds(ms, granularity = 10) { const coarseTime = Math.round(ms / granularity) * granularity; return `${coarseTime.toLocaleString(Util.numberDateLocale)}${NBSP}ms`; } /** * @param {number} ms * @param {number=} granularity Controls how coarse the displayed value is, defaults to 0.1 * @return {string} */ static formatSeconds(ms, granularity = 0.1) { const coarseTime = Math.round(ms / 1000 / granularity) * granularity; return `${coarseTime.toLocaleString(Util.numberDateLocale)}${NBSP}s`; } /** * Format time. * @param {string} date * @return {string} */ static formatDateTime(date) { /** @type {Intl.DateTimeFormatOptions} */ const options = { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: 'numeric', timeZoneName: 'short', }; let formatter = new Intl.DateTimeFormat(Util.numberDateLocale, options); // Force UTC if runtime timezone could not be detected. // See https://github.com/GoogleChrome/lighthouse/issues/1056 const tz = formatter.resolvedOptions().timeZone; if (!tz || tz.toLowerCase() === 'etc/unknown') { options.timeZone = 'UTC'; formatter = new Intl.DateTimeFormat(Util.numberDateLocale, options); } return formatter.format(new Date(date)); } /** * Converts a time in milliseconds into a duration string, i.e. `1d 2h 13m 52s` * @param {number} timeInMilliseconds * @return {string} */ static formatDuration(timeInMilliseconds) { let timeInSeconds = timeInMilliseconds / 1000; if (Math.round(timeInSeconds) === 0) { return 'None'; } /** @type {Array<string>} */ const parts = []; const unitLabels = /** @type {Object<string, number>} */ ({ d: 60 * 60 * 24, h: 60 * 60, m: 60, s: 1, }); Object.keys(unitLabels).forEach(label => { const unit = unitLabels[label]; const numberOfUnits = Math.floor(timeInSeconds / unit); if (numberOfUnits > 0) { timeInSeconds -= numberOfUnits * unit; parts.push(`${numberOfUnits}\xa0${label}`); } }); return parts.join(' '); } /** * @param {URL} parsedUrl * @param {{numPathParts?: number, preserveQuery?: boolean, preserveHost?: boolean}=} options * @return {string} */ static getURLDisplayName(parsedUrl, options) { // Closure optional properties aren't optional in tsc, so fallback needs undefined values. options = options || {numPathParts: undefined, preserveQuery: undefined, preserveHost: undefined}; const numPathParts = options.numPathParts !== undefined ? options.numPathParts : 2; const preserveQuery = options.preserveQuery !== undefined ? options.preserveQuery : true; const preserveHost = options.preserveHost || false; let name; if (parsedUrl.protocol === 'about:' || parsedUrl.protocol === 'data:') { // Handle 'about:*' and 'data:*' URLs specially since they have no path. name = parsedUrl.href; } else { name = parsedUrl.pathname; const parts = name.split('/').filter(part => part.length); if (numPathParts && parts.length > numPathParts) { name = ELLIPSIS + parts.slice(-1 * numPathParts).join('/'); } if (preserveHost) { name = `${parsedUrl.host}/${name.replace(/^\//, '')}`; } if (preserveQuery) { name = `${name}${parsedUrl.search}`; } } const MAX_LENGTH = 64; // Always elide hexadecimal hash name = name.replace(/([a-f0-9]{7})[a-f0-9]{13}[a-f0-9]*/g, `$1${ELLIPSIS}`); // Also elide other hash-like mixed-case strings name = name.replace(/([a-zA-Z0-9-_]{9})(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])[a-zA-Z0-9-_]{10,}/g, `$1${ELLIPSIS}`); // Also elide long number sequences name = name.replace(/(\d{3})\d{6,}/g, `$1${ELLIPSIS}`); // Merge any adjacent ellipses name = name.replace(/\u2026+/g, ELLIPSIS); // Elide query params first if (name.length > MAX_LENGTH && name.includes('?')) { // Try to leave the first query parameter intact name = name.replace(/\?([^=]*)(=)?.*/, `?$1$2${ELLIPSIS}`); // Remove it all if it's still too long if (name.length > MAX_LENGTH) { name = name.replace(/\?.*/, `?${ELLIPSIS}`); } } // Elide too long names next if (name.length > MAX_LENGTH) { const dotIndex = name.lastIndexOf('.'); if (dotIndex >= 0) { name = name.slice(0, MAX_LENGTH - 1 - (name.length - dotIndex)) + // Show file extension `${ELLIPSIS}${name.slice(dotIndex)}`; } else { name = name.slice(0, MAX_LENGTH - 1) + ELLIPSIS; } } return name; } /** * Split a URL into a file, hostname and origin for easy display. * @param {string} url * @return {{file: string, hostname: string, origin: string}} */ static parseURL(url) { const parsedUrl = new URL(url); return { file: Util.getURLDisplayName(parsedUrl), hostname: parsedUrl.hostname, origin: parsedUrl.origin, }; } /** * @param {string|URL} value * @return {URL} */ static createOrReturnURL(value) { if (value instanceof URL) { return value; } return new URL(value); } /** * Gets the tld of a domain * * @param {string} hostname * @return {string} tld */ static getTld(hostname) { const tlds = hostname.split('.').slice(-2); if (!listOfTlds.includes(tlds[0])) { return `.${tlds[tlds.length - 1]}`; } return `.${tlds.join('.')}`; } /** * Returns a primary domain for provided hostname (e.g. www.example.com -> example.com). * @param {string|URL} url hostname or URL object * @returns {string} */ static getRootDomain(url) { const hostname = Util.createOrReturnURL(url).hostname; const tld = Util.getTld(hostname); // tld is .com or .co.uk which means we means that length is 1 to big // .com => 2 & .co.uk => 3 const splitTld = tld.split('.'); // get TLD + root domain return hostname.split('.').slice(-splitTld.length).join('.'); } /** * @param {LH.Config.Settings} settings * @return {Array<{name: string, description: string}>} */ static getEnvironmentDisplayValues(settings) { const emulationDesc = Util.getEmulationDescriptions(settings); return [ { name: 'Device', description: emulationDesc.deviceEmulation, }, { name: 'Network throttling', description: emulationDesc.networkThrottling, }, { name: 'CPU throttling', description: emulationDesc.cpuThrottling, }, ]; } /** * @param {LH.Config.Settings} settings * @return {{deviceEmulation: string, networkThrottling: string, cpuThrottling: string, summary: string}} */ static getEmulationDescriptions(settings) { let cpuThrottling; let networkThrottling; let summary; const throttling = settings.throttling; switch (settings.throttlingMethod) { case 'provided': cpuThrottling = 'Provided by environment'; networkThrottling = 'Provided by environment'; summary = 'No throttling applied'; break; case 'devtools': { const {cpuSlowdownMultiplier, requestLatencyMs} = throttling; cpuThrottling = `${Util.formatNumber(cpuSlowdownMultiplier)}x slowdown (DevTools)`; networkThrottling = `${Util.formatNumber(requestLatencyMs)}${NBSP}ms HTTP RTT, ` + `${Util.formatNumber(throttling.downloadThroughputKbps)}${NBSP}Kbps down, ` + `${Util.formatNumber(throttling.uploadThroughputKbps)}${NBSP}Kbps up (DevTools)`; summary = 'Throttled Slow 4G network'; break; } case 'simulate': { const {cpuSlowdownMultiplier, rttMs, throughputKbps} = throttling; cpuThrottling = `${Util.formatNumber(cpuSlowdownMultiplier)}x slowdown (Simulated)`; networkThrottling = `${Util.formatNumber(rttMs)}${NBSP}ms TCP RTT, ` + `${Util.formatNumber(throughputKbps)}${NBSP}Kbps throughput (Simulated)`; summary = 'Simulated Slow 4G network'; break; } default: cpuThrottling = 'Unknown'; networkThrottling = 'Unknown'; summary = 'Unknown'; } let deviceEmulation = 'No emulation'; if (settings.emulatedFormFactor === 'mobile') deviceEmulation = 'Emulated Nexus 5X'; if (settings.emulatedFormFactor === 'desktop') deviceEmulation = 'Emulated Desktop'; return { deviceEmulation, cpuThrottling, networkThrottling, summary: `${deviceEmulation}, ${summary}`, }; } /** * Set the locale to be used for Util's number and date formatting functions. * @param {LH.Locale} locale */ static setNumberDateLocale(locale) { Util.numberDateLocale = locale; // When testing, use a locale with more exciting numeric formatting if (Util.numberDateLocale === 'en-XA') Util.numberDateLocale = 'de'; } /** * Returns only lines that are near a message, or the first few lines if there are * no line messages. * @param {LH.Audit.Details.SnippetValue['lines']} lines * @param {LH.Audit.Details.SnippetValue['lineMessages']} lineMessages * @param {number} surroundingLineCount Number of lines to include before and after * the message. If this is e.g. 2 this function might return 5 lines. */ static filterRelevantLines(lines, lineMessages, surroundingLineCount) { if (lineMessages.length === 0) { // no lines with messages, just return the first bunch of lines return lines.slice(0, surroundingLineCount * 2 + 1); } const minGapSize = 3; const lineNumbersToKeep = new Set(); // Sort messages so we can check lineNumbersToKeep to see how big the gap to // the previous line is. lineMessages = lineMessages.sort((a, b) => (a.lineNumber || 0) - (b.lineNumber || 0)); lineMessages.forEach(({lineNumber}) => { let firstSurroundingLineNumber = lineNumber - surroundingLineCount; let lastSurroundingLineNumber = lineNumber + surroundingLineCount; while (firstSurroundingLineNumber < 1) { // make sure we still show (surroundingLineCount * 2 + 1) lines in total firstSurroundingLineNumber++; lastSurroundingLineNumber++; } // If only a few lines would be omitted normally then we prefer to include // extra lines to avoid the tiny gap if (lineNumbersToKeep.has(firstSurroundingLineNumber - minGapSize - 1)) { firstSurroundingLineNumber -= minGapSize; } for (let i = firstSurroundingLineNumber; i <= lastSurroundingLineNumber; i++) { const surroundingLineNumber = i; lineNumbersToKeep.add(surroundingLineNumber); } }); return lines.filter(line => lineNumbersToKeep.has(line.lineNumber)); } /** * @param {string} categoryId */ static isPluginCategory(categoryId) { return categoryId.startsWith('lighthouse-plugin-'); } } /** * This value is updated on each run to the locale of the report * @type {LH.Locale} */ Util.numberDateLocale = 'en'; /** * Report-renderer-specific strings. * @type {LH.I18NRendererStrings} */ Util.UIStrings = { /** Disclaimer shown to users below the metric values (First Contentful Paint, Time to Interactive, etc) to warn them that the numbers they see will likely change slightly the next time they run Lighthouse. */ varianceDisclaimer: 'Values are estimated and may vary.', /** Column heading label for the listing of opportunity audits. Each audit title represents an opportunity. There are only 2 columns, so no strict character limit. */ opportunityResourceColumnLabel: 'Opportunity', /** Column heading label for the estimated page load savings of opportunity audits. Estimated Savings is the total amount of time (in seconds) that Lighthouse computed could be reduced from the total page load time, if the suggested action is taken. There are only 2 columns, so no strict character limit. */ opportunitySavingsColumnLabel: 'Estimated Savings', /** An error string displayed next to a particular audit when it has errored, but not provided any specific error message. */ errorMissingAuditInfo: 'Report error: no audit information', /** A label, shown next to an audit title or metric title, indicating that there was an error computing it. The user can hover on the label to reveal a tooltip with the extended error message. Translation should be short (< 20 characters). */ errorLabel: 'Error!', /** This label is shown above a bulleted list of warnings. It is shown directly below an audit that produced warnings. Warnings describe situations the user should be aware of, as Lighthouse was unable to complete all the work required on this audit. For example, The 'Unable to decode image (biglogo.jpg)' warning may show up below an image encoding audit. */ warningHeader: 'Warnings: ', /** The tooltip text on an expandable chevron icon. Clicking the icon expands a section to reveal a list of audit results that was hidden by default. */ auditGroupExpandTooltip: 'Show audits', /** Section heading shown above a list of passed audits that contain warnings. Audits under this section do not negatively impact the score, but Lighthouse has generated some potentially actionable suggestions that should be reviewed. This section is expanded by default and displays after the failing audits. */ warningAuditsGroupTitle: 'Passed audits but with warnings', /** Section heading shown above a list of audits that are passing. 'Passed' here refers to a passing grade. This section is collapsed by default, as the user should be focusing on the failed audits instead. Users can click this heading to reveal the list. */ passedAuditsGroupTitle: 'Passed audits', /** Section heading shown above a list of audits that do not apply to the page. For example, if an audit is 'Are images optimized?', but the page has no images on it, the audit will be marked as not applicable. This is neither passing or failing. This section is collapsed by default, as the user should be focusing on the failed audits instead. Users can click this heading to reveal the list. */ notApplicableAuditsGroupTitle: 'Not applicable', /** Section heading shown above a list of audits that were not computed by Lighthouse. They serve as a list of suggestions for the user to go and manually check. For example, Lighthouse can't automate testing cross-browser compatibility, so that is listed within this section, so the user is reminded to test it themselves. This section is collapsed by default, as the user should be focusing on the failed audits instead. Users can click this heading to reveal the list. */ manualAuditsGroupTitle: 'Additional items to manually check', /** Label shown preceding any important warnings that may have invalidated the entire report. For example, if the user has Chrome extensions installed, they may add enough performance overhead that Lighthouse's performance metrics are unreliable. If shown, this will be displayed at the top of the report UI. */ toplevelWarningsMessage: 'There were issues affecting this run of Lighthouse:', /** String of text shown in a graphical representation of the flow of network requests for the web page. This label represents the initial network request that fetches an HTML page. This navigation may be redirected (eg. Initial navigation to http://example.com redirects to https://www.example.com). */ crcInitialNavigation: 'Initial Navigation', /** Label of value shown in the summary of critical request chains. Refers to the total amount of time (milliseconds) of the longest critical path chain/sequence of network requests. Example value: 2310 ms */ crcLongestDurationLabel: 'Maximum critical path latency:', /** Label for button that shows all lines of the snippet when clicked */ snippetExpandButtonLabel: 'Expand snippet', /** Label for button that only shows a few lines of the snippet when clicked */ snippetCollapseButtonLabel: 'Collapse snippet', /** Explanation shown to users below performance results to inform them that the test was done with a 4G network connection and to warn them that the numbers they see will likely change slightly the next time they run Lighthouse. 'Lighthouse' becomes link text to additional documentation. */ lsPerformanceCategoryDescription: '[Lighthouse](https://developers.google.com/web/tools/lighthouse/) analysis of the current page on an emulated mobile network. Values are estimated and may vary.', /** Title of the lab data section of the Performance category. Within this section are various speed metrics which quantify the pageload performance into values presented in seconds and milliseconds. "Lab" is an abbreviated form of "laboratory", and refers to the fact that the data is from a controlled test of a website, not measurements from real users visiting that site. */ labDataTitle: 'Lab Data', /** This label is for a checkbox above a table of items loaded by a web page. The checkbox is used to show or hide third-party (or "3rd-party") resources in the table, where "third-party resources" refers to items loaded by a web page from URLs that aren't controlled by the owner of the web page. */ thirdPartyResourcesLabel: 'Show 3rd-party resources', }; if (typeof module !== 'undefined' && module.exports) { module.exports = Util; } else { self.Util = Util; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals URL self */ /** @typedef {HTMLElementTagNameMap & {[id: string]: HTMLElement}} HTMLElementByTagName */ class DOM { /** * @param {Document} document */ constructor(document) { /** @type {Document} */ this._document = document; /** @type {string} */ this._lighthouseChannel = 'unknown'; } /** * @template {string} T * @param {T} name * @param {string=} className * @param {Object<string, (string|undefined)>=} attrs Attribute key/val pairs. * Note: if an attribute key has an undefined value, this method does not * set the attribute on the node. * @return {HTMLElementByTagName[T]} */ createElement(name, className, attrs = {}) { const element = this._document.createElement(name); if (className) { element.className = className; } Object.keys(attrs).forEach(key => { const value = attrs[key]; if (typeof value !== 'undefined') { element.setAttribute(key, value); } }); return element; } /** * @return {DocumentFragment} */ createFragment() { return this._document.createDocumentFragment(); } /** * @template {string} T * @param {Element} parentElem * @param {T} elementName * @param {string=} className * @param {Object<string, (string|undefined)>=} attrs Attribute key/val pairs. * Note: if an attribute key has an undefined value, this method does not * set the attribute on the node. * @return {HTMLElementByTagName[T]} */ createChildOf(parentElem, elementName, className, attrs) { const element = this.createElement(elementName, className, attrs); parentElem.appendChild(element); return element; } /** * @param {string} selector * @param {ParentNode} context * @return {DocumentFragment} A clone of the template content. * @throws {Error} */ cloneTemplate(selector, context) { const template = /** @type {?HTMLTemplateElement} */ (context.querySelector(selector)); if (!template) { throw new Error(`Template not found: template${selector}`); } const clone = this._document.importNode(template.content, true); // Prevent duplicate styles in the DOM. After a template has been stamped // for the first time, remove the clone's styles so they're not re-added. if (template.hasAttribute('data-stamped')) { this.findAll('style', clone).forEach(style => style.remove()); } template.setAttribute('data-stamped', 'true'); return clone; } /** * Resets the "stamped" state of the templates. */ resetTemplates() { this.findAll('template[data-stamped]', this._document).forEach(t => { t.removeAttribute('data-stamped'); }); } /** * @param {string} text * @return {Element} */ convertMarkdownLinkSnippets(text) { const element = this.createElement('span'); // Split on markdown links (e.g. [some link](https://...)). const parts = text.split(/\[([^\]]*?)\]\((https?:\/\/.*?)\)/g); while (parts.length) { // Pop off the same number of elements as there are capture groups. const [preambleText, linkText, linkHref] = parts.splice(0, 3); element.appendChild(this._document.createTextNode(preambleText)); // Append link if there are any. if (linkText && linkHref) { const url = new URL(linkHref); const DEVELOPERS_GOOGLE_ORIGIN = 'https://developers.google.com'; if (url.origin === DEVELOPERS_GOOGLE_ORIGIN) { url.searchParams.set('utm_source', 'lighthouse'); url.searchParams.set('utm_medium', this._lighthouseChannel); } const a = this.createElement('a'); a.rel = 'noopener'; a.target = '_blank'; a.textContent = linkText; a.href = url.href; element.appendChild(a); } } return element; } /** * @param {string} text * @return {Element} */ convertMarkdownCodeSnippets(text) { const element = this.createElement('span'); const parts = text.split(/`(.*?)`/g); // Split on markdown code slashes while (parts.length) { // Pop off the same number of elements as there are capture groups. const [preambleText, codeText] = parts.splice(0, 2); element.appendChild(this._document.createTextNode(preambleText)); if (codeText) { const pre = this.createElement('code'); pre.textContent = codeText; element.appendChild(pre); } } return element; } /** * The channel to use for UTM data when rendering links to the documentation. * @param {string} lighthouseChannel */ setLighthouseChannel(lighthouseChannel) { this._lighthouseChannel = lighthouseChannel; } /** * @return {Document} */ document() { return this._document; } /** * TODO(paulirish): import and conditionally apply the DevTools frontend subclasses instead of this * @return {boolean} */ isDevTools() { return !!this._document.querySelector('.lh-devtools'); } /** * Guaranteed context.querySelector. Always returns an element or throws if * nothing matches query. * @param {string} query * @param {ParentNode} context * @return {HTMLElement} */ find(query, context) { /** @type {?HTMLElement} */ const result = context.querySelector(query); if (result === null) { throw new Error(`query ${query} not found`); } return result; } /** * Helper for context.querySelectorAll. Returns an Array instead of a NodeList. * @param {string} query * @param {ParentNode} context * @return {Array<HTMLElement>} */ findAll(query, context) { return Array.from(context.querySelectorAll(query)); } } if (typeof module !== 'undefined' && module.exports) { module.exports = DOM; } else { self.DOM = DOM; } ; /* Details Element Polyfill 2.2.0 Copyright © 2018 Javan Makhmali */ (function() { "use strict"; var element = document.createElement("details"); element.innerHTML = "<summary>a\u003c/summary>b"; element.setAttribute("style", "position: absolute; left: -9999px"); var support = { open: "open" in element && elementExpands(), toggle: "ontoggle" in element }; function elementExpands() { (document.body || document.documentElement).appendChild(element); var closedHeight = element.offsetHeight; element.open = true; var openedHeight = element.offsetHeight; element.parentNode.removeChild(element); return closedHeight != openedHeight; } var styles = '\ndetails, summary {\n display: block;\n}\ndetails:not([open]) > *:not(summary) {\n display: none;\n}\ndetails > summary::before {\n content: "►";\n padding-right: 0.3rem;\n font-size: 0.6rem;\n cursor: default;\n}\ndetails[open] > summary::before {\n content: "▼";\n}\n'; var _ref = [], forEach = _ref.forEach, slice = _ref.slice; if (!support.open) { polyfillStyles(); polyfillProperties(); polyfillToggle(); polyfillAccessibility(); } if (support.open && !support.toggle) { polyfillToggleEvent(); } function polyfillStyles() { document.head.insertAdjacentHTML("afterbegin", "<style>" + styles + "\u003c/style>"); } function polyfillProperties() { var prototype = document.createElement("details").constructor.prototype; var setAttribute = prototype.setAttribute, removeAttribute = prototype.removeAttribute; var open = Object.getOwnPropertyDescriptor(prototype, "open"); Object.defineProperties(prototype, { open: { get: function get() { if (this.tagName == "DETAILS") { return this.hasAttribute("open"); } else { if (open && open.get) { return open.get.call(this); } } }, set: function set(value) { if (this.tagName == "DETAILS") { return value ? this.setAttribute("open", "") : this.removeAttribute("open"); } else { if (open && open.set) { return open.set.call(this, value); } } } }, setAttribute: { value: function value(name, _value) { var _this = this; var call = function call() { return setAttribute.call(_this, name, _value); }; if (name == "open" && this.tagName == "DETAILS") { var wasOpen = this.hasAttribute("open"); var result = call(); if (!wasOpen) { var summary = this.querySelector("summary"); if (summary) summary.setAttribute("aria-expanded", true); triggerToggle(this); } return result; } return call(); } }, removeAttribute: { value: function value(name) { var _this2 = this; var call = function call() { return removeAttribute.call(_this2, name); }; if (name == "open" && this.tagName == "DETAILS") { var wasOpen = this.hasAttribute("open"); var result = call(); if (wasOpen) { var summary = this.querySelector("summary"); if (summary) summary.setAttribute("aria-expanded", false); triggerToggle(this); } return result; } return call(); } } }); } function polyfillToggle() { onTogglingTrigger(function(element) { element.hasAttribute("open") ? element.removeAttribute("open") : element.setAttribute("open", ""); }); } function polyfillToggleEvent() { if (window.MutationObserver) { new MutationObserver(function(mutations) { forEach.call(mutations, function(mutation) { var target = mutation.target, attributeName = mutation.attributeName; if (target.tagName == "DETAILS" && attributeName == "open") { triggerToggle(toggle); } }); }).observe(document.documentElement, { attributes: true, subtree: true }); } else { onTogglingTrigger(function(element) { var wasOpen = element.getAttribute("open"); setTimeout(function() { var isOpen = element.getAttribute("open"); if (wasOpen != isOpen) { triggerToggle(element); } }, 1); }); } } function polyfillAccessibility() { setAccessibilityAttributes(document); if (window.MutationObserver) { new MutationObserver(function(mutations) { forEach.call(mutations, function(mutation) { forEach.call(mutation.addedNodes, setAccessibilityAttributes); }); }).observe(document.documentElement, { subtree: true, childList: true }); } else { document.addEventListener("DOMNodeInserted", function(event) { setAccessibilityAttributes(event.target); }); } } function setAccessibilityAttributes(root) { findElementsWithTagName(root, "SUMMARY").forEach(function(summary) { var details = findClosestElementWithTagName(summary, "DETAILS"); summary.setAttribute("aria-expanded", details.hasAttribute("open")); if (!summary.hasAttribute("tabindex")) summary.setAttribute("tabindex", "0"); if (!summary.hasAttribute("role")) summary.setAttribute("role", "button"); }); } function eventIsSignificant(event) { return !(event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.target.isContentEditable); } function onTogglingTrigger(callback) { addEventListener("click", function(event) { if (eventIsSignificant(event)) { if (event.which <= 1) { var element = findClosestElementWithTagName(event.target, "SUMMARY"); if (element && element.parentNode && element.parentNode.tagName == "DETAILS") { callback(element.parentNode); } } } }, false); addEventListener("keydown", function(event) { if (eventIsSignificant(event)) { if (event.keyCode == 13 || event.keyCode == 32) { var element = findClosestElementWithTagName(event.target, "SUMMARY"); if (element && element.parentNode && element.parentNode.tagName == "DETAILS") { callback(element.parentNode); event.preventDefault(); } } } }, false); } function triggerToggle(element) { var event = document.createEvent("Event"); event.initEvent("toggle", true, false); element.dispatchEvent(event); } function findElementsWithTagName(root, tagName) { return (root.tagName == tagName ? [ root ] : []).concat(typeof root.getElementsByTagName == "function" ? slice.call(root.getElementsByTagName(tagName)) : []); } function findClosestElementWithTagName(element, tagName) { if (typeof element.closest == "function") { return element.closest(tagName); } else { while (element) { if (element.tagName == tagName) { return element; } else { element = element.parentNode; } } } } })(); ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals self CriticalRequestChainRenderer SnippetRenderer Util URL */ /** @typedef {import('./dom.js')} DOM */ const URL_PREFIXES = ['http://', 'https://', 'data:']; class DetailsRenderer { /** * @param {DOM} dom */ constructor(dom) { /** @type {DOM} */ this._dom = dom; /** @type {ParentNode} */ this._templateContext; // eslint-disable-line no-unused-expressions } /** * @param {ParentNode} context */ setTemplateContext(context) { this._templateContext = context; } /** * @param {LH.Audit.Details} details * @return {Element|null} */ render(details) { switch (details.type) { case 'filmstrip': return this._renderFilmstrip(details); case 'list': return this._renderList(details); case 'table': return this._renderTable(details); case 'criticalrequestchain': return CriticalRequestChainRenderer.render(this._dom, this._templateContext, details); case 'opportunity': return this._renderTable(details); // Internal-only details, not for rendering. case 'screenshot': case 'debugdata': return null; default: { // @ts-ignore tsc thinks this unreachable, but ts-ignore for error message just in case. const detailsType = details.type; throw new Error(`Unknown type: ${detailsType}`); } } } /** * @param {{value: number, granularity?: number}} details * @return {Element} */ _renderBytes(details) { // TODO: handle displayUnit once we have something other than 'kb' const value = Util.formatBytesToKB(details.value, details.granularity); return this._renderText(value); } /** * @param {{value: number, granularity?: number, displayUnit?: string}} details * @return {Element} */ _renderMilliseconds(details) { let value = Util.formatMilliseconds(details.value, details.granularity); if (details.displayUnit === 'duration') { value = Util.formatDuration(details.value); } return this._renderText(value); } /** * @param {string} text * @return {HTMLElement} */ _renderTextURL(text) { const url = text; let displayedPath; let displayedHost; let title; try { const parsed = Util.parseURL(url); displayedPath = parsed.file === '/' ? parsed.origin : parsed.file; displayedHost = parsed.file === '/' ? '' : `(${parsed.hostname})`; title = url; } catch (e) { displayedPath = url; } const element = this._dom.createElement('div', 'lh-text__url'); element.appendChild(this._renderText(displayedPath)); if (displayedHost) { const hostElem = this._renderText(displayedHost); hostElem.classList.add('lh-text__url-host'); element.appendChild(hostElem); } if (title) { element.title = url; // set the url on the element's dataset which we use to check 3rd party origins element.dataset.url = url; } return element; } /** * @param {LH.Audit.Details.LinkValue} details * @return {Element} */ _renderLink(details) { const allowedProtocols = ['https:', 'http:']; const url = new URL(details.url); if (!allowedProtocols.includes(url.protocol)) { // Fall back to just the link text if protocol not allowed. return this._renderText(details.text); } const a = this._dom.createElement('a'); a.rel = 'noopener'; a.target = '_blank'; a.textContent = details.text; a.href = url.href; return a; } /** * @param {string} text * @return {Element} */ _renderText(text) { const element = this._dom.createElement('div', 'lh-text'); element.textContent = text; return element; } /** * @param {string} text * @return {Element} */ _renderNumeric(text) { const element = this._dom.createElement('div', 'lh-numeric'); element.textContent = text; return element; } /** * Create small thumbnail with scaled down image asset. * @param {string} details * @return {Element} */ _renderThumbnail(details) { const element = this._dom.createElement('img', 'lh-thumbnail'); const strValue = details; element.src = strValue; element.title = strValue; element.alt = ''; return element; } /** * Render a details item value for embedding in a table. Renders the value * based on the heading's valueType, unless the value itself has a `type` * property to override it. * @param {LH.Audit.Details.TableItem[string] | LH.Audit.Details.OpportunityItem[string]} value * @param {LH.Audit.Details.OpportunityColumnHeading} heading * @return {Element|null} */ _renderTableValue(value, heading) { if (typeof value === 'undefined' || value === null) { return null; } // First deal with the possible object forms of value. if (typeof value === 'object') { // The value's type overrides the heading's for this column. switch (value.type) { case 'code': { return this._renderCode(value.value); } case 'link': { return this._renderLink(value); } case 'node': { return this.renderNode(value); } case 'url': { return this._renderTextURL(value.value); } default: { throw new Error(`Unknown valueType: ${value.type}`); } } } // Next, deal with primitives. switch (heading.valueType) { case 'bytes': { const numValue = Number(value); return this._renderBytes({value: numValue, granularity: 1}); } case 'code': { const strValue = String(value); return this._renderCode(strValue); } case 'ms': { const msValue = { value: Number(value), granularity: heading.granularity, displayUnit: heading.displayUnit, }; return this._renderMilliseconds(msValue); } case 'numeric': { const strValue = String(value); return this._renderNumeric(strValue); } case 'text': { const strValue = String(value); return this._renderText(strValue); } case 'thumbnail': { const strValue = String(value); return this._renderThumbnail(strValue); } case 'timespanMs': { const numValue = Number(value); return this._renderMilliseconds({value: numValue}); } case 'url': { const strValue = String(value); if (URL_PREFIXES.some(prefix => strValue.startsWith(prefix))) { return this._renderTextURL(strValue); } else { // Fall back to <pre> rendering if not actually a URL. return this._renderCode(strValue); } } default: { throw new Error(`Unknown valueType: ${heading.valueType}`); } } } /** * Get the headings of a table-like details object, converted into the * OpportunityColumnHeading type until we have all details use the same * heading format. * @param {LH.Audit.Details.Table|LH.Audit.Details.Opportunity} tableLike * @return {Array<LH.Audit.Details.OpportunityColumnHeading>} header */ _getCanonicalizedTableHeadings(tableLike) { if (tableLike.type === 'opportunity') { return tableLike.headings; } return tableLike.headings.map(heading => { return { key: heading.key, label: heading.text, valueType: heading.itemType, displayUnit: heading.displayUnit, granularity: heading.granularity, }; }); } /** * @param {LH.Audit.Details.Table|LH.Audit.Details.Opportunity} details * @return {Element} */ _renderTable(details) { if (!details.items.length) return this._dom.createElement('span'); const tableElem = this._dom.createElement('table', 'lh-table'); const theadElem = this._dom.createChildOf(tableElem, 'thead'); const theadTrElem = this._dom.createChildOf(theadElem, 'tr'); const headings = this._getCanonicalizedTableHeadings(details); for (const heading of headings) { const valueType = heading.valueType || 'text'; const classes = `lh-table-column--${valueType}`; const labelEl = this._dom.createElement('div', 'lh-text'); labelEl.textContent = heading.label; this._dom.createChildOf(theadTrElem, 'th', classes).appendChild(labelEl); } const tbodyElem = this._dom.createChildOf(tableElem, 'tbody'); for (const row of details.items) { const rowElem = this._dom.createChildOf(tbodyElem, 'tr'); for (const heading of headings) { const value = row[heading.key]; const valueElement = this._renderTableValue(value, heading); if (valueElement) { const classes = `lh-table-column--${heading.valueType}`; this._dom.createChildOf(rowElem, 'td', classes).appendChild(valueElement); } else { this._dom.createChildOf(rowElem, 'td', 'lh-table-column--empty'); } } } return tableElem; } /** * @param {LH.Audit.Details.List} details * @return {Element} */ _renderList(details) { const listContainer = this._dom.createElement('div', 'lh-list'); details.items.forEach(item => { const snippetEl = SnippetRenderer.render(this._dom, this._templateContext, item, this); listContainer.appendChild(snippetEl); }); return listContainer; } /** * @param {LH.Audit.Details.NodeValue} item * @return {Element} * @protected */ renderNode(item) { const element = this._dom.createElement('span', 'lh-node'); if (item.nodeLabel) { const nodeLabelEl = this._dom.createElement('div'); nodeLabelEl.textContent = item.nodeLabel; element.appendChild(nodeLabelEl); } if (item.snippet) { const snippetEl = this._dom.createElement('div'); snippetEl.classList.add('lh-node__snippet'); snippetEl.textContent = item.snippet; element.appendChild(snippetEl); } if (item.selector) { element.title = item.selector; } if (item.path) element.setAttribute('data-path', item.path); if (item.selector) element.setAttribute('data-selector', item.selector); if (item.snippet) element.setAttribute('data-snippet', item.snippet); return element; } /** * @param {LH.Audit.Details.Filmstrip} details * @return {Element} */ _renderFilmstrip(details) { const filmstripEl = this._dom.createElement('div', 'lh-filmstrip'); for (const thumbnail of details.items) { const frameEl = this._dom.createChildOf(filmstripEl, 'div', 'lh-filmstrip__frame'); this._dom.createChildOf(frameEl, 'img', 'lh-filmstrip__thumbnail', { src: thumbnail.data, alt: `Screenshot`, }); } return filmstripEl; } /** * @param {string} text * @return {Element} */ _renderCode(text) { const pre = this._dom.createElement('pre', 'lh-code'); pre.textContent = text; return pre; } } if (typeof module !== 'undefined' && module.exports) { module.exports = DetailsRenderer; } else { self.DetailsRenderer = DetailsRenderer; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /** * @fileoverview This file contains helpers for constructing and rendering the * critical request chains network tree. */ /* globals self Util */ /** @typedef {import('./dom.js')} DOM */ class CriticalRequestChainRenderer { /** * Create render context for critical-request-chain tree display. * @param {LH.Audit.SimpleCriticalRequestNode} tree * @return {{tree: LH.Audit.SimpleCriticalRequestNode, startTime: number, transferSize: number}} */ static initTree(tree) { let startTime = 0; const rootNodes = Object.keys(tree); if (rootNodes.length > 0) { const node = tree[rootNodes[0]]; startTime = node.request.startTime; } return {tree, startTime, transferSize: 0}; } /** * Helper to create context for each critical-request-chain node based on its * parent. Calculates if this node is the last child, whether it has any * children itself and what the tree looks like all the way back up to the root, * so the tree markers can be drawn correctly. * @param {LH.Audit.SimpleCriticalRequestNode} parent * @param {string} id * @param {number} startTime * @param {number} transferSize * @param {Array<boolean>=} treeMarkers * @param {boolean=} parentIsLastChild * @return {CRCSegment} */ static createSegment(parent, id, startTime, transferSize, treeMarkers, parentIsLastChild) { const node = parent[id]; const siblings = Object.keys(parent); const isLastChild = siblings.indexOf(id) === (siblings.length - 1); const hasChildren = !!node.children && Object.keys(node.children).length > 0; // Copy the tree markers so that we don't change by reference. const newTreeMarkers = Array.isArray(treeMarkers) ? treeMarkers.slice(0) : []; // Add on the new entry. if (typeof parentIsLastChild !== 'undefined') { newTreeMarkers.push(!parentIsLastChild); } return { node, isLastChild, hasChildren, startTime, transferSize: transferSize + node.request.transferSize, treeMarkers: newTreeMarkers, }; } /** * Creates the DOM for a tree segment. * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {CRCSegment} segment * @return {Node} */ static createChainNode(dom, tmpl, segment) { const chainsEl = dom.cloneTemplate('#tmpl-lh-crc__chains', tmpl); // Hovering over request shows full URL. dom.find('.crc-node', chainsEl).setAttribute('title', segment.node.request.url); const treeMarkeEl = dom.find('.crc-node__tree-marker', chainsEl); // Construct lines and add spacers for sub requests. segment.treeMarkers.forEach(separator => { if (separator) { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker vert')); treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker')); } else { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker')); treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker')); } }); if (segment.isLastChild) { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker up-right')); treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker right')); } else { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker vert-right')); treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker right')); } if (segment.hasChildren) { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker horiz-down')); } else { treeMarkeEl.appendChild(dom.createElement('span', 'tree-marker right')); } // Fill in url, host, and request size information. const {file, hostname} = Util.parseURL(segment.node.request.url); const treevalEl = dom.find('.crc-node__tree-value', chainsEl); dom.find('.crc-node__tree-file', treevalEl).textContent = `${file}`; dom.find('.crc-node__tree-hostname', treevalEl).textContent = hostname ? `(${hostname})` : ''; if (!segment.hasChildren) { const {startTime, endTime, transferSize} = segment.node.request; const span = dom.createElement('span', 'crc-node__chain-duration'); span.textContent = ' - ' + Util.formatMilliseconds((endTime - startTime) * 1000) + ', '; const span2 = dom.createElement('span', 'crc-node__chain-duration'); span2.textContent = Util.formatBytesToKB(transferSize, 0.01); treevalEl.appendChild(span); treevalEl.appendChild(span2); } return chainsEl; } /** * Recursively builds a tree from segments. * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {CRCSegment} segment * @param {Element} elem Parent element. * @param {LH.Audit.Details.CriticalRequestChain} details */ static buildTree(dom, tmpl, segment, elem, details) { elem.appendChild(CriticalRequestChainRenderer.createChainNode(dom, tmpl, segment)); if (segment.node.children) { for (const key of Object.keys(segment.node.children)) { const childSegment = CriticalRequestChainRenderer.createSegment(segment.node.children, key, segment.startTime, segment.transferSize, segment.treeMarkers, segment.isLastChild); CriticalRequestChainRenderer.buildTree(dom, tmpl, childSegment, elem, details); } } } /** * @param {DOM} dom * @param {ParentNode} templateContext * @param {LH.Audit.Details.CriticalRequestChain} details * @return {Element} */ static render(dom, templateContext, details) { const tmpl = dom.cloneTemplate('#tmpl-lh-crc', templateContext); const containerEl = dom.find('.lh-crc', tmpl); // Fill in top summary. dom.find('.crc-initial-nav', tmpl).textContent = Util.UIStrings.crcInitialNavigation; dom.find('.lh-crc__longest_duration_label', tmpl).textContent = Util.UIStrings.crcLongestDurationLabel; dom.find('.lh-crc__longest_duration', tmpl).textContent = Util.formatMilliseconds(details.longestChain.duration); // Construct visual tree. const root = CriticalRequestChainRenderer.initTree(details.chains); for (const key of Object.keys(root.tree)) { const segment = CriticalRequestChainRenderer.createSegment(root.tree, key, root.startTime, root.transferSize); CriticalRequestChainRenderer.buildTree(dom, tmpl, segment, containerEl, details); } return dom.find('.lh-crc-container', tmpl); } } // Allow Node require()'ing. if (typeof module !== 'undefined' && module.exports) { module.exports = CriticalRequestChainRenderer; } else { self.CriticalRequestChainRenderer = CriticalRequestChainRenderer; } /** @typedef {{ node: LH.Audit.SimpleCriticalRequestNode[string], isLastChild: boolean, hasChildren: boolean, startTime: number, transferSize: number, treeMarkers: Array<boolean> }} CRCSegment */ ; /** * @license Copyright 2019 Google Inc. All Rights Reserved. * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. */ 'use strict'; /* globals self, Util */ /** @typedef {import('./details-renderer')} DetailsRenderer */ /** @enum {number} */ const LineVisibility = { /** Show regardless of whether the snippet is collapsed or expanded */ ALWAYS: 0, WHEN_COLLAPSED: 1, WHEN_EXPANDED: 2, }; /** @enum {number} */ const LineContentType = { /** A line of content */ CONTENT_NORMAL: 0, /** A line of content that's emphasized by setting the CSS background color */ CONTENT_HIGHLIGHTED: 1, /** Use when some lines are hidden, shows the "..." placeholder */ PLACEHOLDER: 2, /** A message about a line of content or the snippet in general */ MESSAGE: 3, }; /** @typedef {{ content: string; lineNumber: string | number; contentType: LineContentType; truncated?: boolean; visibility?: LineVisibility; }} LineDetails */ const classNamesByContentType = { [LineContentType.CONTENT_NORMAL]: ['lh-snippet__line--content'], [LineContentType.CONTENT_HIGHLIGHTED]: [ 'lh-snippet__line--content', 'lh-snippet__line--content-highlighted', ], [LineContentType.PLACEHOLDER]: ['lh-snippet__line--placeholder'], [LineContentType.MESSAGE]: ['lh-snippet__line--message'], }; /** * @param {LH.Audit.Details.SnippetValue['lines']} lines * @param {number} lineNumber * @return {{line?: LH.Audit.Details.SnippetValue['lines'][0], previousLine?: LH.Audit.Details.SnippetValue['lines'][0]}} */ function getLineAndPreviousLine(lines, lineNumber) { return { line: lines.find(l => l.lineNumber === lineNumber), previousLine: lines.find(l => l.lineNumber === lineNumber - 1), }; } /** * @param {LH.Audit.Details.SnippetValue["lineMessages"]} messages * @param {number} lineNumber */ function getMessagesForLineNumber(messages, lineNumber) { return messages.filter(h => h.lineNumber === lineNumber); } /** * @param {LH.Audit.Details.SnippetValue} details * @return {LH.Audit.Details.SnippetValue['lines']} */ function getLinesWhenCollapsed(details) { const SURROUNDING_LINES_TO_SHOW_WHEN_COLLAPSED = 2; return Util.filterRelevantLines( details.lines, details.lineMessages, SURROUNDING_LINES_TO_SHOW_WHEN_COLLAPSED ); } /** * Render snippet of text with line numbers and annotations. * By default we only show a few lines around each annotation and the user * can click "Expand snippet" to show more. * Content lines with annotations are highlighted. */ class SnippetRenderer { /** * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {LH.Audit.Details.SnippetValue} details * @param {DetailsRenderer} detailsRenderer * @param {function} toggleExpandedFn * @return {DocumentFragment} */ static renderHeader(dom, tmpl, details, detailsRenderer, toggleExpandedFn) { const linesWhenCollapsed = getLinesWhenCollapsed(details); const canExpand = linesWhenCollapsed.length < details.lines.length; const header = dom.cloneTemplate('#tmpl-lh-snippet__header', tmpl); dom.find('.lh-snippet__title', header).textContent = details.title; const { snippetCollapseButtonLabel, snippetExpandButtonLabel, } = Util.UIStrings; dom.find( '.lh-snippet__btn-label-collapse', header ).textContent = snippetCollapseButtonLabel; dom.find( '.lh-snippet__btn-label-expand', header ).textContent = snippetExpandButtonLabel; const toggleExpandButton = dom.find('.lh-snippet__toggle-expand', header); // If we're already showing all the available lines of the snippet, we don't need an // expand/collapse button and can remove it from the DOM. // If we leave the button in though, wire up the click listener to toggle visibility! if (!canExpand) { toggleExpandButton.remove(); } else { toggleExpandButton.addEventListener('click', () => toggleExpandedFn()); } // We only show the source node of the snippet in DevTools because then the user can // access the full element detail. Just being able to see the outer HTML isn't very useful. if (details.node && dom.isDevTools()) { const nodeContainer = dom.find('.lh-snippet__node', header); nodeContainer.appendChild(detailsRenderer.renderNode(details.node)); } return header; } /** * Renders a line (text content, message, or placeholder) as a DOM element. * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {LineDetails} lineDetails * @return {Element} */ static renderSnippetLine( dom, tmpl, {content, lineNumber, truncated, contentType, visibility} ) { const clonedTemplate = dom.cloneTemplate('#tmpl-lh-snippet__line', tmpl); const contentLine = dom.find('.lh-snippet__line', clonedTemplate); const {classList} = contentLine; classNamesByContentType[contentType].forEach(typeClass => classList.add(typeClass) ); if (visibility === LineVisibility.WHEN_COLLAPSED) { classList.add('lh-snippet__show-if-collapsed'); } else if (visibility === LineVisibility.WHEN_EXPANDED) { classList.add('lh-snippet__show-if-expanded'); } const lineContent = content + (truncated ? '…' : ''); const lineContentEl = dom.find('.lh-snippet__line code', contentLine); if (contentType === LineContentType.MESSAGE) { lineContentEl.appendChild(dom.convertMarkdownLinkSnippets(lineContent)); } else { lineContentEl.textContent = lineContent; } dom.find( '.lh-snippet__line-number', contentLine ).textContent = lineNumber.toString(); return contentLine; } /** * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {{message: string}} message * @return {Element} */ static renderMessage(dom, tmpl, message) { return SnippetRenderer.renderSnippetLine(dom, tmpl, { lineNumber: ' ', content: message.message, contentType: LineContentType.MESSAGE, }); } /** * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {LineVisibility} visibility * @return {Element} */ static renderOmittedLinesPlaceholder(dom, tmpl, visibility) { return SnippetRenderer.renderSnippetLine(dom, tmpl, { lineNumber: '…', content: '', visibility, contentType: LineContentType.PLACEHOLDER, }); } /** * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {LH.Audit.Details.SnippetValue} details * @return {DocumentFragment} */ static renderSnippetContent(dom, tmpl, details) { const template = dom.cloneTemplate('#tmpl-lh-snippet__content', tmpl); const snippetEl = dom.find('.lh-snippet__snippet-inner', template); // First render messages that don't belong to specific lines details.generalMessages.forEach(m => snippetEl.append(SnippetRenderer.renderMessage(dom, tmpl, m)) ); // Then render the lines and their messages, as well as placeholders where lines are omitted snippetEl.append(SnippetRenderer.renderSnippetLines(dom, tmpl, details)); return template; } /** * @param {DOM} dom * @param {DocumentFragment} tmpl * @param {LH.Audit.Details.SnippetValue} details * @return {DocumentFragment} */ static renderSnippetLines(dom, tmpl, details) { const {lineMessages, generalMessages, lineCount, lines} = details; const linesWhenCollapsed = getLinesWhenCollapsed(details); const hasOnlyGeneralMessages = generalMessages.length > 0 && lineMessages.length === 0; const lineContainer = dom.createFragment(); // When a line is not shown in the collapsed state we try to see if we also need an // omitted lines placeholder for the expanded state, rather than rendering two separate // placeholders. let hasPendingOmittedLinesPlaceholderForCollapsedState = false; for (let lineNumber = 1; lineNumber <= lineCount; lineNumber++) { const {line, previousLine} = getLineAndPreviousLine(lines, lineNumber); const { line: lineWhenCollapsed, previousLine: previousLineWhenCollapsed, } = getLineAndPreviousLine(linesWhenCollapsed, lineNumber); const showLineWhenCollapsed = !!lineWhenCollapsed; const showPreviousLineWhenCollapsed = !!previousLineWhenCollapsed; // If we went from showing lines in the collapsed state to not showing them // we need to render a placeholder if (showPreviousLineWhenCollapsed && !showLineWhenCollapsed) { hasPendingOmittedLinesPlaceholderForCollapsedState = true; } // If we are back to lines being visible in the collapsed and the placeholder // hasn't been rendered yet then render it now if ( showLineWhenCollapsed && hasPendingOmittedLinesPlaceholderForCollapsedState ) { lineContainer.append( SnippetRenderer.renderOmittedLinesPlaceholder( dom, tmpl, LineVisibility.WHEN_COLLAPSED ) ); hasPendingOmittedLinesPlaceholderForCollapsedState = false; } // Render omitted lines placeholder if we have not already rendered one for this gap const isFirstOmittedLineWhenExpanded = !line && !!previousLine; const isFirstLineOverallAndIsOmittedWhenExpanded = !line && lineNumber === 1; if ( isFirstOmittedLineWhenExpanded || isFirstLineOverallAndIsOmittedWhenExpanded ) { // In the collapsed state we don't show omitted lines placeholders around // the edges of the snippet const hasRenderedAllLinesVisibleWhenCollapsed = !linesWhenCollapsed.some( l => l.lineNumber > lineNumber ); const onlyShowWhenExpanded = hasRenderedAllLinesVisibleWhenCollapsed || lineNumber === 1; lineContainer.append( SnippetRenderer.renderOmittedLinesPlaceholder( dom, tmpl, onlyShowWhenExpanded ? LineVisibility.WHEN_EXPANDED : LineVisibility.ALWAYS ) ); hasPendingOmittedLinesPlaceholderForCollapsedState = false; } if (!line) { // Can't render the line if we don't know its content (instead we've rendered a placeholder) continue; } // Now render the line and any messages const messages = getMessagesForLineNumber(lineMessages, lineNumber); const highlightLine = messages.length > 0 || hasOnlyGeneralMessages; const contentLineDetails = Object.assign({}, line, { contentType: highlightLine ? LineContentType.CONTENT_HIGHLIGHTED : LineContentType.CONTENT_NORMAL, visibility: lineWhenCollapsed ? LineVisibility.ALWAYS : LineVisibility.WHEN_EXPANDED, }); lineContainer.append( SnippetRenderer.renderSnippetLine(dom, tmpl, contentLineDetails) ); messages.forEach(message => { lineContainer.append(SnippetRenderer.renderMessage(dom, tmpl, message)); }); } return lineContainer; } /** * @param {DOM} dom * @param {ParentNode} templateContext * @param {LH.Audit.Details.SnippetValue} details * @param {DetailsRenderer} detailsRenderer * @return {Element} */ static render(dom, templateContext, details, detailsRenderer) { const tmpl = dom.cloneTemplate('#tmpl-lh-snippet', templateContext); const snippetEl = dom.find('.lh-snippet', tmpl); const header = SnippetRenderer.renderHeader( dom, tmpl, details, detailsRenderer, () => snippetEl.classList.toggle('lh-snippet--expanded') ); const content = SnippetRenderer.renderSnippetContent(dom, tmpl, details); snippetEl.append(header, content); return snippetEl; } } // Allow Node require()'ing. if (typeof module !== 'undefined' && module.exports) { module.exports = SnippetRenderer; } else { self.SnippetRenderer = SnippetRenderer; } ; /** * @license Copyright 2017 Google Inc. All Rights Reserved. * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 * Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. */ 'use strict'; /* global URL */ /** * @fileoverview * @suppress {reportUnknownTypes} */ /** * Generate a filenamePrefix of hostname_YYYY-MM-DD_HH-MM-SS * Date/time uses the local timezone, however Node has unreliable ICU * support, so we must construct a YYYY-MM-DD date format manually. :/ * @param {{finalUrl: string, fetchTime: string}} lhr * @return {string} */ function getFilenamePrefix(lhr) { const hostname = new URL(lhr.finalUrl).hostname; const date = (lhr.fetchTime && new Date(lhr.fetchTime)) || new Date(); const timeStr = date.toLocaleTimeString('en-US', {hour12: false}); const dateParts = date.toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', }).split('/'); // @ts-ignore - parts exists dateParts.unshift(dateParts.pop()); const dateStr = dateParts.join('-'); const filenamePrefix = `${hostname}_${dateStr}_${timeStr}`; // replace characters that are unfriendly to filenames return filenamePrefix.replace(/[/?<>\\:*|":]/g, '-'); } // don't attempt to export in the browser. if (typeof module !== 'undefined' && module.exports) { module.exports = {getFilenamePrefix}; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /** * Logs messages via a UI butter. */ class Logger { /** * @param {Element} element */ constructor(element) { /** @type {Element} */ this.el = element; this._id = undefined; } /** * Shows a butter bar. * @param {string} msg The message to show. * @param {boolean=} autoHide True to hide the message after a duration. * Default is true. */ log(msg, autoHide = true) { this._id && clearTimeout(this._id); this.el.textContent = msg; this.el.classList.add('show'); if (autoHide) { this._id = setTimeout(_ => { this.el.classList.remove('show'); }, 7000); } } /** * @param {string} msg */ warn(msg) { this.log('Warning: ' + msg); } /** * @param {string} msg */ error(msg) { this.log(msg); // Rethrow to make sure it's auditable as an error, but in a setTimeout so page // recovers gracefully and user can try loading a report again. setTimeout(_ => { throw new Error(msg); }, 0); } /** * Explicitly hides the butter bar. */ hide() { this._id && clearTimeout(this._id); this.el.classList.remove('show'); } } if (typeof module !== 'undefined' && module.exports) { module.exports = Logger; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* eslint-env browser */ /** * @fileoverview Adds export button, print, and other dynamic functionality to * the report. */ /* globals getFilenamePrefix Util */ /** * @param {HTMLTableElement} tableEl * @return {Array<HTMLTableRowElement>} */ function getTableRows(tableEl) { return Array.from(tableEl.tBodies[0].rows); } class ReportUIFeatures { /** * @param {DOM} dom */ constructor(dom) { /** @type {LH.Result} */ this.json; // eslint-disable-line no-unused-expressions /** @type {DOM} */ this._dom = dom; /** @type {Document} */ this._document = this._dom.document(); /** @type {ParentNode} */ this._templateContext = this._dom.document(); /** @type {boolean} */ this._copyAttempt = false; /** @type {HTMLElement} */ this.exportButton; // eslint-disable-line no-unused-expressions /** @type {HTMLElement} */ this.topbarEl; // eslint-disable-line no-unused-expressions /** @type {HTMLElement} */ this.scoreScaleEl; // eslint-disable-line no-unused-expressions /** @type {HTMLElement} */ this.stickyHeaderEl; // eslint-disable-line no-unused-expressions /** @type {HTMLElement} */ this.highlightEl; // eslint-disable-line no-unused-expressions this.onMediaQueryChange = this.onMediaQueryChange.bind(this); this.onCopy = this.onCopy.bind(this); this.onExportButtonClick = this.onExportButtonClick.bind(this); this.onExport = this.onExport.bind(this); this.onKeyDown = this.onKeyDown.bind(this); this.onKeyUp = this.onKeyUp.bind(this); this.onChevronClick = this.onChevronClick.bind(this); this.collapseAllDetails = this.collapseAllDetails.bind(this); this.expandAllDetails = this.expandAllDetails.bind(this); this._toggleDarkTheme = this._toggleDarkTheme.bind(this); this._updateStickyHeaderOnScroll = this._updateStickyHeaderOnScroll.bind(this); } /** * Adds export button, print, and other functionality to the report. The method * should be called whenever the report needs to be re-rendered. * @param {LH.Result} report */ initFeatures(report) { this.json = report; this._setupMediaQueryListeners(); this._setupExportButton(); this._setupThirdPartyFilter(); this._setUpCollapseDetailsAfterPrinting(); this._resetUIState(); this._document.addEventListener('keyup', this.onKeyUp); this._document.addEventListener('copy', this.onCopy); const topbarLogo = this._dom.find('.lh-topbar__logo', this._document); topbarLogo.addEventListener('click', () => this._toggleDarkTheme()); let turnOffTheLights = false; // Do not query the system preferences for DevTools - DevTools should only apply dark theme // if dark is selected in the settings panel. if (!this._dom.isDevTools() && window.matchMedia('(prefers-color-scheme: dark)').matches) { turnOffTheLights = true; } // Fireworks. const scoresAll100 = Object.values(report.categories).every(cat => cat.score === 1); const hasAllCoreCategories = Object.keys(report.categories).filter(id => !Util.isPluginCategory(id)).length >= 5; if (scoresAll100 && hasAllCoreCategories) { turnOffTheLights = true; this._enableFireworks(); } if (turnOffTheLights) { this._toggleDarkTheme(true); } // There is only a sticky header when at least 2 categories are present. if (Object.keys(this.json.categories).length >= 2) { this._setupStickyHeaderElements(); const containerEl = this._dom.find('.lh-container', this._document); const elToAddScrollListener = this._getScrollParent(containerEl); elToAddScrollListener.addEventListener('scroll', this._updateStickyHeaderOnScroll); // Use ResizeObserver where available. // TODO: there is an issue with incorrect position numbers and, as a result, performance // issues due to layout thrashing. // See https://github.com/GoogleChrome/lighthouse/pull/9023/files#r288822287 for details. // For now, limit to DevTools. if (this._dom.isDevTools()) { const resizeObserver = new window.ResizeObserver(this._updateStickyHeaderOnScroll); resizeObserver.observe(containerEl); } else { window.addEventListener('resize', this._updateStickyHeaderOnScroll); } } // Show the metric descriptions by default when there is an error. const hasMetricError = report.categories.performance && report.categories.performance.auditRefs .some(audit => Boolean(audit.group === 'metrics' && report.audits[audit.id].errorMessage)); if (hasMetricError) { const toggleInputEl = /** @type {HTMLInputElement} */ ( this._dom.find('.lh-metrics-toggle__input', this._document)); toggleInputEl.checked = true; } } /** * Define a custom element for <templates> to be extracted from. For example: * this.setTemplateContext(new DOMParser().parseFromString(htmlStr, 'text/html')) * @param {ParentNode} context */ setTemplateContext(context) { this._templateContext = context; } /** * Finds the first scrollable ancestor of `element`. Falls back to the document. * @param {HTMLElement} element * @return {Node} */ _getScrollParent(element) { const {overflowY} = window.getComputedStyle(element); const isScrollable = overflowY !== 'visible' && overflowY !== 'hidden'; if (isScrollable) { return element; } if (element.parentElement) { return this._getScrollParent(element.parentElement); } return document; } _enableFireworks() { const scoresContainer = this._dom.find('.lh-scores-container', this._document); scoresContainer.classList.add('score100'); scoresContainer.addEventListener('click', _ => { scoresContainer.classList.toggle('fireworks-paused'); }); } /** * Fires a custom DOM event on target. * @param {string} name Name of the event. * @param {Node=} target DOM node to fire the event on. * @param {*=} detail Custom data to include. */ _fireEventOn(name, target = this._document, detail) { const event = new CustomEvent(name, detail ? {detail} : undefined); target.dispatchEvent(event); } _setupMediaQueryListeners() { const mediaQuery = self.matchMedia('(max-width: 500px)'); mediaQuery.addListener(this.onMediaQueryChange); // Ensure the handler is called on init this.onMediaQueryChange(mediaQuery); } /** * Handle media query change events. * @param {MediaQueryList|MediaQueryListEvent} mql */ onMediaQueryChange(mql) { const root = this._dom.find('.lh-root', this._document); root.classList.toggle('lh-narrow', mql.matches); } _setupExportButton() { this.exportButton = this._dom.find('.lh-export__button', this._document); this.exportButton.addEventListener('click', this.onExportButtonClick); const dropdown = this._dom.find('.lh-export__dropdown', this._document); dropdown.addEventListener('click', this.onExport); } _setupThirdPartyFilter() { // Some audits should not display the third party filter option. const thirdPartyFilterAuditExclusions = [ // This audit deals explicitly with third party resources. 'uses-rel-preconnect', ]; // Get all tables with a text url column. /** @type {Array<HTMLTableElement>} */ const tables = Array.from(this._document.querySelectorAll('.lh-table')); const tablesWithUrls = tables .filter(el => el.querySelector('td.lh-table-column--url')) .filter(el => { const containingAudit = el.closest('.lh-audit'); if (!containingAudit) throw new Error('.lh-table not within audit'); return !thirdPartyFilterAuditExclusions.includes(containingAudit.id); }); tablesWithUrls.forEach((tableEl, index) => { const urlItems = this._getUrlItems(tableEl); const thirdPartyRows = this._getThirdPartyRows(tableEl, urlItems, this.json.finalUrl); // If all or none of the rows are 3rd party, no checkbox! if (thirdPartyRows.size === urlItems.length || !thirdPartyRows.size) return; // create input box const filterTemplate = this._dom.cloneTemplate('#tmpl-lh-3p-filter', this._templateContext); const filterInput = this._dom.find('input', filterTemplate); const id = `lh-3p-filter-label--${index}`; filterInput.id = id; filterInput.addEventListener('change', e => { // Remove rows from the dom and keep track of them to re-add on uncheck. // Why removing instead of hiding? To keep nth-child(even) background-colors working. if (e.target instanceof HTMLInputElement && !e.target.checked) { for (const row of thirdPartyRows.values()) { row.remove(); } } else { // Add row elements back to original positions. for (const [position, row] of thirdPartyRows.entries()) { const childrenArr = getTableRows(tableEl); tableEl.tBodies[0].insertBefore(row, childrenArr[position]); } } }); this._dom.find('label', filterTemplate).setAttribute('for', id); this._dom.find('.lh-3p-filter-count', filterTemplate).textContent = `${thirdPartyRows.size}`; this._dom.find('.lh-3p-ui-string', filterTemplate).textContent = Util.UIStrings.thirdPartyResourcesLabel; // Finally, add checkbox to the DOM. if (!tableEl.parentNode) return; // Keep tsc happy. tableEl.parentNode.insertBefore(filterTemplate, tableEl); }); } /** * From a table with URL entries, finds the rows containing third-party URLs * and returns a Map of those rows, mapping from row index to row Element. * @param {HTMLTableElement} el * @param {string} finalUrl * @param {Array<HTMLElement>} urlItems * @return {Map<number, HTMLTableRowElement>} */ _getThirdPartyRows(el, urlItems, finalUrl) { const finalUrlRootDomain = Util.getRootDomain(finalUrl); /** @type {Map<number, HTMLTableRowElement>} */ const thirdPartyRows = new Map(); for (const urlItem of urlItems) { const datasetUrl = urlItem.dataset.url; if (!datasetUrl) continue; const isThirdParty = Util.getRootDomain(datasetUrl) !== finalUrlRootDomain; if (!isThirdParty) continue; const urlRowEl = urlItem.closest('tr'); if (urlRowEl) { const rowPosition = getTableRows(el).indexOf(urlRowEl); thirdPartyRows.set(rowPosition, urlRowEl); } } return thirdPartyRows; } /** * From a table, finds and returns URL items. * @param {HTMLTableElement} tableEl * @return {Array<HTMLElement>} */ _getUrlItems(tableEl) { return this._dom.findAll('.lh-text__url', tableEl); } _setupStickyHeaderElements() { this.topbarEl = this._dom.find('.lh-topbar', this._document); this.scoreScaleEl = this._dom.find('.lh-scorescale', this._document); this.stickyHeaderEl = this._dom.find('.lh-sticky-header', this._document); // Position highlighter at first gauge; will be transformed on scroll. const firstGauge = this._dom.find('.lh-gauge__wrapper', this.stickyHeaderEl); this.highlightEl = this._dom.createChildOf(firstGauge, 'div', 'lh-highlighter'); } /** * Handle copy events. * @param {ClipboardEvent} e */ onCopy(e) { // Only handle copy button presses (e.g. ignore the user copying page text). if (this._copyAttempt) { // We want to write our own data to the clipboard, not the user's text selection. e.preventDefault(); e.clipboardData.setData('text/plain', JSON.stringify(this.json, null, 2)); this._fireEventOn('lh-log', this._document, { cmd: 'log', msg: 'Report JSON copied to clipboard', }); } this._copyAttempt = false; } /** * Copies the report JSON to the clipboard (if supported by the browser). */ onCopyButtonClick() { this._fireEventOn('lh-analytics', this._document, { cmd: 'send', fields: {hitType: 'event', eventCategory: 'report', eventAction: 'copy'}, }); try { if (this._document.queryCommandSupported('copy')) { this._copyAttempt = true; // Note: In Safari 10.0.1, execCommand('copy') returns true if there's // a valid text selection on the page. See http://caniuse.com/#feat=clipboard. if (!this._document.execCommand('copy')) { this._copyAttempt = false; // Prevent event handler from seeing this as a copy attempt. this._fireEventOn('lh-log', this._document, { cmd: 'warn', msg: 'Your browser does not support copy to clipboard.', }); } } } catch (/** @type {Error} */ e) { this._copyAttempt = false; this._fireEventOn('lh-log', this._document, {cmd: 'log', msg: e.message}); } } onChevronClick() { const toggle = this._dom.find('.lh-config__settings-toggle', this._document); if (toggle.hasAttribute('open')) { toggle.removeAttribute('open'); } else { toggle.setAttribute('open', 'true'); } } closeExportDropdown() { this.exportButton.classList.remove('active'); } /** * Click handler for export button. * @param {Event} e */ onExportButtonClick(e) { e.preventDefault(); this.exportButton.classList.toggle('active'); this._document.addEventListener('keydown', this.onKeyDown); } /** * Resets the state of page before capturing the page for export. * When the user opens the exported HTML page, certain UI elements should * be in their closed state (not opened) and the templates should be unstamped. */ _resetUIState() { this.closeExportDropdown(); this._dom.resetTemplates(); } /** * Handler for "export as" button. * @param {Event} e */ onExport(e) { e.preventDefault(); const el = /** @type {?Element} */ (e.target); if (!el || !el.hasAttribute('data-action')) { return; } switch (el.getAttribute('data-action')) { case 'copy': this.onCopyButtonClick(); break; case 'print-summary': this.collapseAllDetails(); this.closeExportDropdown(); self.print(); break; case 'print-expanded': this.expandAllDetails(); this.closeExportDropdown(); self.print(); break; case 'save-json': { const jsonStr = JSON.stringify(this.json, null, 2); this._saveFile(new Blob([jsonStr], {type: 'application/json'})); break; } case 'save-html': { const htmlStr = this.getReportHtml(); try { this._saveFile(new Blob([htmlStr], {type: 'text/html'})); } catch (/** @type {Error} */ e) { this._fireEventOn('lh-log', this._document, { cmd: 'error', msg: 'Could not export as HTML. ' + e.message, }); } break; } case 'open-viewer': { const viewerPath = '/lighthouse/viewer/'; ReportUIFeatures.openTabAndSendJsonReport(this.json, viewerPath); break; } case 'save-gist': { this.saveAsGist(); break; } case 'toggle-dark': { this._toggleDarkTheme(); break; } } this.closeExportDropdown(); this._document.removeEventListener('keydown', this.onKeyDown); } /** * Keydown handler for the document. * @param {KeyboardEvent} e */ onKeyDown(e) { if (e.keyCode === 27) { // ESC this.closeExportDropdown(); } } /** * Keyup handler for the document. * @param {KeyboardEvent} e */ onKeyUp(e) { // Ctrl+P - Expands audit details when user prints via keyboard shortcut. if ((e.ctrlKey || e.metaKey) && e.keyCode === 80) { this.closeExportDropdown(); } } /** * Opens a new tab to the online viewer and sends the local page's JSON results * to the online viewer using postMessage. * @param {LH.Result} reportJson * @param {string} viewerPath * @protected */ static openTabAndSendJsonReport(reportJson, viewerPath) { const VIEWER_ORIGIN = 'https://googlechrome.github.io'; // Chrome doesn't allow us to immediately postMessage to a popup right // after it's created. Normally, we could also listen for the popup window's // load event, however it is cross-domain and won't fire. Instead, listen // for a message from the target app saying "I'm open". const json = reportJson; window.addEventListener('message', function msgHandler(messageEvent) { if (messageEvent.origin !== VIEWER_ORIGIN) { return; } if (popup && messageEvent.data.opened) { popup.postMessage({lhresults: json}, VIEWER_ORIGIN); window.removeEventListener('message', msgHandler); } }); // The popup's window.name is keyed by version+url+fetchTime, so we reuse/select tabs correctly // @ts-ignore - If this is a v2 LHR, use old `generatedTime`. const fallbackFetchTime = /** @type {string} */ (json.generatedTime); const fetchTime = json.fetchTime || fallbackFetchTime; const windowName = `${json.lighthouseVersion}-${json.requestedUrl}-${fetchTime}`; const popup = window.open(`${VIEWER_ORIGIN}${viewerPath}`, windowName); } /** * Expands all audit `<details>`. * Ideally, a print stylesheet could take care of this, but CSS has no way to * open a `<details>` element. */ expandAllDetails() { const details = /** @type {Array<HTMLDetailsElement>} */ (this._dom.findAll( '.lh-categories details', this._document)); details.map(detail => detail.open = true); } /** * Collapses all audit `<details>`. * open a `<details>` element. */ collapseAllDetails() { const details = /** @type {Array<HTMLDetailsElement>} */ (this._dom.findAll( '.lh-categories details', this._document)); details.map(detail => detail.open = false); } /** * Sets up listeners to collapse audit `<details>` when the user closes the * print dialog, all `<details>` are collapsed. */ _setUpCollapseDetailsAfterPrinting() { // FF and IE implement these old events. if ('onbeforeprint' in self) { self.addEventListener('afterprint', this.collapseAllDetails); } else { const win = /** @type {Window} */ (self); // Note: FF implements both window.onbeforeprint and media listeners. However, // it doesn't matchMedia doesn't fire when matching 'print'. win.matchMedia('print').addListener(mql => { if (mql.matches) { this.expandAllDetails(); } else { this.collapseAllDetails(); } }); } } /** * Returns the html that recreates this report. * @return {string} * @protected */ getReportHtml() { this._resetUIState(); return this._document.documentElement.outerHTML; } /** * Save json as a gist. Unimplemented in base UI features. * @protected */ saveAsGist() { throw new Error('Cannot save as gist from base report'); } /** * Downloads a file (blob) using a[download]. * @param {Blob|File} blob The file to save. * @private */ _saveFile(blob) { const filename = getFilenamePrefix({ finalUrl: this.json.finalUrl, fetchTime: this.json.fetchTime, }); const ext = blob.type.match('json') ? '.json' : '.html'; const href = URL.createObjectURL(blob); const a = this._dom.createElement('a'); a.download = `${filename}${ext}`; a.href = href; this._document.body.appendChild(a); // Firefox requires anchor to be in the DOM. a.click(); // cleanup. this._document.body.removeChild(a); setTimeout(_ => URL.revokeObjectURL(href), 500); } /** * @private * @param {boolean} [force] */ _toggleDarkTheme(force) { const el = this._dom.find('.lh-vars', this._document); // This seems unnecessary, but in DevTools, passing "undefined" as the second // parameter acts like passing "false". // https://github.com/ChromeDevTools/devtools-frontend/blob/dd6a6d4153647c2a4203c327c595692c5e0a4256/front_end/dom_extension/DOMExtension.js#L809-L819 if (typeof force === 'undefined') { el.classList.toggle('dark'); } else { el.classList.toggle('dark', force); } } _updateStickyHeaderOnScroll() { // Show sticky header when the score scale begins to go underneath the topbar. const topbarBottom = this.topbarEl.getBoundingClientRect().bottom; const scoreScaleTop = this.scoreScaleEl.getBoundingClientRect().top; const showStickyHeader = topbarBottom >= scoreScaleTop; // Highlight mini gauge when section is in view. // In view = the last category that starts above the middle of the window. const categoryEls = Array.from(this._document.querySelectorAll('.lh-category')); const categoriesAboveTheMiddle = categoryEls.filter(el => el.getBoundingClientRect().top - window.innerHeight / 2 < 0); const highlightIndex = categoriesAboveTheMiddle.length > 0 ? categoriesAboveTheMiddle.length - 1 : 0; // Category order matches gauge order in sticky header. const gaugeWrapperEls = this.stickyHeaderEl.querySelectorAll('.lh-gauge__wrapper'); const gaugeToHighlight = gaugeWrapperEls[highlightIndex]; const origin = gaugeWrapperEls[0].getBoundingClientRect().left; const offset = gaugeToHighlight.getBoundingClientRect().left - origin; // Mutate at end to avoid layout thrashing. this.highlightEl.style.transform = `translate(${offset}px)`; this.stickyHeaderEl.classList.toggle('lh-sticky-header--visible', showStickyHeader); } } if (typeof module !== 'undefined' && module.exports) { module.exports = ReportUIFeatures; } else { self.ReportUIFeatures = ReportUIFeatures; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals self, Util */ /** @typedef {import('./dom.js')} DOM */ /** @typedef {import('./report-renderer.js')} ReportRenderer */ /** @typedef {import('./details-renderer.js')} DetailsRenderer */ /** @typedef {import('./util.js')} Util */ /** @typedef {'failed'|'warning'|'manual'|'passed'|'notApplicable'} TopLevelClumpId */ class CategoryRenderer { /** * @param {DOM} dom * @param {DetailsRenderer} detailsRenderer */ constructor(dom, detailsRenderer) { /** @type {DOM} */ this.dom = dom; /** @type {DetailsRenderer} */ this.detailsRenderer = detailsRenderer; /** @type {ParentNode} */ this.templateContext = this.dom.document(); this.detailsRenderer.setTemplateContext(this.templateContext); } /** * Display info per top-level clump. Define on class to avoid race with Util init. */ get _clumpTitles() { return { warning: Util.UIStrings.warningAuditsGroupTitle, manual: Util.UIStrings.manualAuditsGroupTitle, passed: Util.UIStrings.passedAuditsGroupTitle, notApplicable: Util.UIStrings.notApplicableAuditsGroupTitle, }; } /** * @param {LH.ReportResult.AuditRef} audit * @return {Element} */ renderAudit(audit) { const tmpl = this.dom.cloneTemplate('#tmpl-lh-audit', this.templateContext); return this.populateAuditValues(audit, tmpl); } /** * Populate an DOM tree with audit details. Used by renderAudit and renderOpportunity * @param {LH.ReportResult.AuditRef} audit * @param {DocumentFragment} tmpl * @return {Element} */ populateAuditValues(audit, tmpl) { const auditEl = this.dom.find('.lh-audit', tmpl); auditEl.id = audit.result.id; const scoreDisplayMode = audit.result.scoreDisplayMode; if (audit.result.displayValue) { this.dom.find('.lh-audit__display-text', auditEl).textContent = audit.result.displayValue; } const titleEl = this.dom.find('.lh-audit__title', auditEl); titleEl.appendChild(this.dom.convertMarkdownCodeSnippets(audit.result.title)); this.dom.find('.lh-audit__description', auditEl) .appendChild(this.dom.convertMarkdownLinkSnippets(audit.result.description)); if (audit.stackPacks) { audit.stackPacks.forEach(pack => { const packElm = this.dom.createElement('div'); packElm.classList.add('lh-audit__stackpack'); const packElmImg = this.dom.createElement('img'); packElmImg.classList.add('lh-audit__stackpack__img'); packElmImg.src = pack.iconDataURL; packElmImg.alt = pack.title; packElm.appendChild(packElmImg); packElm.appendChild(this.dom.convertMarkdownLinkSnippets(pack.description)); this.dom.find('.lh-audit__stackpacks', auditEl) .appendChild(packElm); }); } const header = /** @type {HTMLDetailsElement} */ (this.dom.find('details', auditEl)); if (audit.result.details) { const elem = this.detailsRenderer.render(audit.result.details); if (elem) { elem.classList.add('lh-details'); header.appendChild(elem); } } // Add chevron SVG to the end of the summary this.dom.find('.lh-chevron-container', auditEl).appendChild(this._createChevron()); this._setRatingClass(auditEl, audit.result.score, scoreDisplayMode); if (audit.result.scoreDisplayMode === 'error') { auditEl.classList.add(`lh-audit--error`); const textEl = this.dom.find('.lh-audit__display-text', auditEl); textEl.textContent = Util.UIStrings.errorLabel; textEl.classList.add('tooltip-boundary'); const tooltip = this.dom.createChildOf(textEl, 'div', 'tooltip tooltip--error'); tooltip.textContent = audit.result.errorMessage || Util.UIStrings.errorMissingAuditInfo; } else if (audit.result.explanation) { const explEl = this.dom.createChildOf(titleEl, 'div', 'lh-audit-explanation'); explEl.textContent = audit.result.explanation; } const warnings = audit.result.warnings; if (!warnings || warnings.length === 0) return auditEl; // Add list of warnings or singular warning const warningsEl = this.dom.createChildOf(titleEl, 'div', 'lh-warnings'); this.dom.createChildOf(warningsEl, 'span').textContent = Util.UIStrings.warningHeader; if (warnings.length === 1) { warningsEl.appendChild(this.dom.document().createTextNode(warnings.join(''))); } else { const warningsUl = this.dom.createChildOf(warningsEl, 'ul'); for (const warning of warnings) { const item = this.dom.createChildOf(warningsUl, 'li'); item.textContent = warning; } } return auditEl; } /** * @return {HTMLElement} */ _createChevron() { const chevronTmpl = this.dom.cloneTemplate('#tmpl-lh-chevron', this.templateContext); const chevronEl = this.dom.find('.lh-chevron', chevronTmpl); return chevronEl; } /** * @param {Element} element DOM node to populate with values. * @param {number|null} score * @param {string} scoreDisplayMode * @return {Element} */ _setRatingClass(element, score, scoreDisplayMode) { const rating = Util.calculateRating(score, scoreDisplayMode); element.classList.add(`lh-audit--${scoreDisplayMode.toLowerCase()}`); if (scoreDisplayMode !== 'informative') { element.classList.add(`lh-audit--${rating}`); } return element; } /** * @param {LH.ReportResult.Category} category * @param {Record<string, LH.Result.ReportGroup>} groupDefinitions * @return {Element} */ renderCategoryHeader(category, groupDefinitions) { const tmpl = this.dom.cloneTemplate('#tmpl-lh-category-header', this.templateContext); const gaugeContainerEl = this.dom.find('.lh-score__gauge', tmpl); const gaugeEl = this.renderScoreGauge(category, groupDefinitions); gaugeContainerEl.appendChild(gaugeEl); if (category.description) { const descEl = this.dom.convertMarkdownLinkSnippets(category.description); this.dom.find('.lh-category-header__description', tmpl).appendChild(descEl); } return /** @type {Element} */ (tmpl.firstElementChild); } /** * Renders the group container for a group of audits. Individual audit elements can be added * directly to the returned element. * @param {LH.Result.ReportGroup} group * @return {Element} */ renderAuditGroup(group) { const groupEl = this.dom.createElement('div', 'lh-audit-group'); const auditGroupHeader = this.dom.createElement('div', 'lh-audit-group__header'); this.dom.createChildOf(auditGroupHeader, 'span', 'lh-audit-group__title') .textContent = group.title; if (group.description) { const descriptionEl = this.dom.convertMarkdownLinkSnippets(group.description); descriptionEl.classList.add('lh-audit-group__description'); auditGroupHeader.appendChild(descriptionEl); } groupEl.appendChild(auditGroupHeader); return groupEl; } /** * Takes an array of auditRefs, groups them if requested, then returns an * array of audit and audit-group elements. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @param {Object<string, LH.Result.ReportGroup>} groupDefinitions * @return {Array<Element>} */ _renderGroupedAudits(auditRefs, groupDefinitions) { // Audits grouped by their group (or under notAGroup). /** @type {Map<string, Array<LH.ReportResult.AuditRef>>} */ const grouped = new Map(); // Add audits without a group first so they will appear first. const notAGroup = 'NotAGroup'; grouped.set(notAGroup, []); for (const auditRef of auditRefs) { const groupId = auditRef.group || notAGroup; const groupAuditRefs = grouped.get(groupId) || []; groupAuditRefs.push(auditRef); grouped.set(groupId, groupAuditRefs); } /** @type {Array<Element>} */ const auditElements = []; for (const [groupId, groupAuditRefs] of grouped) { if (groupId === notAGroup) { // Push not-grouped audits individually. for (const auditRef of groupAuditRefs) { auditElements.push(this.renderAudit(auditRef)); } continue; } // Push grouped audits as a group. const groupDef = groupDefinitions[groupId]; const auditGroupElem = this.renderAuditGroup(groupDef); for (const auditRef of groupAuditRefs) { auditGroupElem.appendChild(this.renderAudit(auditRef)); } auditGroupElem.classList.add(`lh-audit-group--${groupId}`); auditElements.push(auditGroupElem); } return auditElements; } /** * Take a set of audits, group them if they have groups, then render in a top-level * clump that can't be expanded/collapsed. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @param {Object<string, LH.Result.ReportGroup>} groupDefinitions * @return {Element} */ renderUnexpandableClump(auditRefs, groupDefinitions) { const clumpElement = this.dom.createElement('div'); const elements = this._renderGroupedAudits(auditRefs, groupDefinitions); elements.forEach(elem => clumpElement.appendChild(elem)); return clumpElement; } /** * Take a set of audits and render in a top-level, expandable clump that starts * in a collapsed state. * @param {Exclude<TopLevelClumpId, 'failed'>} clumpId * @param {{auditRefs: Array<LH.ReportResult.AuditRef>, description?: string}} clumpOpts * @return {Element} */ renderClump(clumpId, {auditRefs, description}) { const clumpTmpl = this.dom.cloneTemplate('#tmpl-lh-clump', this.templateContext); const clumpElement = this.dom.find('.lh-clump', clumpTmpl); if (clumpId === 'warning') { clumpElement.setAttribute('open', ''); } const summaryInnerEl = this.dom.find('.lh-audit-group__summary', clumpElement); const chevronEl = summaryInnerEl.appendChild(this._createChevron()); chevronEl.title = Util.UIStrings.auditGroupExpandTooltip; const headerEl = this.dom.find('.lh-audit-group__header', clumpElement); const title = this._clumpTitles[clumpId]; this.dom.find('.lh-audit-group__title', headerEl).textContent = title; if (description) { const descriptionEl = this.dom.convertMarkdownLinkSnippets(description); descriptionEl.classList.add('lh-audit-group__description'); headerEl.appendChild(descriptionEl); } const itemCountEl = this.dom.find('.lh-audit-group__itemcount', clumpElement); itemCountEl.textContent = `(${auditRefs.length})`; // Add all audit results to the clump. const auditElements = auditRefs.map(this.renderAudit.bind(this)); clumpElement.append(...auditElements); clumpElement.classList.add(`lh-clump--${clumpId.toLowerCase()}`); return clumpElement; } /** * @param {ParentNode} context */ setTemplateContext(context) { this.templateContext = context; this.detailsRenderer.setTemplateContext(context); } /** * @param {LH.ReportResult.Category} category * @param {Record<string, LH.Result.ReportGroup>} groupDefinitions * @return {DocumentFragment} */ renderScoreGauge(category, groupDefinitions) { // eslint-disable-line no-unused-vars const tmpl = this.dom.cloneTemplate('#tmpl-lh-gauge', this.templateContext); const wrapper = /** @type {HTMLAnchorElement} */ (this.dom.find('.lh-gauge__wrapper', tmpl)); wrapper.href = `#${category.id}`; wrapper.classList.add(`lh-gauge__wrapper--${Util.calculateRating(category.score)}`); if (Util.isPluginCategory(category.id)) { wrapper.classList.add('lh-gauge__wrapper--plugin'); } // Cast `null` to 0 const numericScore = Number(category.score); const gauge = this.dom.find('.lh-gauge', tmpl); // 352 is ~= 2 * Math.PI * gauge radius (56) // https://codepen.io/xgad/post/svg-radial-progress-meters // score of 50: `stroke-dasharray: 176 352`; /** @type {?SVGCircleElement} */ const gaugeArc = gauge.querySelector('.lh-gauge-arc'); if (gaugeArc) { gaugeArc.style.strokeDasharray = `${numericScore * 352} 352`; } const scoreOutOf100 = Math.round(numericScore * 100); const percentageEl = this.dom.find('.lh-gauge__percentage', tmpl); percentageEl.textContent = scoreOutOf100.toString(); if (category.score === null) { percentageEl.textContent = '?'; percentageEl.title = Util.UIStrings.errorLabel; } this.dom.find('.lh-gauge__label', tmpl).textContent = category.title; return tmpl; } /** * @param {LH.ReportResult.AuditRef} audit * @return {boolean} */ _auditHasWarning(audit) { return Boolean(audit.result.warnings && audit.result.warnings.length); } /** * Returns the id of the top-level clump to put this audit in. * @param {LH.ReportResult.AuditRef} auditRef * @return {TopLevelClumpId} */ _getClumpIdForAuditRef(auditRef) { const scoreDisplayMode = auditRef.result.scoreDisplayMode; if (scoreDisplayMode === 'manual' || scoreDisplayMode === 'notApplicable') { return scoreDisplayMode; } if (Util.showAsPassed(auditRef.result)) { if (this._auditHasWarning(auditRef)) { return 'warning'; } else { return 'passed'; } } else { return 'failed'; } } /** * Renders a set of top level sections (clumps), under a status of failed, warning, * manual, passed, or notApplicable. The result ends up something like: * * failed clump * ├── audit 1 (w/o group) * ├── audit 2 (w/o group) * ├── audit group * | ├── audit 3 * | └── audit 4 * └── audit group * ├── audit 5 * └── audit 6 * other clump (e.g. 'manual') * ├── audit 1 * ├── audit 2 * ├── … * ⋮ * @param {LH.ReportResult.Category} category * @param {Object<string, LH.Result.ReportGroup>} [groupDefinitions] * @return {Element} */ render(category, groupDefinitions = {}) { const element = this.dom.createElement('div', 'lh-category'); this.createPermalinkSpan(element, category.id); element.appendChild(this.renderCategoryHeader(category, groupDefinitions)); // Top level clumps for audits, in order they will appear in the report. /** @type {Map<TopLevelClumpId, Array<LH.ReportResult.AuditRef>>} */ const clumps = new Map(); clumps.set('failed', []); clumps.set('warning', []); clumps.set('manual', []); clumps.set('passed', []); clumps.set('notApplicable', []); // Sort audits into clumps. for (const auditRef of category.auditRefs) { const clumpId = this._getClumpIdForAuditRef(auditRef); const clump = /** @type {Array<LH.ReportResult.AuditRef>} */ (clumps.get(clumpId)); // already defined clump.push(auditRef); clumps.set(clumpId, clump); } // Render each clump. for (const [clumpId, auditRefs] of clumps) { if (auditRefs.length === 0) continue; if (clumpId === 'failed') { const clumpElem = this.renderUnexpandableClump(auditRefs, groupDefinitions); clumpElem.classList.add(`lh-clump--failed`); element.appendChild(clumpElem); continue; } const description = clumpId === 'manual' ? category.manualDescription : undefined; const clumpElem = this.renderClump(clumpId, {auditRefs, description}); element.appendChild(clumpElem); } return element; } /** * Create a non-semantic span used for hash navigation of categories * @param {Element} element * @param {string} id */ createPermalinkSpan(element, id) { const permalinkEl = this.dom.createChildOf(element, 'span', 'lh-permalink'); permalinkEl.id = id; } } if (typeof module !== 'undefined' && module.exports) { module.exports = CategoryRenderer; } else { self.CategoryRenderer = CategoryRenderer; } ; /** * @license * Copyright 2018 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals self, Util, CategoryRenderer */ /** @typedef {import('./dom.js')} DOM */ class PerformanceCategoryRenderer extends CategoryRenderer { /** * @param {LH.ReportResult.AuditRef} audit * @return {Element} */ _renderMetric(audit) { const tmpl = this.dom.cloneTemplate('#tmpl-lh-metric', this.templateContext); const element = this.dom.find('.lh-metric', tmpl); element.id = audit.result.id; const rating = Util.calculateRating(audit.result.score, audit.result.scoreDisplayMode); element.classList.add(`lh-metric--${rating}`); const titleEl = this.dom.find('.lh-metric__title', tmpl); titleEl.textContent = audit.result.title; const valueEl = this.dom.find('.lh-metric__value', tmpl); valueEl.textContent = audit.result.displayValue || ''; const descriptionEl = this.dom.find('.lh-metric__description', tmpl); descriptionEl.appendChild(this.dom.convertMarkdownLinkSnippets(audit.result.description)); if (audit.result.scoreDisplayMode === 'error') { descriptionEl.textContent = ''; valueEl.textContent = 'Error!'; const tooltip = this.dom.createChildOf(descriptionEl, 'span'); tooltip.textContent = audit.result.errorMessage || 'Report error: no metric information'; } return element; } /** * @param {LH.ReportResult.AuditRef} audit * @param {number} scale * @return {Element} */ _renderOpportunity(audit, scale) { const oppTmpl = this.dom.cloneTemplate('#tmpl-lh-opportunity', this.templateContext); const element = this.populateAuditValues(audit, oppTmpl); element.id = audit.result.id; if (!audit.result.details || audit.result.scoreDisplayMode === 'error') { return element; } const details = audit.result.details; if (details.type !== 'opportunity') { return element; } // Overwrite the displayValue with opportunity's wastedMs const displayEl = this.dom.find('.lh-audit__display-text', element); const sparklineWidthPct = `${details.overallSavingsMs / scale * 100}%`; this.dom.find('.lh-sparkline__bar', element).style.width = sparklineWidthPct; displayEl.textContent = Util.formatSeconds(details.overallSavingsMs, 0.01); // Set [title] tooltips if (audit.result.displayValue) { const displayValue = audit.result.displayValue; this.dom.find('.lh-load-opportunity__sparkline', element).title = displayValue; displayEl.title = displayValue; } return element; } /** * Get an audit's wastedMs to sort the opportunity by, and scale the sparkline width * Opportunities with an error won't have a details object, so MIN_VALUE is returned to keep any * erroring opportunities last in sort order. * @param {LH.ReportResult.AuditRef} audit * @return {number} */ _getWastedMs(audit) { if (audit.result.details && audit.result.details.type === 'opportunity') { const details = audit.result.details; if (typeof details.overallSavingsMs !== 'number') { throw new Error('non-opportunity details passed to _getWastedMs'); } return details.overallSavingsMs; } else { return Number.MIN_VALUE; } } /** * @param {LH.ReportResult.Category} category * @param {Object<string, LH.Result.ReportGroup>} groups * @param {'PSI'=} environment 'PSI' and undefined are the only valid values * @return {Element} * @override */ render(category, groups, environment) { const element = this.dom.createElement('div', 'lh-category'); if (environment === 'PSI') { const gaugeEl = this.dom.createElement('div', 'lh-score__gauge'); gaugeEl.appendChild(this.renderScoreGauge(category, groups)); element.appendChild(gaugeEl); } else { this.createPermalinkSpan(element, category.id); element.appendChild(this.renderCategoryHeader(category, groups)); } // Metrics. const metricAudits = category.auditRefs.filter(audit => audit.group === 'metrics'); const metricAuditsEl = this.renderAuditGroup(groups.metrics); // Metric descriptions toggle. const toggleTmpl = this.dom.cloneTemplate('#tmpl-lh-metrics-toggle', this.templateContext); const toggleEl = this.dom.find('.lh-metrics-toggle', toggleTmpl); metricAuditsEl.prepend(...toggleEl.childNodes); const keyMetrics = metricAudits.filter(a => a.weight >= 3); const otherMetrics = metricAudits.filter(a => a.weight < 3); const metricsBoxesEl = this.dom.createChildOf(metricAuditsEl, 'div', 'lh-columns'); const metricsColumn1El = this.dom.createChildOf(metricsBoxesEl, 'div', 'lh-column'); const metricsColumn2El = this.dom.createChildOf(metricsBoxesEl, 'div', 'lh-column'); keyMetrics.forEach(item => { metricsColumn1El.appendChild(this._renderMetric(item)); }); otherMetrics.forEach(item => { metricsColumn2El.appendChild(this._renderMetric(item)); }); // 'Values are estimated and may vary' is used as the category description for PSI if (environment !== 'PSI') { const estValuesEl = this.dom.createChildOf(metricAuditsEl, 'div', 'lh-metrics__disclaimer'); estValuesEl.textContent = Util.UIStrings.varianceDisclaimer; } metricAuditsEl.classList.add('lh-audit-group--metrics'); element.appendChild(metricAuditsEl); // Filmstrip const timelineEl = this.dom.createChildOf(element, 'div', 'lh-filmstrip-container'); const thumbnailAudit = category.auditRefs.find(audit => audit.id === 'screenshot-thumbnails'); const thumbnailResult = thumbnailAudit && thumbnailAudit.result; if (thumbnailResult && thumbnailResult.details) { timelineEl.id = thumbnailResult.id; const filmstripEl = this.detailsRenderer.render(thumbnailResult.details); filmstripEl && timelineEl.appendChild(filmstripEl); } // Budgets const budgetAudit = category.auditRefs.find(audit => audit.id === 'performance-budget'); if (budgetAudit && budgetAudit.result.details) { const table = this.detailsRenderer.render(budgetAudit.result.details); if (table) { table.id = budgetAudit.id; table.classList.add('lh-audit'); const budgetsGroupEl = this.renderAuditGroup(groups.budgets); budgetsGroupEl.appendChild(table); budgetsGroupEl.classList.add('lh-audit-group--budgets'); element.appendChild(budgetsGroupEl); } } // Opportunities const opportunityAudits = category.auditRefs .filter(audit => audit.group === 'load-opportunities' && !Util.showAsPassed(audit.result)) .sort((auditA, auditB) => this._getWastedMs(auditB) - this._getWastedMs(auditA)); if (opportunityAudits.length) { // Scale the sparklines relative to savings, minimum 2s to not overstate small savings const minimumScale = 2000; const wastedMsValues = opportunityAudits.map(audit => this._getWastedMs(audit)); const maxWaste = Math.max(...wastedMsValues); const scale = Math.max(Math.ceil(maxWaste / 1000) * 1000, minimumScale); const groupEl = this.renderAuditGroup(groups['load-opportunities']); const tmpl = this.dom.cloneTemplate('#tmpl-lh-opportunity-header', this.templateContext); this.dom.find('.lh-load-opportunity__col--one', tmpl).textContent = Util.UIStrings.opportunityResourceColumnLabel; this.dom.find('.lh-load-opportunity__col--two', tmpl).textContent = Util.UIStrings.opportunitySavingsColumnLabel; const headerEl = this.dom.find('.lh-load-opportunity__header', tmpl); groupEl.appendChild(headerEl); opportunityAudits.forEach(item => groupEl.appendChild(this._renderOpportunity(item, scale))); groupEl.classList.add('lh-audit-group--load-opportunities'); element.appendChild(groupEl); } // Diagnostics const diagnosticAudits = category.auditRefs .filter(audit => audit.group === 'diagnostics' && !Util.showAsPassed(audit.result)) .sort((a, b) => { const scoreA = a.result.scoreDisplayMode === 'informative' ? 100 : Number(a.result.score); const scoreB = b.result.scoreDisplayMode === 'informative' ? 100 : Number(b.result.score); return scoreA - scoreB; }); if (diagnosticAudits.length) { const groupEl = this.renderAuditGroup(groups['diagnostics']); diagnosticAudits.forEach(item => groupEl.appendChild(this.renderAudit(item))); groupEl.classList.add('lh-audit-group--diagnostics'); element.appendChild(groupEl); } // Passed audits const passedAudits = category.auditRefs .filter(audit => (audit.group === 'load-opportunities' || audit.group === 'diagnostics') && Util.showAsPassed(audit.result)); if (!passedAudits.length) return element; const clumpOpts = { auditRefs: passedAudits, groupDefinitions: groups, }; const passedElem = this.renderClump('passed', clumpOpts); element.appendChild(passedElem); return element; } } if (typeof module !== 'undefined' && module.exports) { module.exports = PerformanceCategoryRenderer; } else { self.PerformanceCategoryRenderer = PerformanceCategoryRenderer; } ; /** * @license * Copyright 2018 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /* globals self, Util, CategoryRenderer */ class PwaCategoryRenderer extends CategoryRenderer { /** * @param {LH.ReportResult.Category} category * @param {Object<string, LH.Result.ReportGroup>} [groupDefinitions] * @return {Element} */ render(category, groupDefinitions = {}) { const categoryElem = this.dom.createElement('div', 'lh-category'); this.createPermalinkSpan(categoryElem, category.id); categoryElem.appendChild(this.renderCategoryHeader(category, groupDefinitions)); const auditRefs = category.auditRefs; // Regular audits aren't split up into pass/fail/notApplicable clumps, they're // all put in a top-level clump that isn't expandable/collapsible. const regularAuditRefs = auditRefs.filter(ref => ref.result.scoreDisplayMode !== 'manual'); const auditsElem = this._renderAudits(regularAuditRefs, groupDefinitions); categoryElem.appendChild(auditsElem); // Manual audits are still in a manual clump. const manualAuditRefs = auditRefs.filter(ref => ref.result.scoreDisplayMode === 'manual'); const manualElem = this.renderClump('manual', {auditRefs: manualAuditRefs, description: category.manualDescription}); categoryElem.appendChild(manualElem); return categoryElem; } /** * @param {LH.ReportResult.Category} category * @param {Record<string, LH.Result.ReportGroup>} groupDefinitions * @return {DocumentFragment} */ renderScoreGauge(category, groupDefinitions) { // Defer to parent-gauge style if category error. if (category.score === null) { return super.renderScoreGauge(category, groupDefinitions); } const tmpl = this.dom.cloneTemplate('#tmpl-lh-gauge--pwa', this.templateContext); const wrapper = /** @type {HTMLAnchorElement} */ (this.dom.find('.lh-gauge--pwa__wrapper', tmpl)); wrapper.href = `#${category.id}`; const allGroups = this._getGroupIds(category.auditRefs); const passingGroupIds = this._getPassingGroupIds(category.auditRefs); if (passingGroupIds.size === allGroups.size) { wrapper.classList.add('lh-badged--all'); } else { for (const passingGroupId of passingGroupIds) { wrapper.classList.add(`lh-badged--${passingGroupId}`); } } this.dom.find('.lh-gauge__label', tmpl).textContent = category.title; wrapper.title = this._getGaugeTooltip(category.auditRefs, groupDefinitions); return tmpl; } /** * Returns the group IDs found in auditRefs. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @return {Set<string>} */ _getGroupIds(auditRefs) { const groupIds = auditRefs.map(ref => ref.group).filter(/** @return {g is string} */ g => !!g); return new Set(groupIds); } /** * Returns the group IDs whose audits are all considered passing. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @return {Set<string>} */ _getPassingGroupIds(auditRefs) { const uniqueGroupIds = this._getGroupIds(auditRefs); // Remove any that have a failing audit. for (const auditRef of auditRefs) { if (!Util.showAsPassed(auditRef.result) && auditRef.group) { uniqueGroupIds.delete(auditRef.group); } } return uniqueGroupIds; } /** * Returns a tooltip string summarizing group pass rates. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @param {Record<string, LH.Result.ReportGroup>} groupDefinitions * @return {string} */ _getGaugeTooltip(auditRefs, groupDefinitions) { const groupIds = this._getGroupIds(auditRefs); const tips = []; for (const groupId of groupIds) { const groupAuditRefs = auditRefs.filter(ref => ref.group === groupId); const auditCount = groupAuditRefs.length; const passedCount = groupAuditRefs.filter(ref => Util.showAsPassed(ref.result)).length; const title = groupDefinitions[groupId].title; tips.push(`${title}: ${passedCount}/${auditCount}`); } return tips.join(', '); } /** * Render non-manual audits in groups, giving a badge to any group that has * all passing audits. * @param {Array<LH.ReportResult.AuditRef>} auditRefs * @param {Object<string, LH.Result.ReportGroup>} groupDefinitions * @return {Element} */ _renderAudits(auditRefs, groupDefinitions) { const auditsElem = this.renderUnexpandableClump(auditRefs, groupDefinitions); // Add a 'badged' class to group if all audits in that group pass. const passsingGroupIds = this._getPassingGroupIds(auditRefs); for (const groupId of passsingGroupIds) { const groupElem = this.dom.find(`.lh-audit-group--${groupId}`, auditsElem); groupElem.classList.add('lh-badged'); } return auditsElem; } } if (typeof module !== 'undefined' && module.exports) { module.exports = PwaCategoryRenderer; } else { self.PwaCategoryRenderer = PwaCategoryRenderer; } ; /** * @license * Copyright 2017 Google Inc. All Rights Reserved. * * Licensed under the Apache License, Version 2.0 (the "License"); * you may not use this file except in compliance with the License. * You may obtain a copy of the License at * * http://www.apache.org/licenses/LICENSE-2.0 * * Unless required by applicable law or agreed to in writing, software * distributed under the License is distributed on an "AS-IS" BASIS, * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. * See the License for the specific language governing permissions and * limitations under the License. */ 'use strict'; /** * @fileoverview The entry point for rendering the Lighthouse report based on the JSON output. * This file is injected into the report HTML along with the JSON report. * * Dummy text for ensuring report robustness: \u003c/script> pre<scriptpost %%LIGHTHOUSE_JSON%% */ /** @typedef {import('./dom.js')} DOM */ /* globals self, Util, DetailsRenderer, CategoryRenderer, PerformanceCategoryRenderer, PwaCategoryRenderer */ class ReportRenderer { /** * @param {DOM} dom */ constructor(dom) { /** @type {DOM} */ this._dom = dom; /** @type {ParentNode} */ this._templateContext = this._dom.document(); } /** * @param {LH.Result} result * @param {Element} container Parent element to render the report into. * @return {Element} */ renderReport(result, container) { // Mutate the UIStrings if necessary (while saving originals) const originalUIStrings = JSON.parse(JSON.stringify(Util.UIStrings)); this._dom.setLighthouseChannel(result.configSettings.channel || 'unknown'); const report = Util.prepareReportResult(result); container.textContent = ''; // Remove previous report. container.appendChild(this._renderReport(report)); // put the UIStrings back into original state Util.updateAllUIStrings(originalUIStrings); return container; } /** * Define a custom element for <templates> to be extracted from. For example: * this.setTemplateContext(new DOMParser().parseFromString(htmlStr, 'text/html')) * @param {ParentNode} context */ setTemplateContext(context) { this._templateContext = context; } /** * @param {LH.ReportResult} report * @return {DocumentFragment} */ _renderReportTopbar(report) { const el = this._dom.cloneTemplate('#tmpl-lh-topbar', this._templateContext); const metadataUrl = /** @type {HTMLAnchorElement} */ (this._dom.find('.lh-topbar__url', el)); metadataUrl.href = metadataUrl.textContent = report.finalUrl; return el; } /** * @return {DocumentFragment} */ _renderReportHeader() { const el = this._dom.cloneTemplate('#tmpl-lh-heading', this._templateContext); const domFragment = this._dom.cloneTemplate('#tmpl-lh-scores-wrapper', this._templateContext); const placeholder = this._dom.find('.lh-scores-wrapper-placeholder', el); /** @type {HTMLDivElement} */ (placeholder.parentNode).replaceChild(domFragment, placeholder); return el; } /** * @param {LH.ReportResult} report * @return {DocumentFragment} */ _renderReportFooter(report) { const footer = this._dom.cloneTemplate('#tmpl-lh-footer', this._templateContext); const env = this._dom.find('.lh-env__items', footer); env.id = 'runtime-settings'; const envValues = Util.getEnvironmentDisplayValues(report.configSettings || {}); [ {name: 'URL', description: report.finalUrl}, {name: 'Fetch time', description: Util.formatDateTime(report.fetchTime)}, ...envValues, {name: 'User agent (host)', description: report.userAgent}, {name: 'User agent (network)', description: report.environment && report.environment.networkUserAgent}, {name: 'CPU/Memory Power', description: report.environment && report.environment.benchmarkIndex.toFixed(0)}, ].forEach(runtime => { if (!runtime.description) return; const item = this._dom.cloneTemplate('#tmpl-lh-env__items', env); this._dom.find('.lh-env__name', item).textContent = runtime.name; this._dom.find('.lh-env__description', item).textContent = runtime.description; env.appendChild(item); }); this._dom.find('.lh-footer__version', footer).textContent = report.lighthouseVersion; return footer; } /** * Returns a div with a list of top-level warnings, or an empty div if no warnings. * @param {LH.ReportResult} report * @return {Node} */ _renderReportWarnings(report) { if (!report.runWarnings || report.runWarnings.length === 0) { return this._dom.createElement('div'); } const container = this._dom.cloneTemplate('#tmpl-lh-warnings--toplevel', this._templateContext); const message = this._dom.find('.lh-warnings__msg', container); message.textContent = Util.UIStrings.toplevelWarningsMessage; const warnings = this._dom.find('ul', container); for (const warningString of report.runWarnings) { const warning = warnings.appendChild(this._dom.createElement('li')); warning.textContent = warningString; } return container; } /** * @param {LH.ReportResult} report * @param {CategoryRenderer} categoryRenderer * @param {Record<string, CategoryRenderer>} specificCategoryRenderers * @return {DocumentFragment[]} */ _renderScoreGauges(report, categoryRenderer, specificCategoryRenderers) { // Group gauges in this order: default, pwa, plugins. const defaultGauges = []; const customGauges = []; // PWA. const pluginGauges = []; for (const category of Object.values(report.categories)) { const renderer = specificCategoryRenderers[category.id] || categoryRenderer; const categoryGauge = renderer.renderScoreGauge(category, report.categoryGroups || {}); if (Util.isPluginCategory(category.id)) { pluginGauges.push(categoryGauge); } else if (renderer.renderScoreGauge === categoryRenderer.renderScoreGauge) { // The renderer for default categories is just the default CategoryRenderer. // If the functions are equal, then renderer is an instance of CategoryRenderer. // For example, the PWA category uses PwaCategoryRenderer, which overrides // CategoryRenderer.renderScoreGauge, so it would fail this check and be placed // in the customGauges bucket. defaultGauges.push(categoryGauge); } else { customGauges.push(categoryGauge); } } return [...defaultGauges, ...customGauges, ...pluginGauges]; } /** * @param {LH.ReportResult} report * @return {DocumentFragment} */ _renderReport(report) { const detailsRenderer = new DetailsRenderer(this._dom); const categoryRenderer = new CategoryRenderer(this._dom, detailsRenderer); categoryRenderer.setTemplateContext(this._templateContext); /** @type {Record<string, CategoryRenderer>} */ const specificCategoryRenderers = { performance: new PerformanceCategoryRenderer(this._dom, detailsRenderer), pwa: new PwaCategoryRenderer(this._dom, detailsRenderer), }; Object.values(specificCategoryRenderers).forEach(renderer => { renderer.setTemplateContext(this._templateContext); }); const headerContainer = this._dom.createElement('div'); headerContainer.appendChild(this._renderReportHeader()); const reportContainer = this._dom.createElement('div', 'lh-container'); const reportSection = this._dom.createElement('div', 'lh-report'); reportSection.appendChild(this._renderReportWarnings(report)); let scoreHeader; const isSoloCategory = Object.keys(report.categories).length === 1; if (!isSoloCategory) { scoreHeader = this._dom.createElement('div', 'lh-scores-header'); } else { headerContainer.classList.add('lh-header--solo-category'); } if (scoreHeader) { const scoreScale = this._dom.cloneTemplate('#tmpl-lh-scorescale', this._templateContext); const scoresContainer = this._dom.find('.lh-scores-container', headerContainer); scoreHeader.append( ...this._renderScoreGauges(report, categoryRenderer, specificCategoryRenderers)); scoresContainer.appendChild(scoreHeader); scoresContainer.appendChild(scoreScale); const stickyHeader = this._dom.createElement('div', 'lh-sticky-header'); stickyHeader.append( ...this._renderScoreGauges(report, categoryRenderer, specificCategoryRenderers)); reportContainer.appendChild(stickyHeader); } const categories = reportSection.appendChild(this._dom.createElement('div', 'lh-categories')); for (const category of Object.values(report.categories)) { const renderer = specificCategoryRenderers[category.id] || categoryRenderer; // .lh-category-wrapper is full-width and provides horizontal rules between categories. // .lh-category within has the max-width: var(--report-width); const wrapper = renderer.dom.createChildOf(categories, 'div', 'lh-category-wrapper'); wrapper.appendChild(renderer.render(category, report.categoryGroups)); } const reportFragment = this._dom.createFragment(); const topbarDocumentFragment = this._renderReportTopbar(report); reportFragment.appendChild(topbarDocumentFragment); reportFragment.appendChild(reportContainer); reportContainer.appendChild(headerContainer); reportContainer.appendChild(reportSection); reportSection.appendChild(this._renderReportFooter(report)); return reportFragment; } } /** @type {LH.I18NRendererStrings} */ ReportRenderer._UIStringsStash = {}; if (typeof module !== 'undefined' && module.exports) { module.exports = ReportRenderer; } else { self.ReportRenderer = ReportRenderer; } //# sourceURL=compiled-reportrenderer.js</script> <script>window.__LIGHTHOUSE_JSON__ = {"userAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.121 Safari/537.36","environment":{"networkUserAgent":"Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3694.0 Mobile Safari/537.36 Chrome-Lighthouse","hostUserAgent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.121 Safari/537.36","benchmarkIndex":1350},"lighthouseVersion":"5.1.0","fetchTime":"2019-07-10T03:26:15.245Z","requestedUrl":"https://5min.mine.nu/","finalUrl":"https://5min.mine.nu/","runWarnings":[],"audits":{"is-on-https":{"id":"is-on-https","title":"Uses HTTPS","description":"All sites should be protected with HTTPS, even ones that don't handle sensitive data. HTTPS prevents intruders from tampering with or passively listening in on the communications between your app and your users, and is a prerequisite for HTTP/2 and many new web platform APIs. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/https).","score":1,"scoreDisplayMode":"binary","displayValue":"","details":{"type":"table","headings":[],"items":[]}},"redirects-http":{"id":"redirects-http","title":"Redirects HTTP traffic to HTTPS","description":"If you've already set up HTTPS, make sure that you redirect all HTTP traffic to HTTPS. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-redirects-to-https).","score":1,"scoreDisplayMode":"binary"},"service-worker":{"id":"service-worker","title":"Registers a service worker that controls page and start_url","description":"The service worker is the technology that enables your app to use many Progressive Web App features, such as offline, add to homescreen, and push notifications. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/registered-service-worker).","score":1,"scoreDisplayMode":"binary"},"works-offline":{"id":"works-offline","title":"Current page responds with a 200 when offline","description":"If you're building a Progressive Web App, consider using a service worker so that your app can work offline. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-200-when-offline).","score":1,"scoreDisplayMode":"binary","warnings":[]},"viewport":{"id":"viewport","title":"Has a `\u003cmeta name=\"viewport\">` tag with `width` or `initial-scale`","description":"Add a viewport meta tag to optimize your app for mobile screens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/has-viewport-meta-tag).","score":1,"scoreDisplayMode":"binary","warnings":[]},"without-javascript":{"id":"without-javascript","title":"Contains some content when JavaScript is not available","description":"Your app should display some content when JavaScript is disabled, even if it's just a warning to the user that JavaScript is required to use the app. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/no-js).","score":1,"scoreDisplayMode":"binary"},"first-contentful-paint":{"id":"first-contentful-paint","title":"First Contentful Paint","description":"First Contentful Paint marks the time at which the first text or image is painted. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-contentful-paint).","score":0.79,"scoreDisplayMode":"numeric","numericValue":2866.636,"displayValue":"2.9 s"},"first-meaningful-paint":{"id":"first-meaningful-paint","title":"First Meaningful Paint","description":"First Meaningful Paint measures when the primary content of a page is visible. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint).","score":0.79,"scoreDisplayMode":"numeric","numericValue":2866.636,"displayValue":"2.9 s"},"load-fast-enough-for-pwa":{"id":"load-fast-enough-for-pwa","title":"Page load is fast enough on mobile networks","description":"A fast page load over a cellular network ensures a good mobile user experience. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/fast-3g).","score":1,"scoreDisplayMode":"binary","numericValue":2929.0564999999997},"speed-index":{"id":"speed-index","title":"Speed Index","description":"Speed Index shows how quickly the contents of a page are visibly populated. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/speed-index).","score":0.95,"scoreDisplayMode":"numeric","numericValue":2866.636,"displayValue":"2.9 s"},"screenshot-thumbnails":{"id":"screenshot-thumbnails","title":"Screenshot Thumbnails","description":"This is what the load of your site looked like.","score":null,"scoreDisplayMode":"informative","details":{"type":"filmstrip","scale":3000,"items":[{"timing":300,"timestamp":27090965035,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRQBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAFkAeAMBEQACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AP1TqACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoAKACgAoA/wD/2Q=="},{"timing":600,"timestamp":27091265035,"data":"data:image/jpeg;base64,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"},{"timing":900,"timestamp":27091565035,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRQBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAFkAeAMBEQACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AP0kuNC16fUbhYdVisdLkYTKUtkkuI3X7PtjXcm0RN5dwHDBnPnDZJHtGIAz9S8KeMb/AFnQbqHxfZadY2kMQ1GwtdBXbqE3mIZW3vMzRIUV1RVyyGQlnkwAADa0rTddg1K3k1HUNKu7BbMpPBb6S8Msl1vyJVkM7hY9ny+UUZs/N5n8NAG75cP/ADwX/vigDNvdNvJ9Z024tryG10+HzPtdm1mHa5yuExJn93tPPAOenFAGyOlAC0AFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQB5r8d/HviXwF4e0V/C2kNqWoanq0Ony3X9m3Wox6ZAySSSXcltaqZZVURbAgKAvImXUUAc7P8dvFVjqfiO0m+HWozw2Go3VlYXltBftHepDYSXbTELZtsjMgitVZTJ5sjOY1baFYAzfFnxi+JNtrngyXQvB8kun6yNHbUdIutFvHudKhuZ1W5nluwywbodyxNbIGkTc1w2Y42jIBH/w0L8QBoehzp8KbiW+1XVLyyj819RihhtbfzwLy4C6dJLAsxii8qMxsWE4JI2nIB3Xwr+KWufEK8ZdT8Eaj4WtG0yDUYri/EqlmlnuE+zskkMZWVEhjaRTyrS4G5NksoB6RQAUAFABQAUAFABQAUAFABQAhOBQBFvbJ/exj2x/9egA3N/z1j/L/AOvQBzfxA8V6j4Q8PPqGmaPP4iu/MSNbK0U55PLMRuIUDuFPJGcDJAB1KncoOMZHQ9qAFoAKACgAoAKACgAoAKACgAoAKAGnBHUUAJtXPX9aAFG0DGfzoAWgBaACgAoAKACgAoAKACgAoAKAEPUfWgDF8YeJtO8IeH7nUtUuWs7NMRtOsbOULHapwoJ6kdKAOa/fMir/AMJJq4dYlgeQW8Yy4/5a8rjLdMgbD2FAHWeHrqOewSJZ5rp4gN0064Z855P/ANagDT7mgBaACgAoAKACgAoAKACgAoAKAGt2+tAHFw6B4yge5P8Awk1ndJJcPLEt5YKzQxkLtiDRlAQpD4YrkhlBOVJbSbg7citp+JnBTSfO76/ga1tZ69HaW63N9Yz3IdvOlWAopXHyhFycEHHJJ4zxzxBqirHpvitZQzavppj5yi2bBu+Pm3/nxSEdNCGEaByGcKAxHc96AJKACgAoAKACgAoAKACgAoAKAI53aOPcsbSkfwIRk/mQP1oAr/bpv+gdc/8AfUX/AMXQB5xqvwt1LWodYhufGfjtI9QZtn2S+s7ZrJTJC+2B4kVhgQBAWLNtkkySzlqAO90wz6bptraG2v7v7PEsXn3MsTyybQBudt/LHGSe5zQBowStMpZ4XgOcbZCpP14JFAEtABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFAH/2Q=="},{"timing":1200,"timestamp":27091865035,"data":"data:image/jpeg;base64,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"},{"timing":1500,"timestamp":27092165035,"data":"data:image/jpeg;base64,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"},{"timing":1800,"timestamp":27092465035,"data":"data:image/jpeg;base64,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"},{"timing":2100,"timestamp":27092765035,"data":"data:image/jpeg;base64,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"},{"timing":2400,"timestamp":27093065035,"data":"data:image/jpeg;base64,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"},{"timing":2700,"timestamp":27093365035,"data":"data:image/jpeg;base64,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"},{"timing":3000,"timestamp":27093665035,"data":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRQBAwQEBQQFCQUFCRQNCw0UFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFP/AABEIAFkAeAMBEQACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AP0kuNC16fUbhYdVisdLkYTKUtkkuI3X7PtjXcm0RN5dwHDBnPnDZJHtGIAz9S8KeMb/AFnQbqHxfZadY2kMQ1GwtdBXbqE3mIZW3vMzRIUV1RVyyGQlnkwAADa0rTddg1K3k1HUNKu7BbMpPBb6S8Msl1vyJVkM7hY9ny+UUZs/N5n8NAG75cP/ADwX/vigDNvdNvJ9Z024tryG10+HzPtdm1mHa5yuExJn93tPPAOenFAGyOlAC0AFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQB5r8d/HviXwF4e0V/C2kNqWoanq0Ony3X9m3Wox6ZAySSSXcltaqZZVURbAgKAvImXUUAc7P8dvFVjqfiO0m+HWozw2Go3VlYXltBftHepDYSXbTELZtsjMgitVZTJ5sjOY1baFYAzfFnxi+JNtrngyXQvB8kun6yNHbUdIutFvHudKhuZ1W5nluwywbodyxNbIGkTc1w2Y42jIBH/w0L8QBoehzp8KbiW+1XVLyyj819RihhtbfzwLy4C6dJLAsxii8qMxsWE4JI2nIB3Xwr+KWufEK8ZdT8Eaj4WtG0yDUYri/EqlmlnuE+zskkMZWVEhjaRTyrS4G5NksoB6RQAUAFABQAUAFABQAUAFABQAhOBQBFvbJ/exj2x/9egA3N/z1j/L/AOvQBzfxA8V6j4Q8PPqGmaPP4iu/MSNbK0U55PLMRuIUDuFPJGcDJAB1KncoOMZHQ9qAFoAKACgAoAKACgAoAKACgAoAKAGnBHUUAJtXPX9aAFG0DGfzoAWgBaACgAoAKACgAoAKACgAoAKAEPUfWgDF8YeJtO8IeH7nUtUuWs7NMRtOsbOULHapwoJ6kdKAOa/fMir/AMJJq4dYlgeQW8Yy4/5a8rjLdMgbD2FAHWeHrqOewSJZ5rp4gN0064Z855P/ANagDT7mgBaACgAoAKACgAoAKACgAoAKAGt2+tAHFw6B4yge5P8Awk1ndJJcPLEt5YKzQxkLtiDRlAQpD4YrkhlBOVJbSbg7citp+JnBTSfO76/ga1tZ69HaW63N9Yz3IdvOlWAopXHyhFycEHHJJ4zxzxBqirHpvitZQzavppj5yi2bBu+Pm3/nxSEdNCGEaByGcKAxHc96AJKACgAoAKACgAoAKACgAoAKAI53aOPcsbSkfwIRk/mQP1oAr/bpv+gdc/8AfUX/AMXQB5xqvwt1LWodYhufGfjtI9QZtn2S+s7ZrJTJC+2B4kVhgQBAWLNtkkySzlqAO90wz6bptraG2v7v7PEsXn3MsTyybQBudt/LHGSe5zQBowStMpZ4XgOcbZCpP14JFAEtABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFABQAUAFAH/2Q=="}]}},"final-screenshot":{"id":"final-screenshot","title":"Final Screenshot","description":"The last screenshot captured of the pageload.","score":null,"scoreDisplayMode":"informative","details":{"type":"screenshot","timing":384,"timestamp":27091048585,"data":"data:image/jpeg;base64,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"}},"estimated-input-latency":{"id":"estimated-input-latency","title":"Estimated Input Latency","description":"Estimated Input Latency is an estimate of how long your app takes to respond to user input, in milliseconds, during the busiest 5s window of page load. If your latency is higher than 50 ms, users may perceive your app as laggy. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/estimated-input-latency).","score":1,"scoreDisplayMode":"numeric","numericValue":13.866666666666667,"displayValue":"10 ms"},"max-potential-fid":{"id":"max-potential-fid","title":"Max Potential First Input Delay","description":"The maximum potential First Input Delay that your users could experience is the duration, in milliseconds, of the longest task. [Learn more](https://developers.google.com/web/updates/2018/05/first-input-delay).","score":0.29,"scoreDisplayMode":"numeric","numericValue":332,"displayValue":"330 ms"},"errors-in-console":{"id":"errors-in-console","title":"No browser errors logged to the console","description":"Errors logged to the console indicate unresolved problems. They can come from network request failures and other browser concerns.","score":1,"scoreDisplayMode":"binary","numericValue":0,"details":{"type":"table","headings":[],"items":[]}},"time-to-first-byte":{"id":"time-to-first-byte","title":"Server response times are low (TTFB)","description":"Time To First Byte identifies the time at which your server sends a response. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/ttfb).","score":1,"scoreDisplayMode":"binary","numericValue":5.1240000000000006,"displayValue":"Root document took 10 ms","details":{"type":"opportunity","overallSavingsMs":-594.876,"headings":[],"items":[]}},"first-cpu-idle":{"id":"first-cpu-idle","title":"First CPU Idle","description":"First CPU Idle marks the first time at which the page's main thread is quiet enough to handle input. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/first-interactive).","score":0.96,"scoreDisplayMode":"numeric","numericValue":2866.636,"displayValue":"2.9 s"},"interactive":{"id":"interactive","title":"Time to Interactive","description":"Time to interactive is the amount of time it takes for the page to become fully interactive. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/consistently-interactive).","score":0.96,"scoreDisplayMode":"numeric","numericValue":2929.0564999999997,"displayValue":"2.9 s"},"user-timings":{"id":"user-timings","title":"User Timing marks and measures","description":"Consider instrumenting your app with the User Timing API to measure your app's real-world performance during key user experiences. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/user-timing).","score":null,"scoreDisplayMode":"notApplicable","details":{"type":"table","headings":[],"items":[]}},"critical-request-chains":{"id":"critical-request-chains","title":"Minimize Critical Requests Depth","description":"The Critical Request Chains below show you what resources are loaded with a high priority. Consider reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/critical-request-chains).","score":null,"scoreDisplayMode":"informative","displayValue":"3 chains found","details":{"type":"criticalrequestchain","chains":{"AB6BFC6036EF229290DC815EDFBAD42A":{"request":{"url":"https://5min.mine.nu/","startTime":27090.667586,"endTime":27090.733911,"responseReceivedTime":27090.68221,"transferSize":1268},"children":{"1000008359.599":{"request":{"url":"https://5min.mine.nu/src.bdcec249.css","startTime":27090.741052,"endTime":27090.791328,"responseReceivedTime":27090.749584,"transferSize":103574}},"1000008359.600":{"request":{"url":"https://5min.mine.nu/src.612fb7e0.js","startTime":27090.741397,"endTime":27090.836563,"responseReceivedTime":27090.764289000002,"transferSize":189625}},"1000008359.603":{"request":{"url":"https://5min.mine.nu/icons.6c15f489.woff2","startTime":27090.938775,"endTime":27090.955931,"responseReceivedTime":27090.953465,"transferSize":40430}}}},"1000008359.629":{"request":{"url":"https://5min.mine.nu/manifest.webmanifest","startTime":27091.079629,"endTime":27091.138463,"responseReceivedTime":27091.138146,"transferSize":754}}},"longestChain":{"duration":470.87699999974575,"length":1,"transferSize":754}}},"redirects":{"id":"redirects","title":"Avoid multiple page redirects","description":"Redirects introduce additional delays before the page can be loaded. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/redirects).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0}},"installable-manifest":{"id":"installable-manifest","title":"Web app manifest meets the installability requirements","description":"Browsers can proactively prompt users to add your app to their homescreen, which can lead to higher engagement. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/install-prompt).","score":1,"scoreDisplayMode":"binary","details":{"type":"debugdata","items":[{"failures":[],"isParseFailure":false,"hasStartUrl":true,"hasIconsAtLeast192px":true,"hasIconsAtLeast512px":true,"hasPWADisplayValue":true,"hasBackgroundColor":true,"hasThemeColor":true,"hasShortName":true,"shortNameLength":true,"hasName":true}]}},"apple-touch-icon":{"id":"apple-touch-icon","title":"Provides a valid `apple-touch-icon`","description":"For ideal appearance on iOS when users add to the home screen, define an apple-touch-icon. It must point to a non-transparent 192px (or 180px) square PNG. [Learn More](https://developers.google.com/web/fundamentals/design-and-ux/browser-customization/).","score":1,"scoreDisplayMode":"binary","warnings":[]},"splash-screen":{"id":"splash-screen","title":"Configured for a custom splash screen","description":"A themed splash screen ensures a high-quality experience when users launch your app from their homescreens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/custom-splash-screen).","score":1,"scoreDisplayMode":"binary","details":{"type":"debugdata","items":[{"failures":[],"isParseFailure":false,"hasStartUrl":true,"hasIconsAtLeast192px":true,"hasIconsAtLeast512px":true,"hasPWADisplayValue":true,"hasBackgroundColor":true,"hasThemeColor":true,"hasShortName":true,"shortNameLength":true,"hasName":true}]}},"themed-omnibox":{"id":"themed-omnibox","title":"Sets an address-bar theme color","description":"The browser address bar can be themed to match your site. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/address-bar).","score":1,"scoreDisplayMode":"binary","details":{"type":"debugdata","items":[{"failures":[],"themeColor":"#ffffff","isParseFailure":false,"hasStartUrl":true,"hasIconsAtLeast192px":true,"hasIconsAtLeast512px":true,"hasPWADisplayValue":true,"hasBackgroundColor":true,"hasThemeColor":true,"hasShortName":true,"shortNameLength":true,"hasName":true}]}},"content-width":{"id":"content-width","title":"Content is sized correctly for the viewport","description":"If the width of your app's content doesn't match the width of the viewport, your app might not be optimized for mobile screens. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/content-sized-correctly-for-viewport).","score":1,"scoreDisplayMode":"binary","explanation":""},"image-aspect-ratio":{"id":"image-aspect-ratio","title":"Displays images with correct aspect ratio","description":"Image display dimensions should match natural aspect ratio. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/aspect-ratio).","score":1,"scoreDisplayMode":"binary","warnings":[],"details":{"type":"table","headings":[],"items":[]}},"deprecations":{"id":"deprecations","title":"Avoids deprecated APIs","description":"Deprecated APIs will eventually be removed from the browser. [Learn more](https://www.chromestatus.com/features#deprecated).","score":1,"scoreDisplayMode":"binary","displayValue":"","details":{"type":"table","headings":[],"items":[]}},"mainthread-work-breakdown":{"id":"mainthread-work-breakdown","title":"Minimizes main-thread work","description":"Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this.","score":0.98,"scoreDisplayMode":"numeric","numericValue":1351.0480000000011,"displayValue":"1.4 s","details":{"type":"table","headings":[{"key":"groupLabel","itemType":"text","text":"Category"},{"key":"duration","itemType":"ms","granularity":1,"text":"Time Spent"}],"items":[{"group":"scriptEvaluation","groupLabel":"Script Evaluation","duration":587.4359999999998},{"group":"styleLayout","groupLabel":"Style & Layout","duration":310.252},{"group":"other","groupLabel":"Other","duration":190.37200000000152},{"group":"scriptParseCompile","groupLabel":"Script Parsing & Compilation","duration":122.17599999999999},{"group":"parseHTML","groupLabel":"Parse HTML & CSS","duration":94.72},{"group":"garbageCollection","groupLabel":"Garbage Collection","duration":30.164},{"group":"paintCompositeRender","groupLabel":"Rendering","duration":15.927999999999988}]}},"bootup-time":{"id":"bootup-time","title":"JavaScript execution time","description":"Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/bootup).","score":0.99,"scoreDisplayMode":"numeric","numericValue":551.3199999999999,"displayValue":"0.6 s","details":{"type":"table","headings":[{"key":"url","itemType":"url","text":"URL"},{"key":"total","granularity":1,"itemType":"ms","text":"Total CPU Time"},{"key":"scripting","granularity":1,"itemType":"ms","text":"Script Evaluation"},{"key":"scriptParseCompile","granularity":1,"itemType":"ms","text":"Script Parse"}],"items":[{"url":"Other","total":854.9000000000016,"scripting":220.55600000000004,"scriptParseCompile":2.252},{"url":"https://5min.mine.nu/src.612fb7e0.js","total":337.43999999999994,"scripting":282.96399999999994,"scriptParseCompile":45.548}],"summary":{"wastedMs":551.3199999999999}}},"uses-rel-preload":{"id":"uses-rel-preload","title":"Preload key requests","description":"Consider using \u003clink rel=preload> to prioritize fetching resources that are currently requested later in page load. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/preload).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0}},"uses-rel-preconnect":{"id":"uses-rel-preconnect","title":"Preconnect to required origins","description":"Consider adding preconnect or dns-prefetch resource hints to establish early connections to important third-party origins. [Learn more](https://developers.google.com/web/fundamentals/performance/resource-prioritization#preconnect).","score":0.85,"scoreDisplayMode":"numeric","numericValue":182.7460000036657,"displayValue":"Potential savings of 180 ms","warnings":[],"details":{"type":"opportunity","headings":[{"key":"url","valueType":"url","label":"URL"},{"key":"wastedMs","valueType":"timespanMs","label":"Potential Savings"}],"items":[{"url":"https://5min.mine.nu:47226","wastedMs":182.7460000036657}],"overallSavingsMs":182.7460000036657}},"font-display":{"id":"font-display","title":"Ensure text remains visible during webfont load","description":"Leverage the font-display CSS feature to ensure text is user-visible while webfonts are loading. [Learn more](https://developers.google.com/web/updates/2016/02/font-display).","score":0,"scoreDisplayMode":"binary","details":{"type":"table","headings":[{"key":"url","itemType":"url","text":"URL"},{"key":"wastedMs","itemType":"ms","text":"Potential Savings"}],"items":[{"url":"https://5min.mine.nu/icons.6c15f489.woff2","wastedMs":17.15600000170525}]}},"diagnostics":{"id":"diagnostics","title":"Diagnostics","description":"Collection of useful page vitals.","score":null,"scoreDisplayMode":"informative","details":{"type":"debugdata","items":[{"numRequests":12,"numScripts":1,"numStylesheets":1,"numFonts":1,"numTasks":958,"numTasksOver10ms":8,"numTasksOver25ms":3,"numTasksOver50ms":1,"numTasksOver100ms":0,"numTasksOver500ms":0,"rtt":2.216,"throughput":21420302.14527582,"maxRtt":2.787,"maxServerLatency":4.159,"totalByteWeight":460989,"totalTaskTime":337.76199999999693,"mainDocumentTransferSize":1268}]}},"network-requests":{"id":"network-requests","title":"Network Requests","description":"Lists the network requests that were made during page load.","score":null,"scoreDisplayMode":"informative","numericValue":12,"details":{"type":"table","headings":[{"key":"url","itemType":"url","text":"URL"},{"key":"startTime","itemType":"ms","granularity":1,"text":"Start Time"},{"key":"endTime","itemType":"ms","granularity":1,"text":"End Time"},{"key":"transferSize","itemType":"bytes","displayUnit":"kb","granularity":1,"text":"Transfer Size"},{"key":"resourceSize","itemType":"bytes","displayUnit":"kb","granularity":1,"text":"Resource Size"},{"key":"statusCode","itemType":"text","text":"Status Code"},{"key":"mimeType","itemType":"text","text":"MIME Type"},{"key":"resourceType","itemType":"text","text":"Resource Type"}],"items":[{"url":"https://5min.mine.nu/","startTime":0,"endTime":66.32499999977881,"transferSize":1268,"resourceSize":1878,"statusCode":200,"mimeType":"text/html","resourceType":"Document"},{"url":"https://5min.mine.nu/src.bdcec249.css","startTime":73.46600000164472,"endTime":123.74199999976554,"transferSize":103574,"resourceSize":618575,"statusCode":200,"mimeType":"text/css","resourceType":"Stylesheet"},{"url":"https://5min.mine.nu/src.612fb7e0.js","startTime":73.81100000202423,"endTime":168.97700000117766,"transferSize":189625,"resourceSize":815258,"statusCode":200,"mimeType":"application/javascript","resourceType":"Script"},{"url":"https://5min.mine.nu:47226/suggestAll_min","startTime":248.9610000011453,"endTime":310.86100000175065,"transferSize":306,"resourceSize":0,"statusCode":204,"mimeType":"","resourceType":"Fetch"},{"url":"https://5min.mine.nu/spanishdict.94a8d5a9.png","startTime":268.05199999944307,"endTime":275.88599999944563,"transferSize":4003,"resourceSize":3724,"statusCode":200,"mimeType":"image/png","resourceType":"Image"},{"url":"https://5min.mine.nu/wordreference.e7680c8f.png","startTime":268.2969999987108,"endTime":274.75000000049477,"transferSize":3482,"resourceSize":3203,"statusCode":200,"mimeType":"image/png","resourceType":"Image"},{"url":"https://5min.mine.nu/icons.6c15f489.woff2","startTime":271.1889999991399,"endTime":288.3450000008452,"transferSize":40430,"resourceSize":40148,"statusCode":200,"mimeType":"font/woff2","resourceType":"Font"},{"url":"https://5min.mine.nu:47226/suggestAll_min","startTime":330.38700000179233,"endTime":376.71899999986636,"transferSize":97230,"resourceSize":126655,"statusCode":200,"mimeType":"text/plain","resourceType":"Fetch"},{"url":"https://5min.mine.nu:47226/popularity_min","startTime":375.88700000196695,"endTime":380.1229999990028,"transferSize":306,"resourceSize":0,"statusCode":204,"mimeType":"","resourceType":"Fetch"},{"url":"https://5min.mine.nu:47226/popularity_min","startTime":411.86500000185333,"endTime":423.4340000002703,"transferSize":9334,"resourceSize":11613,"statusCode":200,"mimeType":"text/plain","resourceType":"Fetch"},{"url":"https://5min.mine.nu/manifest.webmanifest","startTime":412.04300000026706,"endTime":470.87699999974575,"transferSize":754,"resourceSize":1148,"statusCode":200,"mimeType":"application/manifest+json","resourceType":"Manifest"},{"url":"https://5min.mine.nu/icon-144x144.d075350f.png","startTime":473.72700000050827,"endTime":479.77199999877485,"transferSize":10677,"resourceSize":10396,"statusCode":200,"mimeType":"image/png","resourceType":"Other"}]}},"network-rtt":{"id":"network-rtt","title":"Network Round Trip Times","description":"Network round trip times (RTT) have a large impact on performance. If the RTT to an origin is high, it's an indication that servers closer to the user could improve performance. [Learn more](https://hpbn.co/primer-on-latency-and-bandwidth/).","score":null,"scoreDisplayMode":"informative","numericValue":2.787,"displayValue":"0 ms","details":{"type":"table","headings":[{"key":"origin","itemType":"text","text":"URL"},{"key":"rtt","itemType":"ms","granularity":1,"text":"Time Spent"}],"items":[{"origin":"https://5min.mine.nu:47226","rtt":2.787},{"origin":"https://5min.mine.nu","rtt":2.216}]}},"network-server-latency":{"id":"network-server-latency","title":"Server Backend Latencies","description":"Server latencies can impact web performance. If the server latency of an origin is high, it's an indication the server is overloaded or has poor backend performance. [Learn more](https://hpbn.co/primer-on-web-performance/#analyzing-the-resource-waterfall).","score":null,"scoreDisplayMode":"informative","numericValue":4.159,"displayValue":"0 ms","details":{"type":"table","headings":[{"key":"origin","itemType":"text","text":"URL"},{"key":"serverReponseTime","itemType":"ms","granularity":1,"text":"Time Spent"}],"items":[{"origin":"https://5min.mine.nu","serverReponseTime":4.159},{"origin":"https://5min.mine.nu:47226","serverReponseTime":3.6899999999999995}]}},"main-thread-tasks":{"id":"main-thread-tasks","title":"Tasks","description":"Lists the toplevel main thread tasks that executed during page load.","score":null,"scoreDisplayMode":"informative","numericValue":11,"details":{"type":"table","headings":[{"key":"startTime","itemType":"ms","granularity":1,"text":"Start Time"},{"key":"duration","itemType":"ms","granularity":1,"text":"End Time"}],"items":[{"duration":15.694,"startTime":78.635},{"duration":7.454,"startTime":95.479},{"duration":19.833,"startTime":130.617},{"duration":21.835,"startTime":151.171},{"duration":82.954,"startTime":194.072},{"duration":48.299,"startTime":277.534},{"duration":6.677,"startTime":348.921},{"duration":8.998,"startTime":355.666},{"duration":12.457,"startTime":365.103},{"duration":29.355,"startTime":386.189},{"duration":21.173,"startTime":441.061}]}},"metrics":{"id":"metrics","title":"Metrics","description":"Collects all available metrics.","score":null,"scoreDisplayMode":"informative","numericValue":2929.0564999999997,"details":{"type":"debugdata","items":[{"firstContentfulPaint":2867,"firstMeaningfulPaint":2867,"firstCPUIdle":2867,"interactive":2929,"speedIndex":2867,"estimatedInputLatency":14,"observedNavigationStart":0,"observedNavigationStartTs":27090665035,"observedFirstPaint":327,"observedFirstPaintTs":27090992093,"observedFirstContentfulPaint":327,"observedFirstContentfulPaintTs":27090992093,"observedFirstMeaningfulPaint":327,"observedFirstMeaningfulPaintTs":27090992094,"observedTraceEnd":1442,"observedTraceEndTs":27092107034,"observedLoad":380,"observedLoadTs":27091045253,"observedDomContentLoaded":270,"observedDomContentLoadedTs":27090935119,"observedFirstVisualChange":175,"observedFirstVisualChangeTs":27090840035,"observedLastVisualChange":383,"observedLastVisualChangeTs":27091048035,"observedSpeedIndex":341,"observedSpeedIndexTs":27091006416}]}},"offline-start-url":{"id":"offline-start-url","title":"start_url responds with a 200 when offline","description":"A service worker enables your web app to be reliable in unpredictable network conditions. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http-200-when-offline).","score":1,"scoreDisplayMode":"binary","warnings":[]},"performance-budget":{"id":"performance-budget","title":"Performance budget","description":"Keep the quantity and size of network requests under the targets set by the provided performance budget. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/budgets).","score":null,"scoreDisplayMode":"notApplicable"},"resource-summary":{"id":"resource-summary","title":"Keep request counts low and transfer sizes small","description":"To set budgets for the quantity and size of page resources, add a budget.json file. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/budgets).","score":null,"scoreDisplayMode":"informative","displayValue":"12 requests • 450 KB","details":{"type":"table","headings":[{"key":"label","itemType":"text","text":"Resource Type"},{"key":"requestCount","itemType":"numeric","text":"Requests"},{"key":"size","itemType":"bytes","text":"Transfer Size"}],"items":[{"resourceType":"total","label":"Total","requestCount":12,"size":460989},{"resourceType":"script","label":"Script","requestCount":1,"size":189625},{"resourceType":"other","label":"Other","requestCount":6,"size":118607},{"resourceType":"stylesheet","label":"Stylesheet","requestCount":1,"size":103574},{"resourceType":"font","label":"Font","requestCount":1,"size":40430},{"resourceType":"image","label":"Image","requestCount":2,"size":7485},{"resourceType":"document","label":"Document","requestCount":1,"size":1268},{"resourceType":"media","label":"Media","requestCount":0,"size":0},{"resourceType":"third-party","label":"Third-party","requestCount":0,"size":0}]}},"pwa-cross-browser":{"id":"pwa-cross-browser","title":"Site works cross-browser","description":"To reach the most number of users, sites should work across every major browser. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist#site-works-cross-browser).","score":null,"scoreDisplayMode":"manual"},"pwa-page-transitions":{"id":"pwa-page-transitions","title":"Page transitions don't feel like they block on the network","description":"Transitions should feel snappy as you tap around, even on a slow network, a key to perceived performance. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist#page-transitions-dont-feel-like-they-block-on-the-network).","score":null,"scoreDisplayMode":"manual"},"pwa-each-page-has-url":{"id":"pwa-each-page-has-url","title":"Each page has a URL","description":"Ensure individual pages are deep linkable via the URLs and that URLs are unique for the purpose of shareability on social media. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist#each-page-has-a-url).","score":null,"scoreDisplayMode":"manual"},"accesskeys":{"id":"accesskeys","title":"`[accesskey]` values are unique","description":"Access keys let users quickly focus a part of the page. For proper navigation, each access key must be unique. [Learn more](https://dequeuniversity.com/rules/axe/3.1/accesskeys?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"aria-allowed-attr":{"id":"aria-allowed-attr","title":"`[aria-*]` attributes match their roles","description":"Each ARIA `role` supports a specific subset of `aria-*` attributes. Mismatching these invalidates the `aria-*` attributes. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-allowed-attr?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"aria-required-attr":{"id":"aria-required-attr","title":"`[role]`s have all required `[aria-*]` attributes","description":"Some ARIA roles have required attributes that describe the state of the element to screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-attr?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"aria-required-children":{"id":"aria-required-children","title":"Elements with `[role]` that require specific children `[role]`s, are present","description":"Some ARIA parent roles must contain specific child roles to perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-children?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"aria-required-parent":{"id":"aria-required-parent","title":"`[role]`s are contained by their required parent element","description":"Some ARIA child roles must be contained by specific parent roles to properly perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-required-parent?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"aria-roles":{"id":"aria-roles","title":"`[role]` values are valid","description":"ARIA roles must have valid values in order to perform their intended accessibility functions. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-roles?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"aria-valid-attr-value":{"id":"aria-valid-attr-value","title":"`[aria-*]` attributes have valid values","description":"Assistive technologies, like screen readers, can't interpret ARIA attributes with invalid values. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-valid-attr-value?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"aria-valid-attr":{"id":"aria-valid-attr","title":"`[aria-*]` attributes are valid and not misspelled","description":"Assistive technologies, like screen readers, can't interpret ARIA attributes with invalid names. [Learn more](https://dequeuniversity.com/rules/axe/3.1/aria-valid-attr?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"audio-caption":{"id":"audio-caption","title":"`\u003caudio>` elements contain a `\u003ctrack>` element with `[kind=\"captions\"]`","description":"Captions make audio elements usable for deaf or hearing-impaired users, providing critical information such as who is talking, what they're saying, and other non-speech information. [Learn more](https://dequeuniversity.com/rules/axe/3.1/audio-caption?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"button-name":{"id":"button-name","title":"Buttons have an accessible name","description":"When a button doesn't have an accessible name, screen readers announce it as \"button\", making it unusable for users who rely on screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/button-name?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"bypass":{"id":"bypass","title":"The page contains a heading, skip link, or landmark region","description":"Adding ways to bypass repetitive content lets keyboard users navigate the page more efficiently. [Learn more](https://dequeuniversity.com/rules/axe/3.1/bypass?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"color-contrast":{"id":"color-contrast","title":"Background and foreground colors have a sufficient contrast ratio","description":"Low-contrast text is difficult or impossible for many users to read. [Learn more](https://dequeuniversity.com/rules/axe/3.1/color-contrast?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"definition-list":{"id":"definition-list","title":"`\u003cdl>`'s contain only properly-ordered `\u003cdt>` and `\u003cdd>` groups, `\u003cscript>` or `\u003ctemplate>` elements.","description":"When definition lists are not properly marked up, screen readers may produce confusing or inaccurate output. [Learn more](https://dequeuniversity.com/rules/axe/3.1/definition-list?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"dlitem":{"id":"dlitem","title":"Definition list items are wrapped in `\u003cdl>` elements","description":"Definition list items (`\u003cdt>` and `\u003cdd>`) must be wrapped in a parent `\u003cdl>` element to ensure that screen readers can properly announce them. [Learn more](https://dequeuniversity.com/rules/axe/3.1/dlitem?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"document-title":{"id":"document-title","title":"Document has a `\u003ctitle>` element","description":"The title gives screen reader users an overview of the page, and search engine users rely on it heavily to determine if a page is relevant to their search. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/title).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"duplicate-id":{"id":"duplicate-id","title":"`[id]` attributes on the page are unique","description":"The value of an id attribute must be unique to prevent other instances from being overlooked by assistive technologies. [Learn more](https://dequeuniversity.com/rules/axe/3.1/duplicate-id?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"frame-title":{"id":"frame-title","title":"`\u003cframe>` or `\u003ciframe>` elements have a title","description":"Screen reader users rely on frame titles to describe the contents of frames. [Learn more](https://dequeuniversity.com/rules/axe/3.1/frame-title?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"html-has-lang":{"id":"html-has-lang","title":"`\u003chtml>` element has a `[lang]` attribute","description":"If a page doesn't specify a lang attribute, a screen reader assumes that the page is in the default language that the user chose when setting up the screen reader. If the page isn't actually in the default language, then the screen reader might not announce the page's text correctly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/html-has-lang?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"html-lang-valid":{"id":"html-lang-valid","title":"`\u003chtml>` element has a valid value for its `[lang]` attribute","description":"Specifying a valid [BCP 47 language](https://www.w3.org/International/questions/qa-choosing-language-tags#question) helps screen readers announce text properly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/valid-lang?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"image-alt":{"id":"image-alt","title":"Image elements have `[alt]` attributes","description":"Informative elements should aim for short, descriptive alternate text. Decorative elements can be ignored with an empty alt attribute. [Learn more](https://dequeuniversity.com/rules/axe/3.1/image-alt?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"input-image-alt":{"id":"input-image-alt","title":"`\u003cinput type=\"image\">` elements have `[alt]` text","description":"When an image is being used as an `\u003cinput>` button, providing alternative text can help screen reader users understand the purpose of the button. [Learn more](https://dequeuniversity.com/rules/axe/3.1/input-image-alt?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"label":{"id":"label","title":"Form elements have associated labels","description":"Labels ensure that form controls are announced properly by assistive technologies, like screen readers. [Learn more](https://dequeuniversity.com/rules/axe/3.1/label?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"layout-table":{"id":"layout-table","title":"Presentational `\u003ctable>` elements avoid using `\u003cth>`, `\u003ccaption>` or the `[summary]` attribute.","description":"A table being used for layout purposes should not include data elements, such as the th or caption elements or the summary attribute, because this can create a confusing experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/layout-table?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"link-name":{"id":"link-name","title":"Links have a discernible name","description":"Link text (and alternate text for images, when used as links) that is discernible, unique, and focusable improves the navigation experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/link-name?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"list":{"id":"list","title":"Lists contain only `\u003cli>` elements and script supporting elements (`\u003cscript>` and `\u003ctemplate>`).","description":"Screen readers have a specific way of announcing lists. Ensuring proper list structure aids screen reader output. [Learn more](https://dequeuniversity.com/rules/axe/3.1/list?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"listitem":{"id":"listitem","title":"List items (`\u003cli>`) are contained within `\u003cul>` or `\u003col>` parent elements","description":"Screen readers require list items (`\u003cli>`) to be contained within a parent `\u003cul>` or `\u003col>` to be announced properly. [Learn more](https://dequeuniversity.com/rules/axe/3.1/listitem?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"meta-refresh":{"id":"meta-refresh","title":"The document does not use `\u003cmeta http-equiv=\"refresh\">`","description":"Users do not expect a page to refresh automatically, and doing so will move focus back to the top of the page. This may create a frustrating or confusing experience. [Learn more](https://dequeuniversity.com/rules/axe/3.1/meta-refresh?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"meta-viewport":{"id":"meta-viewport","title":"`[user-scalable=\"no\"]` is not used in the `\u003cmeta name=\"viewport\">` element and the `[maximum-scale]` attribute is not less than 5.","description":"Disabling zooming is problematic for users with low vision who rely on screen magnification to properly see the contents of a web page. [Learn more](https://dequeuniversity.com/rules/axe/3.1/meta-viewport?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"object-alt":{"id":"object-alt","title":"`\u003cobject>` elements have `[alt]` text","description":"Screen readers cannot translate non-text content. Adding alt text to `\u003cobject>` elements helps screen readers convey meaning to users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/object-alt?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"tabindex":{"id":"tabindex","title":"No element has a `[tabindex]` value greater than 0","description":"A value greater than 0 implies an explicit navigation ordering. Although technically valid, this often creates frustrating experiences for users who rely on assistive technologies. [Learn more](https://dequeuniversity.com/rules/axe/3.1/tabindex?application=lighthouse).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"td-headers-attr":{"id":"td-headers-attr","title":"Cells in a `\u003ctable>` element that use the `[headers]` attribute only refer to other cells of that same table.","description":"Screen readers have features to make navigating tables easier. Ensuring `\u003ctd>` cells using the `[headers]` attribute only refer to other cells in the same table may improve the experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/td-headers-attr?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"th-has-data-cells":{"id":"th-has-data-cells","title":"`\u003cth>` elements and elements with `[role=\"columnheader\"/\"rowheader\"]` have data cells they describe.","description":"Screen readers have features to make navigating tables easier. Ensuring table headers always refer to some set of cells may improve the experience for screen reader users. [Learn more](https://dequeuniversity.com/rules/axe/3.1/th-has-data-cells?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"valid-lang":{"id":"valid-lang","title":"`[lang]` attributes have a valid value","description":"Specifying a valid [BCP 47 language](https://www.w3.org/International/questions/qa-choosing-language-tags#question) on elements helps ensure that text is pronounced correctly by a screen reader. [Learn more](https://dequeuniversity.com/rules/axe/3.1/valid-lang?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"video-caption":{"id":"video-caption","title":"`\u003cvideo>` elements contain a `\u003ctrack>` element with `[kind=\"captions\"]`","description":"When a video provides a caption it is easier for deaf and hearing impaired users to access its information. [Learn more](https://dequeuniversity.com/rules/axe/3.1/video-caption?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"video-description":{"id":"video-description","title":"`\u003cvideo>` elements contain a `\u003ctrack>` element with `[kind=\"description\"]`","description":"Audio descriptions provide relevant information for videos that dialogue cannot, such as facial expressions and scenes. [Learn more](https://dequeuniversity.com/rules/axe/3.1/video-description?application=lighthouse).","score":null,"scoreDisplayMode":"notApplicable"},"custom-controls-labels":{"id":"custom-controls-labels","title":"Custom controls have associated labels","description":"Custom interactive controls have associated labels, provided by aria-label or aria-labelledby. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#try_it_with_a_screen_reader).","score":null,"scoreDisplayMode":"manual"},"custom-controls-roles":{"id":"custom-controls-roles","title":"Custom controls have ARIA roles","description":"Custom interactive controls have appropriate ARIA roles. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#try_it_with_a_screen_reader).","score":null,"scoreDisplayMode":"manual"},"focus-traps":{"id":"focus-traps","title":"User focus is not accidentally trapped in a region","description":"A user can tab into and out of any control or region without accidentally trapping their focus. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#start_with_the_keyboard).","score":null,"scoreDisplayMode":"manual"},"focusable-controls":{"id":"focusable-controls","title":"Interactive controls are keyboard focusable","description":"Custom interactive controls are keyboard focusable and display a focus indicator. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#start_with_the_keyboard).","score":null,"scoreDisplayMode":"manual"},"heading-levels":{"id":"heading-levels","title":"Headings don't skip levels","description":"Headings are used to create an outline for the page and heading levels are not skipped. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#take_advantage_of_headings_and_landmarks).","score":null,"scoreDisplayMode":"manual"},"interactive-element-affordance":{"id":"interactive-element-affordance","title":"Interactive elements indicate their purpose and state","description":"Interactive elements, such as links and buttons, should indicate their state and be distinguishable from non-interactive elements. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#interactive_elements_like_links_and_buttons_should_indicate_their_purpose_and_state).","score":null,"scoreDisplayMode":"manual"},"logical-tab-order":{"id":"logical-tab-order","title":"The page has a logical tab order","description":"Tabbing through the page follows the visual layout. Users cannot focus elements that are offscreen. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#start_with_the_keyboard).","score":null,"scoreDisplayMode":"manual"},"managed-focus":{"id":"managed-focus","title":"The user's focus is directed to new content added to the page","description":"If new content, such as a dialog, is added to the page, the user's focus is directed to it. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#start_with_the_keyboard).","score":null,"scoreDisplayMode":"manual"},"offscreen-content-hidden":{"id":"offscreen-content-hidden","title":"Offscreen content is hidden from assistive technology","description":"Offscreen content is hidden with display: none or aria-hidden=true. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#try_it_with_a_screen_reader).","score":null,"scoreDisplayMode":"manual"},"use-landmarks":{"id":"use-landmarks","title":"HTML5 landmark elements are used to improve navigation","description":"Landmark elements (\u003cmain>, \u003cnav>, etc.) are used to improve the keyboard navigation of the page for assistive technology. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#take_advantage_of_headings_and_landmarks).","score":null,"scoreDisplayMode":"manual"},"visual-order-follows-dom":{"id":"visual-order-follows-dom","title":"Visual order on the page follows DOM order","description":"DOM order matches the visual order, improving navigation for assistive technology. [Learn more](https://developers.google.com/web/fundamentals/accessibility/how-to-review#try_it_with_a_screen_reader).","score":null,"scoreDisplayMode":"manual"},"uses-long-cache-ttl":{"id":"uses-long-cache-ttl","title":"Uses efficient cache policy on static assets","description":"A long cache lifetime can speed up repeat visits to your page. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/cache-policy).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"0 resources found","details":{"type":"table","headings":[],"items":[],"summary":{"wastedBytes":0}}},"total-byte-weight":{"id":"total-byte-weight","title":"Avoids enormous network payloads","description":"Large network payloads cost users real money and are highly correlated with long load times. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/network-payloads).","score":1,"scoreDisplayMode":"numeric","numericValue":460989,"displayValue":"Total size was 450 KB","details":{"type":"table","headings":[{"key":"url","itemType":"url","text":"URL"},{"key":"totalBytes","itemType":"bytes","text":"Size"}],"items":[{"url":"https://5min.mine.nu/src.612fb7e0.js","totalBytes":189625},{"url":"https://5min.mine.nu/src.bdcec249.css","totalBytes":103574},{"url":"https://5min.mine.nu:47226/suggestAll_min","totalBytes":97230},{"url":"https://5min.mine.nu/icons.6c15f489.woff2","totalBytes":40430},{"url":"https://5min.mine.nu/icon-144x144.d075350f.png","totalBytes":10677},{"url":"https://5min.mine.nu:47226/popularity_min","totalBytes":9334},{"url":"https://5min.mine.nu/spanishdict.94a8d5a9.png","totalBytes":4003},{"url":"https://5min.mine.nu/wordreference.e7680c8f.png","totalBytes":3482},{"url":"https://5min.mine.nu/","totalBytes":1268},{"url":"https://5min.mine.nu/manifest.webmanifest","totalBytes":754}]}},"offscreen-images":{"id":"offscreen-images","title":"Defer offscreen images","description":"Consider lazy-loading offscreen and hidden images after all critical resources have finished loading to lower time to interactive. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/offscreen-images).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","warnings":[],"details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"render-blocking-resources":{"id":"render-blocking-resources","title":"Eliminate render-blocking resources","description":"Resources are blocking the first paint of your page. Consider delivering critical JS/CSS inline and deferring all non-critical JS/styles. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/blocking-resources).","score":0.58,"scoreDisplayMode":"numeric","numericValue":604,"displayValue":"Potential savings of 600 ms","details":{"type":"opportunity","headings":[{"key":"url","valueType":"url","label":"URL"},{"key":"totalBytes","valueType":"bytes","label":"Size"},{"key":"wastedMs","valueType":"timespanMs","label":"Potential Savings"}],"items":[{"url":"https://5min.mine.nu/src.bdcec249.css","totalBytes":103574,"wastedMs":604}],"overallSavingsMs":604}},"unminified-css":{"id":"unminified-css","title":"Minify CSS","description":"Minifying CSS files can reduce network payload sizes. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/minify-css).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"unminified-javascript":{"id":"unminified-javascript","title":"Minify JavaScript","description":"Minifying JavaScript files can reduce payload sizes and script parse time. [Learn more](https://developers.google.com/speed/docs/insights/MinifyResources).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","warnings":[],"details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"unused-css-rules":{"id":"unused-css-rules","title":"Remove unused CSS","description":"Remove dead rules from stylesheets and defer the loading of CSS not used for above-the-fold content to reduce unnecessary bytes consumed by network activity. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/unused-css).","score":0.58,"scoreDisplayMode":"numeric","numericValue":600,"displayValue":"Potential savings of 99 KB","details":{"type":"opportunity","headings":[{"key":"url","valueType":"url","label":"URL"},{"key":"totalBytes","valueType":"bytes","label":"Size"},{"key":"wastedBytes","valueType":"bytes","label":"Potential Savings"}],"items":[{"url":"https://5min.mine.nu/src.bdcec249.css","wastedBytes":101098,"wastedPercent":97.60900527182812,"totalBytes":103574}],"overallSavingsMs":600,"overallSavingsBytes":101098}},"uses-webp-images":{"id":"uses-webp-images","title":"Serve images in next-gen formats","description":"Image formats like JPEG 2000, JPEG XR, and WebP often provide better compression than PNG or JPEG, which means faster downloads and less data consumption. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/webp).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","warnings":[],"details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"uses-optimized-images":{"id":"uses-optimized-images","title":"Efficiently encode images","description":"Optimized images load faster and consume less cellular data. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/optimize-images).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","warnings":[],"details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"uses-text-compression":{"id":"uses-text-compression","title":"Enable text compression","description":"Text-based resources should be served with compression (gzip, deflate or brotli) to minimize total network bytes. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/text-compression).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"uses-responsive-images":{"id":"uses-responsive-images","title":"Properly size images","description":"Serve images that are appropriately-sized to save cellular data and improve load time. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/oversized-images).","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","warnings":[],"details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"efficient-animated-content":{"id":"efficient-animated-content","title":"Use video formats for animated content","description":"Large GIFs are inefficient for delivering animated content. Consider using MPEG4/WebM videos for animations and PNG/WebP for static images instead of GIF to save network bytes. [Learn more](https://developers.google.com/web/fundamentals/performance/optimizing-content-efficiency/replace-animated-gifs-with-video/)","score":1,"scoreDisplayMode":"numeric","numericValue":0,"displayValue":"","details":{"type":"opportunity","headings":[],"items":[],"overallSavingsMs":0,"overallSavingsBytes":0}},"appcache-manifest":{"id":"appcache-manifest","title":"Avoids Application Cache","description":"Application Cache is deprecated. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/appcache).","score":1,"scoreDisplayMode":"binary","displayValue":""},"doctype":{"id":"doctype","title":"Page has the HTML doctype","description":"Specifying a doctype prevents the browser from switching to quirks-mode.Read more on the [MDN Web Docs page](https://developer.mozilla.org/en-US/docs/Glossary/Doctype)","score":1,"scoreDisplayMode":"binary"},"dom-size":{"id":"dom-size","title":"Avoids an excessive DOM size","description":"Browser engineers recommend pages contain fewer than ~1,500 DOM elements. The sweet spot is a tree depth \u003c 32 elements and fewer than 60 children/parent element. A large DOM can increase memory usage, cause longer [style calculations](https://developers.google.com/web/fundamentals/performance/rendering/reduce-the-scope-and-complexity-of-style-calculations), and produce costly [layout reflows](https://developers.google.com/speed/articles/reflow). [Learn more](https://developers.google.com/web/tools/lighthouse/audits/dom-size).","score":1,"scoreDisplayMode":"numeric","numericValue":47,"displayValue":"47 elements","details":{"type":"table","headings":[{"key":"statistic","itemType":"text","text":"Statistic"},{"key":"element","itemType":"code","text":"Element"},{"key":"value","itemType":"numeric","text":"Value"}],"items":[{"statistic":"Total DOM Elements","element":"","value":"47"},{"statistic":"Maximum DOM Depth","element":{"type":"code","value":"\u003cdiv class=\"header\">"},"value":"9"},{"statistic":"Maximum Child Elements","element":{"type":"code","value":"\u003cbody>"},"value":"5"}]}},"external-anchors-use-rel-noopener":{"id":"external-anchors-use-rel-noopener","title":"Links to cross-origin destinations are safe","description":"Add `rel=\"noopener\"` or `rel=\"noreferrer\"` to any external links to improve performance and prevent security vulnerabilities. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/noopener).","score":1,"scoreDisplayMode":"binary","warnings":[],"details":{"type":"table","headings":[],"items":[]}},"geolocation-on-start":{"id":"geolocation-on-start","title":"Avoids requesting the geolocation permission on page load","description":"Users are mistrustful of or confused by sites that request their location without context. Consider tying the request to user gestures instead. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/geolocation-on-load).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"no-document-write":{"id":"no-document-write","title":"Avoids `document.write()`","description":"For users on slow connections, external scripts dynamically injected via `document.write()` can delay page load by tens of seconds. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/document-write).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"no-vulnerable-libraries":{"id":"no-vulnerable-libraries","title":"Avoids front-end JavaScript libraries with known security vulnerabilities","description":"Some third-party scripts may contain known security vulnerabilities that are easily identified and exploited by attackers. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/vulnerabilities).","score":1,"scoreDisplayMode":"binary","displayValue":"","details":{"type":"table","headings":[],"items":[],"summary":{}}},"js-libraries":{"id":"js-libraries","title":"Detected JavaScript libraries","description":"All front-end JavaScript libraries detected on the page.","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[{"key":"name","itemType":"text","text":"Name"},{"key":"version","itemType":"text","text":"Version"}],"items":[{"name":"React","npm":"react"}],"summary":{}}},"notification-on-start":{"id":"notification-on-start","title":"Avoids requesting the notification permission on page load","description":"Users are mistrustful of or confused by sites that request to send notifications without context. Consider tying the request to user gestures instead. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/notifications-on-load).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"password-inputs-can-be-pasted-into":{"id":"password-inputs-can-be-pasted-into","title":"Allows users to paste into password fields","description":"Preventing password pasting undermines good security policy. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/password-pasting).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"uses-http2":{"id":"uses-http2","title":"Does not use HTTP/2 for all of its resources","description":"HTTP/2 offers many benefits over HTTP/1.1, including binary headers, multiplexing, and server push. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/http2).","score":0,"scoreDisplayMode":"binary","displayValue":"8 requests not served via HTTP/2","details":{"type":"table","headings":[{"key":"url","itemType":"url","text":"URL"},{"key":"protocol","itemType":"text","text":"Protocol"}],"items":[{"protocol":"http/1.1","url":"https://5min.mine.nu/"},{"protocol":"http/1.1","url":"https://5min.mine.nu/src.bdcec249.css"},{"protocol":"http/1.1","url":"https://5min.mine.nu/src.612fb7e0.js"},{"protocol":"http/1.1","url":"https://5min.mine.nu/spanishdict.94a8d5a9.png"},{"protocol":"http/1.1","url":"https://5min.mine.nu/wordreference.e7680c8f.png"},{"protocol":"http/1.1","url":"https://5min.mine.nu/icons.6c15f489.woff2"},{"protocol":"http/1.1","url":"https://5min.mine.nu/manifest.webmanifest"},{"protocol":"http/1.1","url":"https://5min.mine.nu/icon-144x144.d075350f.png"}]}},"uses-passive-event-listeners":{"id":"uses-passive-event-listeners","title":"Uses passive listeners to improve scrolling performance","description":"Consider marking your touch and wheel event listeners as `passive` to improve your page's scroll performance. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/passive-event-listeners).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"meta-description":{"id":"meta-description","title":"Document has a meta description","description":"Meta descriptions may be included in search results to concisely summarize page content. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/description).","score":1,"scoreDisplayMode":"binary"},"http-status-code":{"id":"http-status-code","title":"Page has successful HTTP status code","description":"Pages with unsuccessful HTTP status codes may not be indexed properly. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/successful-http-code).","score":1,"scoreDisplayMode":"binary"},"font-size":{"id":"font-size","title":"Document uses legible font sizes","description":"Font sizes less than 12px are too small to be legible and require mobile visitors to “pinch to zoom” in order to read. Strive to have >60% of page text ≥12px. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/font-sizes).","score":1,"scoreDisplayMode":"binary","displayValue":"98.73% legible text","details":{"type":"table","headings":[{"key":"source","itemType":"url","text":"Source"},{"key":"selector","itemType":"code","text":"Selector"},{"key":"coverage","itemType":"text","text":"% of Page Text"},{"key":"fontSize","itemType":"text","text":"Font Size"}],"items":[{"source":"https://5min.mine.nu/src.bdcec249.css:30:11583","selector":".ui.mini.button, .ui.mini.buttons .button, .ui.mini.buttons .or","coverage":"1.27%","fontSize":"11px"},{"source":"Legible text","selector":"","coverage":"98.73%","fontSize":"≥ 12px"}]}},"link-text":{"id":"link-text","title":"Links have descriptive text","description":"Descriptive link text helps search engines understand your content. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/descriptive-link-text).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[],"summary":{}}},"is-crawlable":{"id":"is-crawlable","title":"Page isn’t blocked from indexing","description":"Search engines are unable to include your pages in search results if they don't have permission to crawl them. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/indexing).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"robots-txt":{"id":"robots-txt","title":"robots.txt is valid","description":"If your robots.txt file is malformed, crawlers may not be able to understand how you want your website to be crawled or indexed.","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[],"summary":{}}},"tap-targets":{"id":"tap-targets","title":"Tap targets are sized appropriately","description":"Interactive elements like buttons and links should be large enough (48x48px), and have enough space around them, to be easy enough to tap without overlapping onto other elements. [Learn more](https://developers.google.com/web/fundamentals/accessibility/accessible-styles#multi-device_responsive_design).","score":1,"scoreDisplayMode":"binary","displayValue":"100% appropriately sized tap targets","details":{"type":"table","headings":[],"items":[]}},"hreflang":{"id":"hreflang","title":"Document has a valid `hreflang`","description":"hreflang links tell search engines what version of a page they should list in search results for a given language or region. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/hreflang).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"plugins":{"id":"plugins","title":"Document avoids plugins","description":"Search engines can't index plugin content, and many devices restrict plugins or don't support them. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/plugins).","score":1,"scoreDisplayMode":"binary","details":{"type":"table","headings":[],"items":[]}},"canonical":{"id":"canonical","title":"Document has a valid `rel=canonical`","description":"Canonical links suggest which URL to show in search results. [Learn more](https://developers.google.com/web/tools/lighthouse/audits/canonical).","score":null,"scoreDisplayMode":"notApplicable"},"structured-data":{"id":"structured-data","title":"Structured data is valid","description":"Run the [Structured Data Testing Tool](https://search.google.com/structured-data/testing-tool/) and the [Structured Data Linter](http://linter.structured-data.org/) to validate structured data. [Learn more](https://developers.google.com/search/docs/guides/mark-up-content).","score":null,"scoreDisplayMode":"manual"}},"configSettings":{"output":"html","maxWaitForFcp":15000,"maxWaitForLoad":45000,"throttlingMethod":"simulate","throttling":{"rttMs":150,"throughputKbps":1638.4,"requestLatencyMs":562.5,"downloadThroughputKbps":1474.5600000000002,"uploadThroughputKbps":675,"cpuSlowdownMultiplier":4},"auditMode":false,"gatherMode":false,"disableStorageReset":false,"emulatedFormFactor":"mobile","channel":"extension","budgets":null,"locale":"en-US","blockedUrlPatterns":null,"additionalTraceCategories":null,"extraHeaders":null,"precomputedLanternData":null,"onlyAudits":null,"onlyCategories":["performance","accessibility","best-practices","seo","pwa"],"skipAudits":null},"categories":{"performance":{"title":"Performance","auditRefs":[{"id":"first-contentful-paint","weight":3,"group":"metrics"},{"id":"first-meaningful-paint","weight":1,"group":"metrics"},{"id":"speed-index","weight":4,"group":"metrics"},{"id":"interactive","weight":5,"group":"metrics"},{"id":"first-cpu-idle","weight":2,"group":"metrics"},{"id":"max-potential-fid","weight":0,"group":"metrics"},{"id":"estimated-input-latency","weight":0},{"id":"render-blocking-resources","weight":0,"group":"load-opportunities"},{"id":"uses-responsive-images","weight":0,"group":"load-opportunities"},{"id":"offscreen-images","weight":0,"group":"load-opportunities"},{"id":"unminified-css","weight":0,"group":"load-opportunities"},{"id":"unminified-javascript","weight":0,"group":"load-opportunities"},{"id":"unused-css-rules","weight":0,"group":"load-opportunities"},{"id":"uses-optimized-images","weight":0,"group":"load-opportunities"},{"id":"uses-webp-images","weight":0,"group":"load-opportunities"},{"id":"uses-text-compression","weight":0,"group":"load-opportunities"},{"id":"uses-rel-preconnect","weight":0,"group":"load-opportunities"},{"id":"time-to-first-byte","weight":0,"group":"load-opportunities"},{"id":"redirects","weight":0,"group":"load-opportunities"},{"id":"uses-rel-preload","weight":0,"group":"load-opportunities"},{"id":"efficient-animated-content","weight":0,"group":"load-opportunities"},{"id":"total-byte-weight","weight":0,"group":"diagnostics"},{"id":"uses-long-cache-ttl","weight":0,"group":"diagnostics"},{"id":"dom-size","weight":0,"group":"diagnostics"},{"id":"critical-request-chains","weight":0,"group":"diagnostics"},{"id":"user-timings","weight":0,"group":"diagnostics"},{"id":"bootup-time","weight":0,"group":"diagnostics"},{"id":"mainthread-work-breakdown","weight":0,"group":"diagnostics"},{"id":"font-display","weight":0,"group":"diagnostics"},{"id":"performance-budget","weight":0,"group":"budgets"},{"id":"resource-summary","weight":0,"group":"diagnostics"},{"id":"network-requests","weight":0},{"id":"network-rtt","weight":0},{"id":"network-server-latency","weight":0},{"id":"main-thread-tasks","weight":0},{"id":"diagnostics","weight":0},{"id":"metrics","weight":0},{"id":"screenshot-thumbnails","weight":0},{"id":"final-screenshot","weight":0}],"id":"performance","score":0.91},"accessibility":{"title":"Accessibility","description":"These checks highlight opportunities to [improve the accessibility of your web app](https://developers.google.com/web/fundamentals/accessibility). Only a subset of accessibility issues can be automatically detected so manual testing is also encouraged.","manualDescription":"These items address areas which an automated testing tool cannot cover. Learn more in our guide on [conducting an accessibility review](https://developers.google.com/web/fundamentals/accessibility/how-to-review).","auditRefs":[{"id":"accesskeys","weight":0,"group":"a11y-navigation"},{"id":"aria-allowed-attr","weight":10,"group":"a11y-aria"},{"id":"aria-required-attr","weight":0,"group":"a11y-aria"},{"id":"aria-required-children","weight":0,"group":"a11y-aria"},{"id":"aria-required-parent","weight":0,"group":"a11y-aria"},{"id":"aria-roles","weight":0,"group":"a11y-aria"},{"id":"aria-valid-attr-value","weight":10,"group":"a11y-aria"},{"id":"aria-valid-attr","weight":10,"group":"a11y-aria"},{"id":"audio-caption","weight":0,"group":"a11y-audio-video"},{"id":"button-name","weight":10,"group":"a11y-names-labels"},{"id":"bypass","weight":3,"group":"a11y-navigation"},{"id":"color-contrast","weight":3,"group":"a11y-color-contrast"},{"id":"definition-list","weight":0,"group":"a11y-tables-lists"},{"id":"dlitem","weight":0,"group":"a11y-tables-lists"},{"id":"document-title","weight":3,"group":"a11y-names-labels"},{"id":"duplicate-id","weight":1,"group":"a11y-best-practices"},{"id":"frame-title","weight":0,"group":"a11y-names-labels"},{"id":"html-has-lang","weight":3,"group":"a11y-language"},{"id":"html-lang-valid","weight":3,"group":"a11y-language"},{"id":"image-alt","weight":10,"group":"a11y-names-labels"},{"id":"input-image-alt","weight":0,"group":"a11y-names-labels"},{"id":"label","weight":10,"group":"a11y-names-labels"},{"id":"layout-table","weight":0,"group":"a11y-tables-lists"},{"id":"link-name","weight":3,"group":"a11y-names-labels"},{"id":"list","weight":0,"group":"a11y-tables-lists"},{"id":"listitem","weight":0,"group":"a11y-tables-lists"},{"id":"meta-refresh","weight":0,"group":"a11y-best-practices"},{"id":"meta-viewport","weight":10,"group":"a11y-best-practices"},{"id":"object-alt","weight":0,"group":"a11y-names-labels"},{"id":"tabindex","weight":3,"group":"a11y-navigation"},{"id":"td-headers-attr","weight":0,"group":"a11y-tables-lists"},{"id":"th-has-data-cells","weight":0,"group":"a11y-tables-lists"},{"id":"valid-lang","weight":0,"group":"a11y-language"},{"id":"video-caption","weight":0,"group":"a11y-audio-video"},{"id":"video-description","weight":0,"group":"a11y-audio-video"},{"id":"logical-tab-order","weight":0},{"id":"focusable-controls","weight":0},{"id":"interactive-element-affordance","weight":0},{"id":"managed-focus","weight":0},{"id":"focus-traps","weight":0},{"id":"custom-controls-labels","weight":0},{"id":"custom-controls-roles","weight":0},{"id":"visual-order-follows-dom","weight":0},{"id":"offscreen-content-hidden","weight":0},{"id":"heading-levels","weight":0},{"id":"use-landmarks","weight":0}],"id":"accessibility","score":1},"best-practices":{"title":"Best Practices","auditRefs":[{"id":"appcache-manifest","weight":1},{"id":"is-on-https","weight":1},{"id":"uses-http2","weight":1},{"id":"uses-passive-event-listeners","weight":1},{"id":"no-document-write","weight":1},{"id":"external-anchors-use-rel-noopener","weight":1},{"id":"geolocation-on-start","weight":1},{"id":"doctype","weight":1},{"id":"no-vulnerable-libraries","weight":1},{"id":"js-libraries","weight":0},{"id":"notification-on-start","weight":1},{"id":"deprecations","weight":1},{"id":"password-inputs-can-be-pasted-into","weight":1},{"id":"errors-in-console","weight":1},{"id":"image-aspect-ratio","weight":1}],"id":"best-practices","score":0.93},"seo":{"title":"SEO","description":"These checks ensure that your page is optimized for search engine results ranking. There are additional factors Lighthouse does not check that may affect your search ranking. [Learn more](https://support.google.com/webmasters/answer/35769).","manualDescription":"Run these additional validators on your site to check additional SEO best practices.","auditRefs":[{"id":"viewport","weight":1,"group":"seo-mobile"},{"id":"document-title","weight":1,"group":"seo-content"},{"id":"meta-description","weight":1,"group":"seo-content"},{"id":"http-status-code","weight":1,"group":"seo-crawl"},{"id":"link-text","weight":1,"group":"seo-content"},{"id":"is-crawlable","weight":1,"group":"seo-crawl"},{"id":"robots-txt","weight":1,"group":"seo-crawl"},{"id":"image-alt","weight":1,"group":"seo-content"},{"id":"hreflang","weight":1,"group":"seo-content"},{"id":"canonical","weight":0,"group":"seo-content"},{"id":"font-size","weight":1,"group":"seo-mobile"},{"id":"plugins","weight":1,"group":"seo-content"},{"id":"tap-targets","weight":1,"group":"seo-mobile"},{"id":"structured-data","weight":0}],"id":"seo","score":1},"pwa":{"title":"Progressive Web App","description":"These checks validate the aspects of a Progressive Web App. [Learn more](https://developers.google.com/web/progressive-web-apps/checklist).","manualDescription":"These checks are required by the baseline [PWA Checklist](https://developers.google.com/web/progressive-web-apps/checklist) but are not automatically checked by Lighthouse. They do not affect your score but it's important that you verify them manually.","auditRefs":[{"id":"load-fast-enough-for-pwa","weight":7,"group":"pwa-fast-reliable"},{"id":"works-offline","weight":5,"group":"pwa-fast-reliable"},{"id":"offline-start-url","weight":1,"group":"pwa-fast-reliable"},{"id":"is-on-https","weight":2,"group":"pwa-installable"},{"id":"service-worker","weight":1,"group":"pwa-installable"},{"id":"installable-manifest","weight":2,"group":"pwa-installable"},{"id":"redirects-http","weight":2,"group":"pwa-optimized"},{"id":"splash-screen","weight":1,"group":"pwa-optimized"},{"id":"themed-omnibox","weight":1,"group":"pwa-optimized"},{"id":"content-width","weight":1,"group":"pwa-optimized"},{"id":"viewport","weight":2,"group":"pwa-optimized"},{"id":"without-javascript","weight":1,"group":"pwa-optimized"},{"id":"apple-touch-icon","weight":1,"group":"pwa-optimized"},{"id":"pwa-cross-browser","weight":0},{"id":"pwa-page-transitions","weight":0},{"id":"pwa-each-page-has-url","weight":0}],"id":"pwa","score":1}},"categoryGroups":{"metrics":{"title":"Metrics"},"load-opportunities":{"title":"Opportunities","description":"These optimizations can speed up your page load."},"budgets":{"title":"Budgets","description":"Performance budgets set standards for the performance of your site."},"diagnostics":{"title":"Diagnostics","description":"More information about the performance of your application."},"pwa-fast-reliable":{"title":"Fast and reliable"},"pwa-installable":{"title":"Installable"},"pwa-optimized":{"title":"PWA Optimized"},"a11y-best-practices":{"title":"Best practices","description":"These items highlight common accessibility best practices."},"a11y-color-contrast":{"title":"Contrast","description":"These are opportunities to improve the legibility of your content."},"a11y-names-labels":{"title":"Names and labels","description":"These are opportunities to improve the semantics of the controls in your application. This may enhance the experience for users of assistive technology, like a screen reader."},"a11y-navigation":{"title":"Navigation","description":"These are opportunities to improve keyboard navigation in your application."},"a11y-aria":{"title":"ARIA","description":"These are opportunities to improve the usage of ARIA in your application which may enhance the experience for users of assistive technology, like a screen reader."},"a11y-language":{"title":"Internationalization and localization","description":"These are opportunities to improve the interpretation of your content by users in different locales."},"a11y-audio-video":{"title":"Audio and video","description":"These are opportunities to provide alternative content for audio and video. This may improve the experience for users with hearing or vision impairments."},"a11y-tables-lists":{"title":"Tables and lists","description":"These are opportunities to to improve the experience of reading tabular or list data using assistive technology, like a screen reader."},"seo-mobile":{"title":"Mobile Friendly","description":"Make sure your pages are mobile friendly so users don’t have to pinch or zoom in order to read the content pages. [Learn more](https://developers.google.com/search/mobile-sites/)."},"seo-content":{"title":"Content Best Practices","description":"Format your HTML in a way that enables crawlers to better understand your app’s content."},"seo-crawl":{"title":"Crawling and Indexing","description":"To appear in search results, crawlers need access to your app."}},"timing":{"entries":[{"startTime":180922.81,"name":"generate report","duration":3.6,"entryType":"measure"},{"startTime":919444.94,"name":"lh:init:config","duration":18.41,"entryType":"measure"},{"startTime":919445.9,"name":"lh:config:requireGatherers","duration":0.33,"entryType":"measure"},{"startTime":919446.26,"name":"lh:config:requireAudits","duration":11.13,"entryType":"measure"},{"startTime":919463.5,"name":"lh:init:connect","duration":8.45,"entryType":"measure"},{"startTime":919471.99,"name":"lh:gather:loadBlank","duration":22.59,"entryType":"measure"},{"startTime":919494.61,"name":"lh:gather:getVersion","duration":1.36,"entryType":"measure"},{"startTime":919496.04,"name":"lh:gather:getBenchmarkIndex","duration":501.05,"entryType":"measure"},{"startTime":919997.13,"name":"lh:gather:setupDriver","duration":13.06,"entryType":"measure"},{"startTime":920010.24,"name":"lh:gather:loadBlank","duration":23.04,"entryType":"measure"},{"startTime":920033.33,"name":"lh:gather:setupPassNetwork","duration":3.55,"entryType":"measure"},{"startTime":920036.91,"name":"lh:driver:cleanBrowserCaches","duration":22.98,"entryType":"measure"},{"startTime":920059.92,"name":"lh:gather:beforePass","duration":2.75,"entryType":"measure"},{"startTime":920060,"name":"lh:gather:beforePass:CSSUsage","duration":0.02,"entryType":"measure"},{"startTime":920060.05,"name":"lh:gather:beforePass:ViewportDimensions","duration":0.01,"entryType":"measure"},{"startTime":920060.08,"name":"lh:gather:beforePass:RuntimeExceptions","duration":0.02,"entryType":"measure"},{"startTime":920060.12,"name":"lh:gather:beforePass:ConsoleMessages","duration":0.7,"entryType":"measure"},{"startTime":920060.84,"name":"lh:gather:beforePass:AnchorElements","duration":0.03,"entryType":"measure"},{"startTime":920060.88,"name":"lh:gather:beforePass:ImageElements","duration":0.02,"entryType":"measure"},{"startTime":920060.91,"name":"lh:gather:beforePass:LinkElements","duration":0.02,"entryType":"measure"},{"startTime":920060.94,"name":"lh:gather:beforePass:MetaElements","duration":0.03,"entryType":"measure"},{"startTime":920060.98,"name":"lh:gather:beforePass:ScriptElements","duration":0.02,"entryType":"measure"},{"startTime":920061,"name":"lh:gather:beforePass:AppCacheManifest","duration":0.03,"entryType":"measure"},{"startTime":920061.03,"name":"lh:gather:beforePass:Doctype","duration":0.02,"entryType":"measure"},{"startTime":920061.06,"name":"lh:gather:beforePass:DOMStats","duration":0.02,"entryType":"measure"},{"startTime":920061.09,"name":"lh:gather:beforePass:OptimizedImages","duration":0.01,"entryType":"measure"},{"startTime":920061.12,"name":"lh:gather:beforePass:PasswordInputsWithPreventedPaste","duration":0.02,"entryType":"measure"},{"startTime":920061.14,"name":"lh:gather:beforePass:ResponseCompression","duration":0.02,"entryType":"measure"},{"startTime":920061.17,"name":"lh:gather:beforePass:TagsBlockingFirstPaint","duration":1.11,"entryType":"measure"},{"startTime":920062.32,"name":"lh:gather:beforePass:FontSize","duration":0.09,"entryType":"measure"},{"startTime":920062.44,"name":"lh:gather:beforePass:EmbeddedContent","duration":0.04,"entryType":"measure"},{"startTime":920062.49,"name":"lh:gather:beforePass:RobotsTxt","duration":0.03,"entryType":"measure"},{"startTime":920062.54,"name":"lh:gather:beforePass:TapTargets","duration":0.04,"entryType":"measure"},{"startTime":920062.61,"name":"lh:gather:beforePass:Accessibility","duration":0.04,"entryType":"measure"},{"startTime":920062.69,"name":"lh:gather:beginRecording","duration":2.18,"entryType":"measure"},{"startTime":920062.87,"name":"lh:gather:getVersion","duration":0.45,"entryType":"measure"},{"startTime":920064.93,"name":"lh:gather:loadPage-defaultPass","duration":1442.52,"entryType":"measure"},{"startTime":921507.5,"name":"lh:gather:pass","duration":2.63,"entryType":"measure"},{"startTime":921510.16,"name":"lh:gather:getTrace","duration":808.01,"entryType":"measure"},{"startTime":922318.2,"name":"lh:gather:getDevtoolsLog","duration":1.04,"entryType":"measure"},{"startTime":922320.06,"name":"lh:gather:afterPass","duration":498.49,"entryType":"measure"},{"startTime":922320.12,"name":"lh:gather:afterPass:CSSUsage","duration":151.37,"entryType":"measure"},{"startTime":922471.54,"name":"lh:gather:afterPass:ViewportDimensions","duration":3.96,"entryType":"measure"},{"startTime":922475.53,"name":"lh:gather:afterPass:RuntimeExceptions","duration":0.16,"entryType":"measure"},{"startTime":922475.73,"name":"lh:gather:afterPass:ConsoleMessages","duration":0.8,"entryType":"measure"},{"startTime":922476.56,"name":"lh:gather:afterPass:AnchorElements","duration":2.81,"entryType":"measure"},{"startTime":922479.42,"name":"lh:gather:afterPass:ImageElements","duration":2.99,"entryType":"measure"},{"startTime":922482.44,"name":"lh:gather:afterPass:LinkElements","duration":2.07,"entryType":"measure"},{"startTime":922484.55,"name":"lh:gather:afterPass:MetaElements","duration":1.91,"entryType":"measure"},{"startTime":922486.48,"name":"lh:gather:afterPass:ScriptElements","duration":47.7,"entryType":"measure"},{"startTime":922534.22,"name":"lh:gather:afterPass:AppCacheManifest","duration":4.01,"entryType":"measure"},{"startTime":922538.27,"name":"lh:gather:afterPass:Doctype","duration":4.08,"entryType":"measure"},{"startTime":922542.38,"name":"lh:gather:afterPass:DOMStats","duration":4.22,"entryType":"measure"},{"startTime":922546.63,"name":"lh:gather:afterPass:OptimizedImages","duration":0.16,"entryType":"measure"},{"startTime":922546.8,"name":"lh:gather:afterPass:PasswordInputsWithPreventedPaste","duration":1.4,"entryType":"measure"},{"startTime":922548.23,"name":"lh:gather:afterPass:ResponseCompression","duration":0.22,"entryType":"measure"},{"startTime":922548.47,"name":"lh:gather:afterPass:TagsBlockingFirstPaint","duration":1.93,"entryType":"measure"},{"startTime":922550.43,"name":"lh:gather:afterPass:FontSize","duration":146.71,"entryType":"measure"},{"startTime":922697.18,"name":"lh:gather:afterPass:EmbeddedContent","duration":2.4,"entryType":"measure"},{"startTime":922699.61,"name":"lh:gather:afterPass:RobotsTxt","duration":8.42,"entryType":"measure"},{"startTime":922708.05,"name":"lh:gather:afterPass:TapTargets","duration":9.9,"entryType":"measure"},{"startTime":922717.98,"name":"lh:gather:afterPass:Accessibility","duration":100.51,"entryType":"measure"},{"startTime":922832.12,"name":"lh:gather:loadBlank","duration":28.13,"entryType":"measure"},{"startTime":922860.28,"name":"lh:gather:setupPassNetwork","duration":2.54,"entryType":"measure"},{"startTime":922862.85,"name":"lh:gather:beforePass","duration":3.48,"entryType":"measure"},{"startTime":922862.94,"name":"lh:gather:beforePass:ServiceWorker","duration":2.81,"entryType":"measure"},{"startTime":922865.78,"name":"lh:gather:beforePass:Offline","duration":0.5,"entryType":"measure"},{"startTime":922866.3,"name":"lh:gather:beforePass:StartUrl","duration":0.03,"entryType":"measure"},{"startTime":922866.35,"name":"lh:gather:beginRecording","duration":0.11,"entryType":"measure"},{"startTime":922866.49,"name":"lh:gather:loadPage-offlinePass","duration":324.62,"entryType":"measure"},{"startTime":923191.17,"name":"lh:gather:pass","duration":0.48,"entryType":"measure"},{"startTime":923191.67,"name":"lh:gather:getDevtoolsLog","duration":0.96,"entryType":"measure"},{"startTime":923193.94,"name":"lh:gather:afterPass","duration":25.68,"entryType":"measure"},{"startTime":923193.99,"name":"lh:gather:afterPass:ServiceWorker","duration":0.12,"entryType":"measure"},{"startTime":923194.14,"name":"lh:gather:afterPass:Offline","duration":3.47,"entryType":"measure"},{"startTime":923197.66,"name":"lh:gather:afterPass:StartUrl","duration":21.92,"entryType":"measure"},{"startTime":923219.68,"name":"lh:gather:loadBlank","duration":124.32,"entryType":"measure"},{"startTime":923344.02,"name":"lh:gather:setupPassNetwork","duration":2.77,"entryType":"measure"},{"startTime":923346.82,"name":"lh:gather:beforePass","duration":0.17,"entryType":"measure"},{"startTime":923346.89,"name":"lh:gather:beforePass:HTTPRedirect","duration":0.04,"entryType":"measure"},{"startTime":923346.95,"name":"lh:gather:beforePass:HTMLWithoutJavaScript","duration":0.03,"entryType":"measure"},{"startTime":923347,"name":"lh:gather:beginRecording","duration":0.11,"entryType":"measure"},{"startTime":923347.13,"name":"lh:gather:loadPage-redirectPass","duration":108.38,"entryType":"measure"},{"startTime":923455.57,"name":"lh:gather:pass","duration":0.55,"entryType":"measure"},{"startTime":923456.16,"name":"lh:gather:getDevtoolsLog","duration":0.63,"entryType":"measure"},{"startTime":923460.7,"name":"lh:gather:afterPass","duration":7.07,"entryType":"measure"},{"startTime":923460.77,"name":"lh:gather:afterPass:HTTPRedirect","duration":5.16,"entryType":"measure"},{"startTime":923465.95,"name":"lh:gather:afterPass:HTMLWithoutJavaScript","duration":1.8,"entryType":"measure"},{"startTime":923467.79,"name":"lh:gather:disconnect","duration":5.41,"entryType":"measure"},{"startTime":919463.39,"name":"lh:runner:run","duration":4442.85,"entryType":"measure"},{"startTime":923473.36,"name":"lh:runner:auditing","duration":432.61,"entryType":"measure"},{"startTime":923473.73,"name":"lh:audit:is-on-https","duration":2,"entryType":"measure"},{"startTime":923473.96,"name":"lh:computed:NetworkRecords","duration":1.69,"entryType":"measure"},{"startTime":923475.76,"name":"lh:audit:redirects-http","duration":0.24,"entryType":"measure"},{"startTime":923476.03,"name":"lh:audit:service-worker","duration":0.25,"entryType":"measure"},{"startTime":923476.31,"name":"lh:audit:works-offline","duration":0.17,"entryType":"measure"},{"startTime":923476.5,"name":"lh:audit:viewport","duration":0.45,"entryType":"measure"},{"startTime":923476.66,"name":"lh:computed:ViewportMeta","duration":0.25,"entryType":"measure"},{"startTime":923476.97,"name":"lh:audit:without-javascript","duration":0.17,"entryType":"measure"},{"startTime":923477.48,"name":"lh:audit:first-contentful-paint","duration":15.27,"entryType":"measure"},{"startTime":923477.7,"name":"lh:computed:FirstContentfulPaint","duration":14.85,"entryType":"measure"},{"startTime":923477.75,"name":"lh:computed:TraceOfTab","duration":12.6,"entryType":"measure"},{"startTime":923490.42,"name":"lh:computed:LanternFirstContentfulPaint","duration":2.12,"entryType":"measure"},{"startTime":923490.47,"name":"lh:computed:PageDependencyGraph","duration":0.68,"entryType":"measure"},{"startTime":923491.18,"name":"lh:computed:LoadSimulator","duration":0.25,"entryType":"measure"},{"startTime":923491.21,"name":"lh:computed:NetworkAnalysis","duration":0.17,"entryType":"measure"},{"startTime":923492.87,"name":"lh:audit:first-meaningful-paint","duration":1.45,"entryType":"measure"},{"startTime":923493.03,"name":"lh:computed:FirstMeaningfulPaint","duration":1.11,"entryType":"measure"},{"startTime":923493.07,"name":"lh:computed:LanternFirstMeaningfulPaint","duration":1.06,"entryType":"measure"},{"startTime":923494.48,"name":"lh:audit:load-fast-enough-for-pwa","duration":3.03,"entryType":"measure"},{"startTime":923494.66,"name":"lh:computed:Interactive","duration":2.65,"entryType":"measure"},{"startTime":923494.69,"name":"lh:computed:LanternInteractive","duration":2.58,"entryType":"measure"},{"startTime":923497.67,"name":"lh:audit:speed-index","duration":203.72,"entryType":"measure"},{"startTime":923497.92,"name":"lh:computed:SpeedIndex","duration":203.27,"entryType":"measure"},{"startTime":923497.97,"name":"lh:computed:LanternSpeedIndex","duration":203.18,"entryType":"measure"},{"startTime":923498.01,"name":"lh:computed:Speedline","duration":199.32,"entryType":"measure"},{"startTime":923701.4,"name":"lh:audit:screenshot-thumbnails","duration":51.54,"entryType":"measure"},{"startTime":923752.99,"name":"lh:audit:final-screenshot","duration":0.86,"entryType":"measure"},{"startTime":923753.2,"name":"lh:computed:Screenshots","duration":0.6,"entryType":"measure"},{"startTime":923754.01,"name":"lh:audit:estimated-input-latency","duration":2.61,"entryType":"measure"},{"startTime":923754.15,"name":"lh:computed:EstimatedInputLatency","duration":2.32,"entryType":"measure"},{"startTime":923754.19,"name":"lh:computed:LanternEstimatedInputLatency","duration":2.25,"entryType":"measure"},{"startTime":923756.75,"name":"lh:audit:max-potential-fid","duration":2.5,"entryType":"measure"},{"startTime":923756.87,"name":"lh:computed:MaxPotentialFID","duration":2.21,"entryType":"measure"},{"startTime":923756.91,"name":"lh:computed:LanternMaxPotentialFID","duration":2.16,"entryType":"measure"},{"startTime":923759.26,"name":"lh:audit:errors-in-console","duration":0.23,"entryType":"measure"},{"startTime":923759.68,"name":"lh:audit:time-to-first-byte","duration":0.52,"entryType":"measure"},{"startTime":923759.9,"name":"lh:computed:MainResource","duration":0.06,"entryType":"measure"},{"startTime":923760.35,"name":"lh:audit:first-cpu-idle","duration":6.28,"entryType":"measure"},{"startTime":923760.54,"name":"lh:computed:FirstCPUIdle","duration":5.69,"entryType":"measure"},{"startTime":923760.59,"name":"lh:computed:LanternFirstCPUIdle","duration":5.42,"entryType":"measure"},{"startTime":923766.92,"name":"lh:audit:interactive","duration":0.74,"entryType":"measure"},{"startTime":923768.43,"name":"lh:audit:user-timings","duration":2.21,"entryType":"measure"},{"startTime":923768.66,"name":"lh:computed:UserTimings","duration":1.52,"entryType":"measure"},{"startTime":923770.8,"name":"lh:audit:critical-request-chains","duration":0.88,"entryType":"measure"},{"startTime":923770.99,"name":"lh:computed:CriticalRequestChains","duration":0.11,"entryType":"measure"},{"startTime":923771.82,"name":"lh:audit:redirects","duration":2.2,"entryType":"measure"},{"startTime":923774.04,"name":"lh:audit:installable-manifest","duration":0.76,"entryType":"measure"},{"startTime":923774.15,"name":"lh:computed:ManifestValues","duration":0.6,"entryType":"measure"},{"startTime":923774.97,"name":"lh:audit:apple-touch-icon","duration":0.39,"entryType":"measure"},{"startTime":923775.37,"name":"lh:audit:splash-screen","duration":0.11,"entryType":"measure"},{"startTime":923775.49,"name":"lh:audit:themed-omnibox","duration":0.12,"entryType":"measure"},{"startTime":923775.63,"name":"lh:audit:content-width","duration":0.41,"entryType":"measure"},{"startTime":923776.06,"name":"lh:audit:image-aspect-ratio","duration":0.12,"entryType":"measure"},{"startTime":923776.2,"name":"lh:audit:deprecations","duration":0.09,"entryType":"measure"},{"startTime":923776.43,"name":"lh:audit:mainthread-work-breakdown","duration":10.75,"entryType":"measure"},{"startTime":923776.58,"name":"lh:computed:MainThreadTasks","duration":9.66,"entryType":"measure"},{"startTime":923787.52,"name":"lh:audit:bootup-time","duration":3.2,"entryType":"measure"},{"startTime":923790.96,"name":"lh:audit:uses-rel-preload","duration":1.16,"entryType":"measure"},{"startTime":923791.34,"name":"lh:computed:LoadSimulator","duration":0.11,"entryType":"measure"},{"startTime":923792.35,"name":"lh:audit:uses-rel-preconnect","duration":0.77,"entryType":"measure"},{"startTime":923793.4,"name":"lh:audit:font-display","duration":4.26,"entryType":"measure"},{"startTime":923797.69,"name":"lh:audit:diagnostics","duration":0.53,"entryType":"measure"},{"startTime":923798.25,"name":"lh:audit:network-requests","duration":0.15,"entryType":"measure"},{"startTime":923798.54,"name":"lh:audit:network-rtt","duration":0.35,"entryType":"measure"},{"startTime":923799,"name":"lh:audit:network-server-latency","duration":0.54,"entryType":"measure"},{"startTime":923799.56,"name":"lh:audit:main-thread-tasks","duration":0.19,"entryType":"measure"},{"startTime":923799.77,"name":"lh:audit:metrics","duration":0.54,"entryType":"measure"},{"startTime":923800.33,"name":"lh:audit:offline-start-url","duration":0.11,"entryType":"measure"},{"startTime":923800.54,"name":"lh:audit:performance-budget","duration":0.48,"entryType":"measure"},{"startTime":923800.68,"name":"lh:computed:ResourceSummary","duration":0.23,"entryType":"measure"},{"startTime":923801.17,"name":"lh:audit:resource-summary","duration":0.39,"entryType":"measure"},{"startTime":923801.59,"name":"lh:audit:pwa-cross-browser","duration":0.12,"entryType":"measure"},{"startTime":923801.74,"name":"lh:audit:pwa-page-transitions","duration":0.08,"entryType":"measure"},{"startTime":923801.84,"name":"lh:audit:pwa-each-page-has-url","duration":0.09,"entryType":"measure"},{"startTime":923802.08,"name":"lh:audit:accesskeys","duration":0.32,"entryType":"measure"},{"startTime":923802.54,"name":"lh:audit:aria-allowed-attr","duration":0.7,"entryType":"measure"},{"startTime":923803.39,"name":"lh:audit:aria-required-attr","duration":0.33,"entryType":"measure"},{"startTime":923803.91,"name":"lh:audit:aria-required-children","duration":0.33,"entryType":"measure"},{"startTime":923804.41,"name":"lh:audit:aria-required-parent","duration":0.8,"entryType":"measure"},{"startTime":923805.33,"name":"lh:audit:aria-roles","duration":0.34,"entryType":"measure"},{"startTime":923805.81,"name":"lh:audit:aria-valid-attr-value","duration":0.69,"entryType":"measure"},{"startTime":923806.64,"name":"lh:audit:aria-valid-attr","duration":1.5,"entryType":"measure"},{"startTime":923808.31,"name":"lh:audit:audio-caption","duration":0.39,"entryType":"measure"},{"startTime":923808.85,"name":"lh:audit:button-name","duration":0.69,"entryType":"measure"},{"startTime":923809.73,"name":"lh:audit:bypass","duration":0.64,"entryType":"measure"},{"startTime":923810.56,"name":"lh:audit:color-contrast","duration":0.65,"entryType":"measure"},{"startTime":923811.42,"name":"lh:audit:definition-list","duration":0.44,"entryType":"measure"},{"startTime":923812.01,"name":"lh:audit:dlitem","duration":0.45,"entryType":"measure"},{"startTime":923812.59,"name":"lh:audit:document-title","duration":0.69,"entryType":"measure"},{"startTime":923813.44,"name":"lh:audit:duplicate-id","duration":0.69,"entryType":"measure"},{"startTime":923814.29,"name":"lh:audit:frame-title","duration":0.45,"entryType":"measure"},{"startTime":923814.89,"name":"lh:audit:html-has-lang","duration":0.69,"entryType":"measure"},{"startTime":923815.76,"name":"lh:audit:html-lang-valid","duration":0.73,"entryType":"measure"},{"startTime":923816.63,"name":"lh:audit:image-alt","duration":0.94,"entryType":"measure"},{"startTime":923817.72,"name":"lh:audit:input-image-alt","duration":1.58,"entryType":"measure"},{"startTime":923819.43,"name":"lh:audit:label","duration":0.53,"entryType":"measure"},{"startTime":923820.13,"name":"lh:audit:layout-table","duration":0.38,"entryType":"measure"},{"startTime":923820.64,"name":"lh:audit:link-name","duration":0.52,"entryType":"measure"},{"startTime":923821.34,"name":"lh:audit:list","duration":0.37,"entryType":"measure"},{"startTime":923821.89,"name":"lh:audit:listitem","duration":0.39,"entryType":"measure"},{"startTime":923822.42,"name":"lh:audit:meta-refresh","duration":0.41,"entryType":"measure"},{"startTime":923823.05,"name":"lh:audit:meta-viewport","duration":0.52,"entryType":"measure"},{"startTime":923823.7,"name":"lh:audit:object-alt","duration":0.59,"entryType":"measure"},{"startTime":923824.43,"name":"lh:audit:tabindex","duration":0.52,"entryType":"measure"},{"startTime":923825.16,"name":"lh:audit:td-headers-attr","duration":0.71,"entryType":"measure"},{"startTime":923826.43,"name":"lh:audit:th-has-data-cells","duration":0.51,"entryType":"measure"},{"startTime":923827.07,"name":"lh:audit:valid-lang","duration":0.75,"entryType":"measure"},{"startTime":923828.13,"name":"lh:audit:video-caption","duration":0.57,"entryType":"measure"},{"startTime":923829.17,"name":"lh:audit:video-description","duration":1.15,"entryType":"measure"},{"startTime":923830.36,"name":"lh:audit:custom-controls-labels","duration":0.16,"entryType":"measure"},{"startTime":923830.55,"name":"lh:audit:custom-controls-roles","duration":0.11,"entryType":"measure"},{"startTime":923830.68,"name":"lh:audit:focus-traps","duration":0.14,"entryType":"measure"},{"startTime":923830.85,"name":"lh:audit:focusable-controls","duration":0.11,"entryType":"measure"},{"startTime":923830.98,"name":"lh:audit:heading-levels","duration":0.12,"entryType":"measure"},{"startTime":923831.12,"name":"lh:audit:interactive-element-affordance","duration":0.11,"entryType":"measure"},{"startTime":923831.25,"name":"lh:audit:logical-tab-order","duration":0.12,"entryType":"measure"},{"startTime":923831.39,"name":"lh:audit:managed-focus","duration":0.12,"entryType":"measure"},{"startTime":923831.53,"name":"lh:audit:offscreen-content-hidden","duration":0.11,"entryType":"measure"},{"startTime":923831.66,"name":"lh:audit:use-landmarks","duration":0.11,"entryType":"measure"},{"startTime":923831.79,"name":"lh:audit:visual-order-follows-dom","duration":0.12,"entryType":"measure"},{"startTime":923832.12,"name":"lh:audit:uses-long-cache-ttl","duration":0.52,"entryType":"measure"},{"startTime":923832.81,"name":"lh:audit:total-byte-weight","duration":0.42,"entryType":"measure"},{"startTime":923833.45,"name":"lh:audit:offscreen-images","duration":2.61,"entryType":"measure"},{"startTime":923836.24,"name":"lh:audit:render-blocking-resources","duration":4.12,"entryType":"measure"},{"startTime":923838.35,"name":"lh:computed:FirstContentfulPaint","duration":1.42,"entryType":"measure"},{"startTime":923838.46,"name":"lh:computed:LanternFirstContentfulPaint","duration":1.29,"entryType":"measure"},{"startTime":923840.46,"name":"lh:audit:unminified-css","duration":18.49,"entryType":"measure"},{"startTime":923859.06,"name":"lh:audit:unminified-javascript","duration":23.43,"entryType":"measure"},{"startTime":923882.63,"name":"lh:audit:unused-css-rules","duration":1.85,"entryType":"measure"},{"startTime":923884.58,"name":"lh:audit:uses-webp-images","duration":1.29,"entryType":"measure"},{"startTime":923886.01,"name":"lh:audit:uses-optimized-images","duration":1.84,"entryType":"measure"},{"startTime":923887.97,"name":"lh:audit:uses-text-compression","duration":1.08,"entryType":"measure"},{"startTime":923889.28,"name":"lh:audit:uses-responsive-images","duration":1.08,"entryType":"measure"},{"startTime":923890.44,"name":"lh:audit:efficient-animated-content","duration":3.8,"entryType":"measure"},{"startTime":923894.27,"name":"lh:audit:appcache-manifest","duration":0.21,"entryType":"measure"},{"startTime":923894.49,"name":"lh:audit:doctype","duration":0.12,"entryType":"measure"},{"startTime":923894.81,"name":"lh:audit:dom-size","duration":3.16,"entryType":"measure"},{"startTime":923898.02,"name":"lh:audit:external-anchors-use-rel-noopener","duration":0.21,"entryType":"measure"},{"startTime":923898.26,"name":"lh:audit:geolocation-on-start","duration":0.12,"entryType":"measure"},{"startTime":923898.41,"name":"lh:audit:no-document-write","duration":0.12,"entryType":"measure"},{"startTime":923898.55,"name":"lh:audit:no-vulnerable-libraries","duration":0.34,"entryType":"measure"},{"startTime":923898.9,"name":"lh:audit:js-libraries","duration":0.14,"entryType":"measure"},{"startTime":923899.07,"name":"lh:audit:notification-on-start","duration":0.12,"entryType":"measure"},{"startTime":923899.22,"name":"lh:audit:password-inputs-can-be-pasted-into","duration":0.11,"entryType":"measure"},{"startTime":923899.35,"name":"lh:audit:uses-http2","duration":1.28,"entryType":"measure"},{"startTime":923900.66,"name":"lh:audit:uses-passive-event-listeners","duration":0.13,"entryType":"measure"},{"startTime":923900.95,"name":"lh:audit:meta-description","duration":0.28,"entryType":"measure"},{"startTime":923901.36,"name":"lh:audit:http-status-code","duration":0.28,"entryType":"measure"},{"startTime":923901.77,"name":"lh:audit:font-size","duration":0.35,"entryType":"measure"},{"startTime":923902.26,"name":"lh:audit:link-text","duration":0.32,"entryType":"measure"},{"startTime":923902.71,"name":"lh:audit:is-crawlable","duration":0.58,"entryType":"measure"},{"startTime":923903.41,"name":"lh:audit:robots-txt","duration":0.44,"entryType":"measure"},{"startTime":923904,"name":"lh:audit:tap-targets","duration":0.46,"entryType":"measure"},{"startTime":923904.55,"name":"lh:audit:hreflang","duration":0.31,"entryType":"measure"},{"startTime":923904.99,"name":"lh:audit:plugins","duration":0.33,"entryType":"measure"},{"startTime":923905.42,"name":"lh:audit:canonical","duration":0.28,"entryType":"measure"},{"startTime":923905.79,"name":"lh:audit:structured-data","duration":0.16,"entryType":"measure"},{"startTime":923905.97,"name":"lh:runner:generate","duration":0.25,"entryType":"measure"}],"total":4442.85},"i18n":{"rendererFormattedStrings":{"auditGroupExpandTooltip":"Show audits","crcInitialNavigation":"Initial Navigation","crcLongestDurationLabel":"Maximum critical path latency:","errorLabel":"Error!","errorMissingAuditInfo":"Report error: no audit information","labDataTitle":"Lab Data","lsPerformanceCategoryDescription":"[Lighthouse](https://developers.google.com/web/tools/lighthouse/) analysis of the current page on an emulated mobile network. Values are estimated and may vary.","manualAuditsGroupTitle":"Additional items to manually check","notApplicableAuditsGroupTitle":"Not applicable","opportunityResourceColumnLabel":"Opportunity","opportunitySavingsColumnLabel":"Estimated Savings","passedAuditsGroupTitle":"Passed audits","snippetCollapseButtonLabel":"Collapse snippet","snippetExpandButtonLabel":"Expand snippet","thirdPartyResourcesLabel":"Show 3rd-party resources","toplevelWarningsMessage":"There were issues affecting this run of Lighthouse:","varianceDisclaimer":"Values are estimated and may vary.","warningAuditsGroupTitle":"Passed audits but with warnings","warningHeader":"Warnings: "},"icuMessagePaths":{"lighthouse-core/audits/metrics/first-contentful-paint.js | title":["audits[first-contentful-paint].title"],"lighthouse-core/audits/metrics/first-contentful-paint.js | description":["audits[first-contentful-paint].description"],"lighthouse-core/lib/i18n/i18n.js | seconds":[{"values":{"timeInMs":2866.636},"path":"audits[first-contentful-paint].displayValue"},{"values":{"timeInMs":2866.636},"path":"audits[first-meaningful-paint].displayValue"},{"values":{"timeInMs":2866.636},"path":"audits[speed-index].displayValue"},{"values":{"timeInMs":2866.636},"path":"audits[first-cpu-idle].displayValue"},{"values":{"timeInMs":2929.0564999999997},"path":"audits.interactive.displayValue"},{"values":{"timeInMs":1351.0480000000011},"path":"audits[mainthread-work-breakdown].displayValue"},{"values":{"timeInMs":551.3199999999999},"path":"audits[bootup-time].displayValue"}],"lighthouse-core/audits/metrics/first-meaningful-paint.js | title":["audits[first-meaningful-paint].title"],"lighthouse-core/audits/metrics/first-meaningful-paint.js | description":["audits[first-meaningful-paint].description"],"lighthouse-core/audits/load-fast-enough-for-pwa.js | title":["audits[load-fast-enough-for-pwa].title"],"lighthouse-core/audits/load-fast-enough-for-pwa.js | description":["audits[load-fast-enough-for-pwa].description"],"lighthouse-core/audits/metrics/speed-index.js | title":["audits[speed-index].title"],"lighthouse-core/audits/metrics/speed-index.js | description":["audits[speed-index].description"],"lighthouse-core/audits/metrics/estimated-input-latency.js | title":["audits[estimated-input-latency].title"],"lighthouse-core/audits/metrics/estimated-input-latency.js | description":["audits[estimated-input-latency].description"],"lighthouse-core/lib/i18n/i18n.js | ms":[{"values":{"timeInMs":13.866666666666667},"path":"audits[estimated-input-latency].displayValue"},{"values":{"timeInMs":332},"path":"audits[max-potential-fid].displayValue"},{"values":{"timeInMs":2.787},"path":"audits[network-rtt].displayValue"},{"values":{"timeInMs":4.159},"path":"audits[network-server-latency].displayValue"}],"lighthouse-core/audits/metrics/max-potential-fid.js | title":["audits[max-potential-fid].title"],"lighthouse-core/audits/metrics/max-potential-fid.js | description":["audits[max-potential-fid].description"],"lighthouse-core/audits/time-to-first-byte.js | title":["audits[time-to-first-byte].title"],"lighthouse-core/audits/time-to-first-byte.js | description":["audits[time-to-first-byte].description"],"lighthouse-core/audits/time-to-first-byte.js | displayValue":[{"values":{"timeInMs":5.1240000000000006},"path":"audits[time-to-first-byte].displayValue"}],"lighthouse-core/audits/metrics/first-cpu-idle.js | title":["audits[first-cpu-idle].title"],"lighthouse-core/audits/metrics/first-cpu-idle.js | description":["audits[first-cpu-idle].description"],"lighthouse-core/audits/metrics/interactive.js | title":["audits.interactive.title"],"lighthouse-core/audits/metrics/interactive.js | description":["audits.interactive.description"],"lighthouse-core/audits/user-timings.js | title":["audits[user-timings].title"],"lighthouse-core/audits/user-timings.js | description":["audits[user-timings].description"],"lighthouse-core/audits/critical-request-chains.js | title":["audits[critical-request-chains].title"],"lighthouse-core/audits/critical-request-chains.js | description":["audits[critical-request-chains].description"],"lighthouse-core/audits/critical-request-chains.js | displayValue":[{"values":{"itemCount":3},"path":"audits[critical-request-chains].displayValue"}],"lighthouse-core/audits/redirects.js | title":["audits.redirects.title"],"lighthouse-core/audits/redirects.js | description":["audits.redirects.description"],"lighthouse-core/audits/apple-touch-icon.js | title":["audits[apple-touch-icon].title"],"lighthouse-core/audits/apple-touch-icon.js | description":["audits[apple-touch-icon].description"],"lighthouse-core/audits/mainthread-work-breakdown.js | title":["audits[mainthread-work-breakdown].title"],"lighthouse-core/audits/mainthread-work-breakdown.js | description":["audits[mainthread-work-breakdown].description"],"lighthouse-core/audits/mainthread-work-breakdown.js | columnCategory":["audits[mainthread-work-breakdown].details.headings[0].text"],"lighthouse-core/lib/i18n/i18n.js | columnTimeSpent":["audits[mainthread-work-breakdown].details.headings[1].text","audits[network-rtt].details.headings[1].text","audits[network-server-latency].details.headings[1].text"],"lighthouse-core/audits/bootup-time.js | title":["audits[bootup-time].title"],"lighthouse-core/audits/bootup-time.js | description":["audits[bootup-time].description"],"lighthouse-core/lib/i18n/i18n.js | columnURL":["audits[bootup-time].details.headings[0].text","audits[uses-rel-preconnect].details.headings[0].label","audits[font-display].details.headings[0].text","audits[network-rtt].details.headings[0].text","audits[network-server-latency].details.headings[0].text","audits[total-byte-weight].details.headings[0].text","audits[render-blocking-resources].details.headings[0].label","audits[unused-css-rules].details.headings[0].label"],"lighthouse-core/audits/bootup-time.js | columnTotal":["audits[bootup-time].details.headings[1].text"],"lighthouse-core/audits/bootup-time.js | columnScriptEval":["audits[bootup-time].details.headings[2].text"],"lighthouse-core/audits/bootup-time.js | columnScriptParse":["audits[bootup-time].details.headings[3].text"],"lighthouse-core/audits/uses-rel-preload.js | title":["audits[uses-rel-preload].title"],"lighthouse-core/audits/uses-rel-preload.js | description":["audits[uses-rel-preload].description"],"lighthouse-core/audits/uses-rel-preconnect.js | title":["audits[uses-rel-preconnect].title"],"lighthouse-core/audits/uses-rel-preconnect.js | description":["audits[uses-rel-preconnect].description"],"lighthouse-core/lib/i18n/i18n.js | displayValueMsSavings":[{"values":{"wastedMs":182.7460000036657},"path":"audits[uses-rel-preconnect].displayValue"},{"values":{"wastedMs":604},"path":"audits[render-blocking-resources].displayValue"}],"lighthouse-core/lib/i18n/i18n.js | columnWastedBytes":["audits[uses-rel-preconnect].details.headings[1].label","audits[font-display].details.headings[1].text","audits[render-blocking-resources].details.headings[2].label","audits[unused-css-rules].details.headings[2].label"],"lighthouse-core/audits/font-display.js | failureTitle":["audits[font-display].title"],"lighthouse-core/audits/font-display.js | description":["audits[font-display].description"],"lighthouse-core/audits/network-rtt.js | title":["audits[network-rtt].title"],"lighthouse-core/audits/network-rtt.js | description":["audits[network-rtt].description"],"lighthouse-core/audits/network-server-latency.js | title":["audits[network-server-latency].title"],"lighthouse-core/audits/network-server-latency.js | description":["audits[network-server-latency].description"],"lighthouse-core/audits/performance-budget.js | title":["audits[performance-budget].title"],"lighthouse-core/audits/performance-budget.js | description":["audits[performance-budget].description"],"lighthouse-core/audits/resource-summary.js | title":["audits[resource-summary].title"],"lighthouse-core/audits/resource-summary.js | description":["audits[resource-summary].description"],"lighthouse-core/audits/resource-summary.js | displayValue":[{"values":{"requestCount":12,"byteCount":460989},"path":"audits[resource-summary].displayValue"}],"lighthouse-core/lib/i18n/i18n.js | totalResourceType":["audits[resource-summary].details.items[0].label"],"lighthouse-core/lib/i18n/i18n.js | scriptResourceType":["audits[resource-summary].details.items[1].label"],"lighthouse-core/lib/i18n/i18n.js | otherResourceType":["audits[resource-summary].details.items[2].label"],"lighthouse-core/lib/i18n/i18n.js | stylesheetResourceType":["audits[resource-summary].details.items[3].label"],"lighthouse-core/lib/i18n/i18n.js | fontResourceType":["audits[resource-summary].details.items[4].label"],"lighthouse-core/lib/i18n/i18n.js | imageResourceType":["audits[resource-summary].details.items[5].label"],"lighthouse-core/lib/i18n/i18n.js | documentResourceType":["audits[resource-summary].details.items[6].label"],"lighthouse-core/lib/i18n/i18n.js | mediaResourceType":["audits[resource-summary].details.items[7].label"],"lighthouse-core/lib/i18n/i18n.js | thirdPartyResourceType":["audits[resource-summary].details.items[8].label"],"lighthouse-core/audits/accessibility/accesskeys.js | title":["audits.accesskeys.title"],"lighthouse-core/audits/accessibility/accesskeys.js | description":["audits.accesskeys.description"],"lighthouse-core/audits/accessibility/aria-allowed-attr.js | title":["audits[aria-allowed-attr].title"],"lighthouse-core/audits/accessibility/aria-allowed-attr.js | description":["audits[aria-allowed-attr].description"],"lighthouse-core/audits/accessibility/aria-required-attr.js | title":["audits[aria-required-attr].title"],"lighthouse-core/audits/accessibility/aria-required-attr.js | description":["audits[aria-required-attr].description"],"lighthouse-core/audits/accessibility/aria-required-children.js | title":["audits[aria-required-children].title"],"lighthouse-core/audits/accessibility/aria-required-children.js | description":["audits[aria-required-children].description"],"lighthouse-core/audits/accessibility/aria-required-parent.js | title":["audits[aria-required-parent].title"],"lighthouse-core/audits/accessibility/aria-required-parent.js | description":["audits[aria-required-parent].description"],"lighthouse-core/audits/accessibility/aria-roles.js | title":["audits[aria-roles].title"],"lighthouse-core/audits/accessibility/aria-roles.js | description":["audits[aria-roles].description"],"lighthouse-core/audits/accessibility/aria-valid-attr-value.js | title":["audits[aria-valid-attr-value].title"],"lighthouse-core/audits/accessibility/aria-valid-attr-value.js | description":["audits[aria-valid-attr-value].description"],"lighthouse-core/audits/accessibility/aria-valid-attr.js | title":["audits[aria-valid-attr].title"],"lighthouse-core/audits/accessibility/aria-valid-attr.js | description":["audits[aria-valid-attr].description"],"lighthouse-core/audits/accessibility/audio-caption.js | title":["audits[audio-caption].title"],"lighthouse-core/audits/accessibility/audio-caption.js | description":["audits[audio-caption].description"],"lighthouse-core/audits/accessibility/button-name.js | title":["audits[button-name].title"],"lighthouse-core/audits/accessibility/button-name.js | description":["audits[button-name].description"],"lighthouse-core/audits/accessibility/bypass.js | title":["audits.bypass.title"],"lighthouse-core/audits/accessibility/bypass.js | description":["audits.bypass.description"],"lighthouse-core/audits/accessibility/color-contrast.js | title":["audits[color-contrast].title"],"lighthouse-core/audits/accessibility/color-contrast.js | description":["audits[color-contrast].description"],"lighthouse-core/audits/accessibility/definition-list.js | title":["audits[definition-list].title"],"lighthouse-core/audits/accessibility/definition-list.js | description":["audits[definition-list].description"],"lighthouse-core/audits/accessibility/dlitem.js | title":["audits.dlitem.title"],"lighthouse-core/audits/accessibility/dlitem.js | description":["audits.dlitem.description"],"lighthouse-core/audits/accessibility/document-title.js | title":["audits[document-title].title"],"lighthouse-core/audits/accessibility/document-title.js | description":["audits[document-title].description"],"lighthouse-core/audits/accessibility/duplicate-id.js | title":["audits[duplicate-id].title"],"lighthouse-core/audits/accessibility/duplicate-id.js | description":["audits[duplicate-id].description"],"lighthouse-core/audits/accessibility/frame-title.js | title":["audits[frame-title].title"],"lighthouse-core/audits/accessibility/frame-title.js | description":["audits[frame-title].description"],"lighthouse-core/audits/accessibility/html-has-lang.js | title":["audits[html-has-lang].title"],"lighthouse-core/audits/accessibility/html-has-lang.js | description":["audits[html-has-lang].description"],"lighthouse-core/audits/accessibility/html-lang-valid.js | title":["audits[html-lang-valid].title"],"lighthouse-core/audits/accessibility/html-lang-valid.js | description":["audits[html-lang-valid].description"],"lighthouse-core/audits/accessibility/image-alt.js | title":["audits[image-alt].title"],"lighthouse-core/audits/accessibility/image-alt.js | description":["audits[image-alt].description"],"lighthouse-core/audits/accessibility/input-image-alt.js | title":["audits[input-image-alt].title"],"lighthouse-core/audits/accessibility/input-image-alt.js | description":["audits[input-image-alt].description"],"lighthouse-core/audits/accessibility/label.js | title":["audits.label.title"],"lighthouse-core/audits/accessibility/label.js | description":["audits.label.description"],"lighthouse-core/audits/accessibility/layout-table.js | title":["audits[layout-table].title"],"lighthouse-core/audits/accessibility/layout-table.js | description":["audits[layout-table].description"],"lighthouse-core/audits/accessibility/link-name.js | title":["audits[link-name].title"],"lighthouse-core/audits/accessibility/link-name.js | description":["audits[link-name].description"],"lighthouse-core/audits/accessibility/list.js | title":["audits.list.title"],"lighthouse-core/audits/accessibility/list.js | description":["audits.list.description"],"lighthouse-core/audits/accessibility/listitem.js | title":["audits.listitem.title"],"lighthouse-core/audits/accessibility/listitem.js | description":["audits.listitem.description"],"lighthouse-core/audits/accessibility/meta-refresh.js | title":["audits[meta-refresh].title"],"lighthouse-core/audits/accessibility/meta-refresh.js | description":["audits[meta-refresh].description"],"lighthouse-core/audits/accessibility/meta-viewport.js | title":["audits[meta-viewport].title"],"lighthouse-core/audits/accessibility/meta-viewport.js | description":["audits[meta-viewport].description"],"lighthouse-core/audits/accessibility/object-alt.js | title":["audits[object-alt].title"],"lighthouse-core/audits/accessibility/object-alt.js | description":["audits[object-alt].description"],"lighthouse-core/audits/accessibility/tabindex.js | title":["audits.tabindex.title"],"lighthouse-core/audits/accessibility/tabindex.js | description":["audits.tabindex.description"],"lighthouse-core/audits/accessibility/td-headers-attr.js | title":["audits[td-headers-attr].title"],"lighthouse-core/audits/accessibility/td-headers-attr.js | description":["audits[td-headers-attr].description"],"lighthouse-core/audits/accessibility/th-has-data-cells.js | title":["audits[th-has-data-cells].title"],"lighthouse-core/audits/accessibility/th-has-data-cells.js | description":["audits[th-has-data-cells].description"],"lighthouse-core/audits/accessibility/valid-lang.js | title":["audits[valid-lang].title"],"lighthouse-core/audits/accessibility/valid-lang.js | description":["audits[valid-lang].description"],"lighthouse-core/audits/accessibility/video-caption.js | title":["audits[video-caption].title"],"lighthouse-core/audits/accessibility/video-caption.js | description":["audits[video-caption].description"],"lighthouse-core/audits/accessibility/video-description.js | title":["audits[video-description].title"],"lighthouse-core/audits/accessibility/video-description.js | description":["audits[video-description].description"],"lighthouse-core/audits/byte-efficiency/uses-long-cache-ttl.js | title":["audits[uses-long-cache-ttl].title"],"lighthouse-core/audits/byte-efficiency/uses-long-cache-ttl.js | description":["audits[uses-long-cache-ttl].description"],"lighthouse-core/audits/byte-efficiency/uses-long-cache-ttl.js | displayValue":[{"values":{"itemCount":0},"path":"audits[uses-long-cache-ttl].displayValue"}],"lighthouse-core/audits/byte-efficiency/total-byte-weight.js | title":["audits[total-byte-weight].title"],"lighthouse-core/audits/byte-efficiency/total-byte-weight.js | description":["audits[total-byte-weight].description"],"lighthouse-core/audits/byte-efficiency/total-byte-weight.js | displayValue":[{"values":{"totalBytes":460989},"path":"audits[total-byte-weight].displayValue"}],"lighthouse-core/lib/i18n/i18n.js | columnSize":["audits[total-byte-weight].details.headings[1].text","audits[render-blocking-resources].details.headings[1].label","audits[unused-css-rules].details.headings[1].label"],"lighthouse-core/audits/byte-efficiency/offscreen-images.js | title":["audits[offscreen-images].title"],"lighthouse-core/audits/byte-efficiency/offscreen-images.js | description":["audits[offscreen-images].description"],"lighthouse-core/audits/byte-efficiency/render-blocking-resources.js | title":["audits[render-blocking-resources].title"],"lighthouse-core/audits/byte-efficiency/render-blocking-resources.js | description":["audits[render-blocking-resources].description"],"lighthouse-core/audits/byte-efficiency/unminified-css.js | title":["audits[unminified-css].title"],"lighthouse-core/audits/byte-efficiency/unminified-css.js | description":["audits[unminified-css].description"],"lighthouse-core/audits/byte-efficiency/unminified-javascript.js | title":["audits[unminified-javascript].title"],"lighthouse-core/audits/byte-efficiency/unminified-javascript.js | description":["audits[unminified-javascript].description"],"lighthouse-core/audits/byte-efficiency/unused-css-rules.js | title":["audits[unused-css-rules].title"],"lighthouse-core/audits/byte-efficiency/unused-css-rules.js | description":["audits[unused-css-rules].description"],"lighthouse-core/lib/i18n/i18n.js | displayValueByteSavings":[{"values":{"wastedBytes":101098},"path":"audits[unused-css-rules].displayValue"}],"lighthouse-core/audits/byte-efficiency/uses-webp-images.js | title":["audits[uses-webp-images].title"],"lighthouse-core/audits/byte-efficiency/uses-webp-images.js | description":["audits[uses-webp-images].description"],"lighthouse-core/audits/byte-efficiency/uses-optimized-images.js | title":["audits[uses-optimized-images].title"],"lighthouse-core/audits/byte-efficiency/uses-optimized-images.js | description":["audits[uses-optimized-images].description"],"lighthouse-core/audits/byte-efficiency/uses-text-compression.js | title":["audits[uses-text-compression].title"],"lighthouse-core/audits/byte-efficiency/uses-text-compression.js | description":["audits[uses-text-compression].description"],"lighthouse-core/audits/byte-efficiency/uses-responsive-images.js | title":["audits[uses-responsive-images].title"],"lighthouse-core/audits/byte-efficiency/uses-responsive-images.js | description":["audits[uses-responsive-images].description"],"lighthouse-core/audits/byte-efficiency/efficient-animated-content.js | title":["audits[efficient-animated-content].title"],"lighthouse-core/audits/byte-efficiency/efficient-animated-content.js | description":["audits[efficient-animated-content].description"],"lighthouse-core/audits/dobetterweb/dom-size.js | title":["audits[dom-size].title"],"lighthouse-core/audits/dobetterweb/dom-size.js | description":["audits[dom-size].description"],"lighthouse-core/audits/dobetterweb/dom-size.js | displayValue":[{"values":{"itemCount":47},"path":"audits[dom-size].displayValue"}],"lighthouse-core/audits/dobetterweb/dom-size.js | columnStatistic":["audits[dom-size].details.headings[0].text"],"lighthouse-core/audits/dobetterweb/dom-size.js | columnElement":["audits[dom-size].details.headings[1].text"],"lighthouse-core/audits/dobetterweb/dom-size.js | columnValue":["audits[dom-size].details.headings[2].text"],"lighthouse-core/audits/dobetterweb/dom-size.js | statisticDOMElements":["audits[dom-size].details.items[0].statistic"],"lighthouse-core/audits/dobetterweb/dom-size.js | statisticDOMDepth":["audits[dom-size].details.items[1].statistic"],"lighthouse-core/audits/dobetterweb/dom-size.js | statisticDOMWidth":["audits[dom-size].details.items[2].statistic"],"lighthouse-core/audits/seo/meta-description.js | title":["audits[meta-description].title"],"lighthouse-core/audits/seo/meta-description.js | description":["audits[meta-description].description"],"lighthouse-core/audits/seo/http-status-code.js | title":["audits[http-status-code].title"],"lighthouse-core/audits/seo/http-status-code.js | description":["audits[http-status-code].description"],"lighthouse-core/audits/seo/font-size.js | title":["audits[font-size].title"],"lighthouse-core/audits/seo/font-size.js | description":["audits[font-size].description"],"lighthouse-core/audits/seo/font-size.js | displayValue":[{"values":{"decimalProportion":0.9873417721518988},"path":"audits[font-size].displayValue"}],"lighthouse-core/audits/seo/link-text.js | title":["audits[link-text].title"],"lighthouse-core/audits/seo/link-text.js | description":["audits[link-text].description"],"lighthouse-core/audits/seo/is-crawlable.js | title":["audits[is-crawlable].title"],"lighthouse-core/audits/seo/is-crawlable.js | description":["audits[is-crawlable].description"],"lighthouse-core/audits/seo/robots-txt.js | title":["audits[robots-txt].title"],"lighthouse-core/audits/seo/robots-txt.js | description":["audits[robots-txt].description"],"lighthouse-core/audits/seo/tap-targets.js | title":["audits[tap-targets].title"],"lighthouse-core/audits/seo/tap-targets.js | description":["audits[tap-targets].description"],"lighthouse-core/audits/seo/tap-targets.js | displayValue":[{"values":{"decimalProportion":1},"path":"audits[tap-targets].displayValue"}],"lighthouse-core/audits/seo/hreflang.js | title":["audits.hreflang.title"],"lighthouse-core/audits/seo/hreflang.js | description":["audits.hreflang.description"],"lighthouse-core/audits/seo/plugins.js | title":["audits.plugins.title"],"lighthouse-core/audits/seo/plugins.js | description":["audits.plugins.description"],"lighthouse-core/audits/seo/canonical.js | title":["audits.canonical.title"],"lighthouse-core/audits/seo/canonical.js | description":["audits.canonical.description"],"lighthouse-core/audits/seo/manual/structured-data.js | title":["audits[structured-data].title"],"lighthouse-core/audits/seo/manual/structured-data.js | description":["audits[structured-data].description"],"lighthouse-core/config/default-config.js | performanceCategoryTitle":["categories.performance.title"],"lighthouse-core/config/default-config.js | a11yCategoryTitle":["categories.accessibility.title"],"lighthouse-core/config/default-config.js | a11yCategoryDescription":["categories.accessibility.description"],"lighthouse-core/config/default-config.js | a11yCategoryManualDescription":["categories.accessibility.manualDescription"],"lighthouse-core/config/default-config.js | seoCategoryTitle":["categories.seo.title"],"lighthouse-core/config/default-config.js | seoCategoryDescription":["categories.seo.description"],"lighthouse-core/config/default-config.js | seoCategoryManualDescription":["categories.seo.manualDescription"],"lighthouse-core/config/default-config.js | metricGroupTitle":["categoryGroups.metrics.title"],"lighthouse-core/config/default-config.js | loadOpportunitiesGroupTitle":["categoryGroups[load-opportunities].title"],"lighthouse-core/config/default-config.js | loadOpportunitiesGroupDescription":["categoryGroups[load-opportunities].description"],"lighthouse-core/config/default-config.js | budgetsGroupTitle":["categoryGroups.budgets.title"],"lighthouse-core/config/default-config.js | budgetsGroupDescription":["categoryGroups.budgets.description"],"lighthouse-core/config/default-config.js | diagnosticsGroupTitle":["categoryGroups.diagnostics.title"],"lighthouse-core/config/default-config.js | diagnosticsGroupDescription":["categoryGroups.diagnostics.description"],"lighthouse-core/config/default-config.js | pwaFastReliableGroupTitle":["categoryGroups[pwa-fast-reliable].title"],"lighthouse-core/config/default-config.js | pwaInstallableGroupTitle":["categoryGroups[pwa-installable].title"],"lighthouse-core/config/default-config.js | pwaOptimizedGroupTitle":["categoryGroups[pwa-optimized].title"],"lighthouse-core/config/default-config.js | a11yBestPracticesGroupTitle":["categoryGroups[a11y-best-practices].title"],"lighthouse-core/config/default-config.js | a11yBestPracticesGroupDescription":["categoryGroups[a11y-best-practices].description"],"lighthouse-core/config/default-config.js | a11yColorContrastGroupTitle":["categoryGroups[a11y-color-contrast].title"],"lighthouse-core/config/default-config.js | a11yColorContrastGroupDescription":["categoryGroups[a11y-color-contrast].description"],"lighthouse-core/config/default-config.js | a11yNamesLabelsGroupTitle":["categoryGroups[a11y-names-labels].title"],"lighthouse-core/config/default-config.js | a11yNamesLabelsGroupDescription":["categoryGroups[a11y-names-labels].description"],"lighthouse-core/config/default-config.js | a11yNavigationGroupTitle":["categoryGroups[a11y-navigation].title"],"lighthouse-core/config/default-config.js | a11yNavigationGroupDescription":["categoryGroups[a11y-navigation].description"],"lighthouse-core/config/default-config.js | a11yAriaGroupTitle":["categoryGroups[a11y-aria].title"],"lighthouse-core/config/default-config.js | a11yAriaGroupDescription":["categoryGroups[a11y-aria].description"],"lighthouse-core/config/default-config.js | a11yLanguageGroupTitle":["categoryGroups[a11y-language].title"],"lighthouse-core/config/default-config.js | a11yLanguageGroupDescription":["categoryGroups[a11y-language].description"],"lighthouse-core/config/default-config.js | a11yAudioVideoGroupTitle":["categoryGroups[a11y-audio-video].title"],"lighthouse-core/config/default-config.js | a11yAudioVideoGroupDescription":["categoryGroups[a11y-audio-video].description"],"lighthouse-core/config/default-config.js | a11yTablesListsVideoGroupTitle":["categoryGroups[a11y-tables-lists].title"],"lighthouse-core/config/default-config.js | a11yTablesListsVideoGroupDescription":["categoryGroups[a11y-tables-lists].description"],"lighthouse-core/config/default-config.js | seoMobileGroupTitle":["categoryGroups[seo-mobile].title"],"lighthouse-core/config/default-config.js | seoMobileGroupDescription":["categoryGroups[seo-mobile].description"],"lighthouse-core/config/default-config.js | seoContentGroupTitle":["categoryGroups[seo-content].title"],"lighthouse-core/config/default-config.js | seoContentGroupDescription":["categoryGroups[seo-content].description"],"lighthouse-core/config/default-config.js | seoCrawlingGroupTitle":["categoryGroups[seo-crawl].title"],"lighthouse-core/config/default-config.js | seoCrawlingGroupDescription":["categoryGroups[seo-crawl].description"]}},"stackPacks":[]};</script> <script>function __initLighthouseReport__() { const dom = new DOM(document); const renderer = new ReportRenderer(dom); const container = document.querySelector('main'); renderer.renderReport(window.__LIGHTHOUSE_JSON__, container); // Hook in JS features and page-level event listeners after the report // is in the document. const features = new ReportUIFeatures(dom); features.initFeatures(window.__LIGHTHOUSE_JSON__); } window.addEventListener('DOMContentLoaded', __initLighthouseReport__); document.addEventListener('lh-analytics', e => { if (window.ga) { ga(e.detail.cmd, e.detail.fields); } }); document.addEventListener('lh-log', e => { const logger = new Logger(document.querySelector('#lh-log')); switch (e.detail.cmd) { case 'log': logger.log(e.detail.msg); break; case 'warn': logger.warn(e.detail.msg); break; case 'error': logger.error(e.detail.msg); break; case 'hide': logger.hide(); break; } });</script>
